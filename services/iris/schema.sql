@@ -1,0 +1,34 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS tenants (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0,
+ monthly_limit INTEGER NOT NULL DEFAULT 5000000 CHECK(monthly_limit>=0),
+ reply_limit INTEGER NOT NULL DEFAULT 3000 CHECK(reply_limit>=0)
+);
+CREATE TABLE IF NOT EXISTS channels (
+ channel TEXT NOT NULL CHECK(channel IN ('whatsapp','instagram')), account TEXT NOT NULL,
+ tenant TEXT NOT NULL REFERENCES tenants(id), enabled INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(channel,account)
+);
+CREATE TABLE IF NOT EXISTS knowledge (
+ tenant TEXT NOT NULL REFERENCES tenants(id), id TEXT NOT NULL, title TEXT NOT NULL, answer TEXT NOT NULL,
+ active INTEGER NOT NULL DEFAULT 1, PRIMARY KEY(tenant,id)
+);
+CREATE TABLE IF NOT EXISTS conversations (
+ tenant TEXT NOT NULL REFERENCES tenants(id), channel TEXT NOT NULL, account TEXT NOT NULL, sender TEXT NOT NULL,
+ mode TEXT NOT NULL DEFAULT 'auto' CHECK(mode IN ('auto','human','optout')), updated INTEGER NOT NULL,
+ PRIMARY KEY(tenant,channel,account,sender)
+);
+CREATE TABLE IF NOT EXISTS events (
+ tenant TEXT NOT NULL REFERENCES tenants(id), channel TEXT NOT NULL, account TEXT NOT NULL, id TEXT NOT NULL,
+ sender TEXT NOT NULL, body TEXT NOT NULL, received INTEGER NOT NULL, created INTEGER NOT NULL,
+ state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','processing','sending','sent','handoff','unknown','ignored')),
+ reply TEXT, reason TEXT, provider_id TEXT, changed INTEGER NOT NULL,
+ PRIMARY KEY(tenant,channel,account,id)
+);
+CREATE INDEX IF NOT EXISTS events_pending ON events(state,created);
+CREATE INDEX IF NOT EXISTS events_history ON events(tenant,channel,account,sender,received);
+CREATE TABLE IF NOT EXISTS usage (
+ tenant TEXT NOT NULL REFERENCES tenants(id), period TEXT NOT NULL,
+ reserved INTEGER NOT NULL DEFAULT 0, input_tokens INTEGER NOT NULL DEFAULT 0, output_tokens INTEGER NOT NULL DEFAULT 0,
+ replies INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant,period)
+);

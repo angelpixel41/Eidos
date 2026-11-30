@@ -1,0 +1,159 @@
+import {decide,groq,HANDOFF} from './engine.js';
+import {signed,incoming,withinWindow,sendMessage} from './channels.js';
+const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const now=()=>Date.now(), period=()=>new Date().toISOString().slice(0,7);
+const stmt=(env,s,...p)=>env.DB.prepare(s).bind(...p);
+const changes=r=>r.meta?.changes||0;
+const list=async(env,s,...p)=>(await stmt(env,s,...p).all()).results||[];
+const keys=e=>[e.tenant,e.channel,e.account,e.id];
+const where='tenant=? AND channel=? AND account=? AND id=?';
+const convWhere='tenant=? AND channel=? AND account=? AND sender=?';
+const convKeys=e=>[e.tenant,e.channel,e.account,e.sender];
+const safeMap=s=>{try{return JSON.parse(s||'{}')}catch{return {}}};
+const own=(obj,k)=>Object.hasOwn(obj,k)?obj[k]:undefined;
+const validId=s=>typeof s==='string'&&/^[a-zA-Z0-9_.:-]{1,250}$/.test(s);
+async function equal(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;
+ const hash=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));
+ const [x,y]=await Promise.all([hash(a),hash(b)]);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;
+}
+async function auth(request,env){
+ const token=request.headers.get('Authorization')?.match(/^Bearer (.+)$/)?.[1];
+ if(!token||token.length>256)return null;
+ const entries=Object.entries(safeMap(env.IRIS_ADMIN_TOKENS));
+ const matches=[];for(const [tenant,secret] of entries)if(await equal(token,secret))matches.push(tenant);
+ return matches.length===1?matches[0]:null;
+}
+async function readBody(request,max=16384){
+ const length=Number(request.headers.get('content-length')||0);if(length>max)throw Error('body_limit');
+ const reader=request.body?.getReader();if(!reader)return new Uint8Array();
+ let chunks=[],total=0;while(true){const {value,done}=await reader.read();if(done)break;total+=value.length;if(total>max){await reader.cancel();throw Error('body_limit');}chunks.push(value);}
+ const result=new Uint8Array(total);let offset=0;for(const c of chunks){result.set(c,offset);offset+=c.length;}return result;
+}
+const parse=b=>JSON.parse(new TextDecoder().decode(b));
+async function state(env,e,next,reason,reply=null,provider=null){
+ await stmt(env,'UPDATE events SET state=?,reason=?,reply=?,provider_id=?,changed=? WHERE '+where,next,reason,reply,provider,now(),...keys(e)).run();
+}
+async function setMode(env,e,mode){
+ await stmt(env,'INSERT INTO conversations(tenant,channel,account,sender,mode,updated) VALUES(?,?,?,?,?,?) ON CONFLICT(tenant,channel,account,sender) DO UPDATE SET mode=excluded.mode,updated=excluded.updated',...convKeys(e),mode,now()).run();
+}
+async function usageRow(env,tenant,p){await stmt(env,'INSERT OR IGNORE INTO usage(tenant,period) VALUES(?,?)',tenant,p).run();}
+async function claimReply(env,e,p){
+ await usageRow(env,e.tenant,p);
+ return changes(await stmt(env,'UPDATE usage SET replies=replies+1 WHERE tenant=? AND period=? AND replies<(SELECT reply_limit FROM tenants WHERE id=? AND enabled=1)',e.tenant,p,e.tenant).run())===1;
+}
+export async function metered(env,e,p,args){
+ // Conservative upper bound at the published list price (micro-USD). Failure retains reservation.
+ const reserve=11000;
+ await usageRow(env,e.tenant,p);
+ const result=await stmt(env,'UPDATE usage SET reserved=reserved+? WHERE tenant=? AND period=? AND reserved+?<=(SELECT monthly_limit FROM tenants WHERE id=? AND enabled=1)',reserve,e.tenant,p,reserve,e.tenant).run();
+ if(changes(result)!==1)throw Error('budget');
+ let r;try{r=await groq({key:env.GROQ_API_KEY,...args});}catch{throw Error('provider_unavailable');}
+ const actual=Math.ceil(r.input*0.075+r.output*0.30);
+ await stmt(env,'UPDATE usage SET reserved=reserved-?+?,input_tokens=input_tokens+?,output_tokens=output_tokens+? WHERE tenant=? AND period=?',reserve,actual,r.input,r.output,e.tenant,p).run();
+ return r.content;
+}
+async function webhook(request,env,url){
+ if(request.method==='GET'){
+  const token=url.searchParams.get('hub.verify_token'), challenge=url.searchParams.get('hub.challenge');
+  return url.searchParams.get('hub.mode')==='subscribe'&&challenge&&challenge.length<512&&await equal(token,env.META_VERIFY_TOKEN)?new Response(challenge):json({error:'forbidden'},403);
+ }
+ if(request.method!=='POST')return json({error:'method'},405);
+ if(env.IRIS_LIVE!=='true')return json({error:'disabled'},503);
+ const raw=await readBody(request,262144);
+ if(!await signed(raw,request.headers.get('X-Hub-Signature-256'),env.META_APP_SECRET))return json({error:'signature'},401);
+ for(const m of incoming(parse(raw))){
+  const route=await stmt(env,'SELECT c.tenant FROM channels c JOIN tenants t ON c.tenant=t.id WHERE c.channel=? AND c.account=? AND c.enabled=1 AND t.enabled=1',m.channel,m.account).first();
+  if(!route)continue;
+  const e={...m,tenant:route.tenant};
+  await stmt(env,'INSERT OR IGNORE INTO events(tenant,channel,account,id,sender,body,received,created,changed) VALUES(?,?,?,?,?,?,?,?,?)',...keys(e),e.sender,e.body,e.received,now(),now()).run();
+  // Queue carries only the internal event identifier; duplicate notifications are safe.
+  await env.INBOX.send({tenant:e.tenant,channel:e.channel,account:e.account,id:e.id});
+ }
+ return json({ok:true});
+}
+export async function processEvent(env,ref){
+ if(!ref||!['tenant','channel','account'].every(k=>validId(ref[k]))||typeof ref.id!=='string'||ref.id.length>500||!ref.id)return;
+ if(env.IRIS_LIVE!=='true')return;
+ const e=await stmt(env,'SELECT * FROM events WHERE '+where,...keys(ref)).first();
+ if(!e||e.state!=='pending')return;
+ const claim=await stmt(env,"UPDATE events SET state='processing',changed=? WHERE "+where+" AND state='pending'",now(),...keys(e)).run();
+ if(changes(claim)!==1)return;
+ try{
+  const route=await stmt(env,'SELECT t.enabled,c.enabled AS channel_enabled FROM tenants t JOIN channels c ON c.tenant=t.id WHERE t.id=? AND c.channel=? AND c.account=?',e.tenant,e.channel,e.account).first();
+  if(!route?.enabled||!route.channel_enabled||!withinWindow(e.received)){await state(env,e,'handoff','disabled_or_expired');return;}
+  const mode=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
+  if(mode&&mode.mode!=='auto'){await state(env,e,'ignored',mode.mode);return;}
+  const p=period();
+  if(!await claimReply(env,e,p)){await setMode(env,e,'human');await state(env,e,'handoff','reply_limit');return;}
+  const rows=await list(env,'SELECT id,title,answer FROM knowledge WHERE tenant=? AND active=1 ORDER BY id LIMIT 500',e.tenant);
+  const history=(await list(env,"SELECT body,reply FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? AND state='sent' AND received<=? AND id<>? ORDER BY received DESC LIMIT 8",...convKeys(e),e.received,e.id)).reverse();
+  const decision=e.body==='[mídia não suportada]'?{reply:HANDOFF,mode:'human',reason:'unsupported_media'}:await decide({text:e.body,history,rows,complete:args=>metered(env,e,p,args)});
+  if(decision.mode)await setMode(env,e,decision.mode);
+  const token=own(safeMap(env.META_CHANNEL_TOKENS),e.tenant+':'+e.channel+':'+e.account);
+  const enabled=await stmt(env,'SELECT t.enabled,c.enabled AS channel_enabled FROM tenants t JOIN channels c ON c.tenant=t.id WHERE t.id=? AND c.channel=? AND c.account=?',e.tenant,e.channel,e.account).first();
+  if(!enabled?.enabled||!enabled.channel_enabled){await state(env,e,'handoff','disabled_before_send');return;}
+  const latest=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
+  if(latest&&latest.mode!=='auto'&&latest.mode!==decision.mode){await state(env,e,'handoff','human_override');return;}
+  // Persist before network I/O. Ambiguous outbound requests are never retried automatically.
+  await state(env,e,'sending',decision.reason,decision.reply);
+  try{
+   const id=await sendMessage({event:e,reply:decision.reply,token,version:env.META_GRAPH_VERSION});
+   await state(env,e,'sent',decision.reason,decision.reply,id);
+  }catch{await state(env,e,'unknown','delivery_unconfirmed',decision.reply);await setMode(env,e,'human');}
+ }catch{await state(env,e,'handoff','processing_failure');await setMode(env,e,'human');}
+}
+async function admin(request,env,url,tenant){
+ const exists=await stmt(env,'SELECT id,name,enabled,monthly_limit,reply_limit FROM tenants WHERE id=?',tenant).first();
+ if(!exists)return json({error:'not_found'},404);
+ const path=url.pathname.slice('/api/admin/'.length);
+ if(request.method==='GET'){
+  if(path==='overview')return json({tenant:exists,usage:await list(env,'SELECT * FROM usage WHERE tenant=? ORDER BY period DESC LIMIT 12',tenant),channels:await list(env,'SELECT channel,account,enabled FROM channels WHERE tenant=?',tenant)});
+  if(path==='knowledge')return json(await list(env,'SELECT id,title,answer,active FROM knowledge WHERE tenant=? ORDER BY id LIMIT 500',tenant));
+  if(path==='events')return json(await list(env,"SELECT channel,account,id,sender,body,received,state,reply,reason FROM events WHERE tenant=? ORDER BY created DESC LIMIT 100",tenant));
+  return json({error:'not_found'},404);
+ }
+ if(request.method!=='POST')return json({error:'method'},405);
+ const b=parse(await readBody(request));
+ if(path==='knowledge'){
+  if(!validId(b.id)||typeof b.title!=='string'||!b.title.trim()||b.title.length>150||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>900||typeof b.active!=='boolean')return json({error:'invalid'},400);
+  const count=await stmt(env,'SELECT COUNT(*) AS n FROM knowledge WHERE tenant=?',tenant).first();
+  const old=await stmt(env,'SELECT id FROM knowledge WHERE tenant=? AND id=?',tenant,b.id).first();
+  if(!old&&count.n>=500)return json({error:'limit'},409);
+  await stmt(env,'INSERT INTO knowledge(tenant,id,title,answer,active) VALUES(?,?,?,?,?) ON CONFLICT(tenant,id) DO UPDATE SET title=excluded.title,answer=excluded.answer,active=excluded.active',tenant,b.id,b.title.trim(),b.answer.trim(),Number(b.active)).run();return json({ok:true});
+ }
+ if(path==='mode'){
+  if(!['whatsapp','instagram'].includes(b.channel)||!validId(b.account)||!validId(b.sender)||!['auto','human','optout'].includes(b.mode))return json({error:'invalid'},400);
+  const channel=await stmt(env,'SELECT account FROM channels WHERE tenant=? AND channel=? AND account=?',tenant,b.channel,b.account).first();
+  if(!channel)return json({error:'not_found'},404);
+  const previous=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,tenant,b.channel,b.account,b.sender).first();
+  if(previous?.mode==='optout'&&b.mode!=='optout')return json({error:'requires_verified_optin'},409);
+  await setMode(env,{tenant,channel:b.channel,account:b.account,sender:b.sender},b.mode);return json({ok:true});
+ }
+ return json({error:'not_found'},404);
+}
+export default {
+ async fetch(request,env){
+  const url=new URL(request.url);
+  try{
+   if(url.pathname==='/health'&&request.method==='GET')return json({service:'iris',live:env.IRIS_LIVE==='true'});
+   if(url.pathname==='/webhooks/meta')return await webhook(request,env,url);
+   if(url.pathname.startsWith('/api/admin/')){
+    const tenant=await auth(request,env);return tenant?await admin(request,env,url,tenant):json({error:'unauthorized'},401);
+   }
+   return json({error:'not_found'},404);
+  }catch(e){return json({error:e?.message==='body_limit'?'body_limit':'request_failed'},e?.message==='body_limit'?413:500);}
+ },
+ async queue(batch,env){
+  for(const msg of batch.messages){try{await processEvent(env,msg.body);msg.ack();}catch{msg.retry({delaySeconds:30});}}
+ },
+ async scheduled(controller,env){
+  if(env.IRIS_LIVE!=='true')return;
+  const stale=now()-5*60000;
+  // Stale sends require human reconciliation; never blindly replay an ambiguous delivery.
+  const stuck=await list(env,"SELECT * FROM events WHERE state IN ('processing','sending') AND changed<? LIMIT 100",stale);
+  for(const e of stuck){await setMode(env,e,'human');await state(env,e,e.state==='sending'?'unknown':'handoff','stale_processing',e.reply);}
+  const pending=await list(env,"SELECT tenant,channel,account,id FROM events WHERE state='pending' AND created<? ORDER BY created LIMIT 100",now()-60000);
+  for(const e of pending)await env.INBOX.send(e);
+ }
+};
