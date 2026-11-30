@@ -2,7 +2,7 @@
 
 - Este é o monorepo canônico da divisão Eidos, branch padrão `main`. Não usar GitHub Actions.
 - NeedTech é cliente pagante e permanece em repositório independente; incluir somente link no portfólio, nunca copiar código privado do produto.
-- Todas as páginas de prospects são conceitos não oficiais. Exibir aviso visível em todas as páginas, bloquear indexação e nunca inventar avaliação, portfólio, foto real, parceria, endereço, certificação ou preço de um prospect.
+- Todas as páginas de prospects devem ter acabamento de produto final. É proibido incluir avisos, marcas, links ou textos de demonstração, protótipo, conceito comercial ou promoção da Eidos na interface, título e descrição do site do prospect. A classificação comercial de demonstração fica exclusivamente no catálogo/portfólio institucional e documentação interna. Manter noindex e nunca afirmar que o site é oficial ou contratado, nem inventar avaliações, portfólio, fotos reais, parceria, endereço, certificações, preços ou serviços. Contatos não verificados não devem ser ativados; informar limitações funcionais específicas sem rotular o site como demonstração.
 - Adicionar novos clientes ao catálogo `src/demos.js`; indicar status comercial e verificação das fontes. A publicação pública de domínios depende de validação de identidade e revisão humana.
 - `src/index.js` é o site institucional existente, preservado; `src/router.js` faz roteamento por hostname e `/preview/:slug`.
 - Qualquer mudança em roteamento deve rodar `npm test` antes do deploy na Cloudflare; testar pelo menos o portal Eidos, 1 demo por nicho, acessibilidade e mobile.
