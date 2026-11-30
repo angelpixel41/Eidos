@@ -69,13 +69,13 @@ function renderBrenna() {
  const chapters = [
   { key: "faciais", label: "Cuidados faciais", id: "DTQ2DixD7Gd", image: "Produto profissional de cuidados de pele", text: "Conheça os cuidados faciais divulgados pelo espaço. Consulte o perfil ou fale pelo WhatsApp para saber mais." },
   { key: "unhas", label: "Unhas", id: "DaGfYsFEQNq", image: "Trabalho de unhas e assinatura visual do espaço", text: "Veja um trabalho publicado pelo Espaço Brenna Vilas Bôas e consulte a disponibilidade pelo WhatsApp." },
-  { key: "estetica", label: "Estética", id: "DQXfh9gD_qM", image: "Publicação de Botox Day", text: "Publicação de Botox Day do espaço. Confirme diretamente quais procedimentos estão disponíveis." }
+  { key: "estetica", label: "Estética", id: "DQXfh9gD_qM", image: "Publicação de Botox Day", text: "Publicação de Botox Day do espaço. Consulte a programação e as condições atuais pelo WhatsApp." }
  ];
  const photo = (id, description, loading = "lazy") => `<figure class="photo">
   <div class="photo-frame"><iframe title="Instagram: ${description}" src="https://www.instagram.com/p/${id}/embed/" loading="${loading}" referrerpolicy="strict-origin-when-cross-origin" width="400" height="660"></iframe></div>
-  <figcaption><a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">Ver publicação original no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+  <figcaption><a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">Ver publicação original no Instagram <span class="arrow" aria-hidden="true"></span></a></figcaption>
  </figure>`;
- const link = (url, label, className = "") => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+ const link = (url, label, className = "") => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span class="arrow" aria-hidden="true"></span></a>`;
  const fan = `<div class="fan" aria-hidden="true">${Array.from({length: 9}, (_, index) => `<span style="--i:${index}"></span>`).join("")}</div>`;
 
  return `<!doctype html>
@@ -120,7 +120,10 @@ function renderBrenna() {
  .btn:hover {background:#ac744027}
  .btn.primary {background:var(--gold);border-color:var(--gold);color:var(--ink)}
  .btn.primary:hover {background:#ffdab0;border-color:#ffdab0}
- .btn span {display:inline-block;font-family:system-ui,sans-serif}
+ .arrow {display:inline-block;position:relative;width:.72em;height:.72em;vertical-align:.05em;flex:none}
+ .arrow::before,.arrow::after {content:"";position:absolute}
+ .arrow::before {top:0;right:0;width:.42em;height:.42em;border-top:1px solid;border-right:1px solid}
+ .arrow::after {bottom:0;left:0;width:.83em;height:1px;background:currentColor;transform:rotate(-45deg);transform-origin:left center}
  .hero-stage {position:relative;isolation:isolate}
  .hero-light {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 37%,#543423 0%,var(--ink) 65%)}
  .hero {position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:2rem;padding-block:clamp(2.5rem,6vw,5.2rem)}
