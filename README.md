@@ -20,7 +20,7 @@
 
 Prioridade inicial: Web e Ads. Gestão mensal e verba de mídia são separadas; não garantir vendas nem iniciar gastos sem autorização. Creative e Automation são complementares, mediante escopo e validação.
 
-O Seraphim é o projeto canônico de CRM; não criar outro CRM no Eidos. Veja [plano de expansão](docs/expansao-digital.md).
+O Seraphim é o projeto canônico de CRM; não criar outro CRM no Eidos. Será oferecido como **Seraphim CRM standalone**, integrável à suite de supply chain, após homologação. Veja [plano de expansão](docs/expansao-digital.md), [preparação comercial e técnica](docs/seraphim-crm.md), [contrato proposto](docs/seraphim-crm-contract.md) e [handoff para Seraphim](docs/seraphim-crm-handoff.md).
 
 ## Inventário de demonstrações
 
@@ -51,6 +51,8 @@ Os conceitos são **propostas de design**, não representam contratação, autor
 - `legacy/`: cópias dos cinco READMEs dos repositórios satélites antes da consolidação.
 - `AGENTS.md`: regras para Codex e colaboradores.
 - `docs/monorepo.md`: guia arquitetural, migração e segurança.
+- `src/integrations/seraphim-crm.js`: adaptador server-to-server proposto, desativado por padrão e não conectado a rotas públicas.
+- `tests/seraphim-crm.test.mjs`: testes unitários do adaptador com rede simulada.
 - `tests/demos.test.mjs`: testes de rotas, segurança e renderização.
 
 ```sh
