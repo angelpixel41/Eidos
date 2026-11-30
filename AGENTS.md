@@ -18,3 +18,8 @@
 - Reaproveitar Phanes e Thoth apenas quando houver capacidade validada, sem duplicar motores ou infraestrutura. Projetos de clientes existentes permanecem separados.
 - Contas de anúncios, orçamento, cobrança, ativos e dados devem pertencer ao cliente; nenhuma campanha ou despesa sem autorização. Relatórios distinguem leads de vendas, sem promessa de desempenho. Tratamento de dados e rastreamento exigem base legal, transparência e controles de acesso.
 - Para novos serviços e mudanças no institucional, manter catálogo, site e documentação consistentes; testar antes de publicar.
+
+## Seraphim CRM standalone
+- Seguir docs/seraphim-crm.md e docs/seraphim-crm-contract.md. Desenvolvimento do CRM-only e integrações supply chain ocorre no Seraphim; Eidos é canal comercial e consumidor da API.
+- Não conectar o adaptador a formulários públicos nem habilitar tráfego real antes de homologação documentada, autorização e revisão de segurança. Instância server-side por tenant; nunca expor credenciais no cliente. O contrato é proposto, não API publicada.
+- Não vender CRM como disponível antes dos gates de lançamento. Manter oferta independente de Ads e permitir habilitar supply chain no Seraphim sem duplicar cadastros.
