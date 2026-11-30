@@ -17,6 +17,9 @@ export default {
   const u=new URL(request.url);
   const hostname=u.hostname.toLowerCase();
   const method=request.method.toUpperCase();
+  if(method==="POST" && hostname==="eidos."+zone && u.pathname==="/events"){
+    return institutional.fetch(request,env,ctx);
+  }
   if(!["GET","HEAD"].includes(method))return respond("Método não permitido",405,{"allow":"GET, HEAD","content-type":"text/plain; charset=utf-8"});
   // Preview is intentionally non-indexable and makes no claims of affiliation.
   let slug=null;
