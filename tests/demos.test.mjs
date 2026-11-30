@@ -55,3 +55,21 @@ test("FASTT CLEAN dedicated design is safe, responsive and source-linked",async(
  const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/fastt-clean"));
  assert.equal(await preview.text(),h);
 });
+
+test("Brenna redesign is isolated and transparent",async()=>{
+ const direct=await router.fetch(new Request("https://brenna-vilas-boas.pixelinfinite.com.br/"));
+ const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/brenna-vilas-boas"));
+ const html=await direct.text();
+ assert.equal(await preview.text(),html);
+ assert.match(html,/Sua beleza,/);
+ assert.match(html,/5561999951024/);
+ assert.match(html,/Imagem ilustrativa/);
+ assert.match(html,/prefers-reduced-motion/);
+ assert.equal((html.match(/<img /g)||[]).length,5);
+ assert.doesNotMatch(html,/<form\b/i);
+ assert.match(direct.headers.get("content-security-policy"),/https:\/\/images\.pexels\.com/);
+ assert.match(direct.headers.get("x-robots-tag"),/noindex/);
+ const other=await router.fetch(new Request("https://fastt-clean.pixelinfinite.com.br/"));
+ assert.doesNotMatch(other.headers.get("content-security-policy"),/images\.pexels\.com/);
+ assert.doesNotMatch(await other.text(),/5561999951024/);
+});
