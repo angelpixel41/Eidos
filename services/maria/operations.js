@@ -40,7 +40,7 @@ export async function action(env,e){
   const value=/^\+?[0-9]{8,15}$/.test(phone)?{phone}: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)?{email:contact}:null;
   if(!name||!value)return {reply:'Não consegui validar o contato. Confira o telefone ou e-mail.',reason:'lead_format'};
   const key='iris-'+crypto.randomUUID();
-  const payload={external_id:key,source:'other',contact:{name,...value},attribution:{utm_source:e.channel,utm_medium:'iris'},captured_at:new Date(e.received).toISOString()};
+  const payload={external_id:key,source:'other',contact:{name,...value},attribution:{utm_source:e.channel,utm_medium:'maria'},captured_at:new Date(e.received).toISOString()};
   await st(env,'INSERT OR IGNORE INTO iris_crm_outbox(tenant,id,channel,account,sender,payload,next_attempt,changed) VALUES(?,?,?,?,?,?,?,?)',e.tenant,key,e.channel,e.account,e.sender,JSON.stringify(payload),now(),now()).run();
   const row=await get(env,'SELECT * FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=?',...ckeys(e));
   const status=row.status==='pending'?await flushLead(env,row):row.status;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decide,fixed,retrieve,renderDecision,groq,HANDOFF} from '../services/iris/engine.js';
-import {incoming,withinWindow,signed,sendMessage} from '../services/iris/channels.js';
+import {decide,fixed,retrieve,renderDecision,groq,HANDOFF} from '../services/maria/engine.js';
+import {incoming,withinWindow,signed,sendMessage} from '../services/maria/channels.js';
 const rows=[{id:'p',title:'Preço de limpeza',answer:'A limpeza custa R$ 100.'},{id:'h',title:'Horário',answer:'Atendemos de segunda a sexta.'}];
 test('greeting bypasses LLM',async()=>{const d=await decide({text:'Olá!',rows,complete:()=>assert.fail()});assert.equal(d.reason,'greeting')});
 test('optout and explicit human',()=>{assert.equal(fixed('parar').mode,'optout');assert.equal(fixed('quero um humano').mode,'human')});

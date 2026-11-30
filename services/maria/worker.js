@@ -173,7 +173,7 @@ export default {
   const url=new URL(request.url);
   try{
    if(request.method==='GET'&&(url.pathname==='/admin'||url.pathname==='/admin.js'))return new Response(url.pathname==='/admin'?dashboard:dashboardScript,{headers:{'Content-Type':url.pathname==='/admin'?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"}});
-   if(url.pathname==='/health'&&request.method==='GET')return json({service:'iris',live:env.IRIS_LIVE==='true'});
+   if(url.pathname==='/health'&&request.method==='GET')return json({service:'iris',product:'Maria',live:env.IRIS_LIVE==='true'});
    if(url.pathname==='/webhooks/stripe')return request.method==='POST'?await stripeWebhook(request,env,await readBody(request,262144)):json({error:'method'},405);
    if(url.pathname==='/webhooks/meta')return await webhook(request,env,url);
    if(url.pathname.startsWith('/api/admin/')){
