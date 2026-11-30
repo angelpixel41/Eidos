@@ -34,8 +34,8 @@ test("SEO sitemap, OG image and strict unknown routing",async()=>{
  const site=await(await get("/sitemap.xml")).text();
  for(const path of ["/web","/ads","/cases/needtech","/privacidade"])assert.ok(site.includes(base+path));
  assert.ok(!site.includes(base+"/briefing"));
- const og=await get("/og-cover.svg");assert.equal(og.status,200);assert.match(og.headers.get("content-type"),/svg/);
- assert.match(await og.text(),/EIDOS/);
+ const og=await get("/og-cover.png");assert.equal(og.status,200);assert.match(og.headers.get("content-type"),/png/);
+ assert.ok((await og.arrayBuffer()).byteLength>1000);
  assert.equal((await get("/unknown-route")).status,404);
  assert.equal((await get("/contato")).status,302);
 });

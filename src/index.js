@@ -1,3 +1,4 @@
+import {EIDOS_OG_PNG} from "./site-v3-og.js";
 import {enhanceEidosHome} from "./site-v3-home.js";
 import {renderEidosPage,renderEidosOg,renderEidosSitemap} from "./site-v3-pages.js";
 import {recordEidosEvent} from "./site-v3-analytics.js";
@@ -12,6 +13,7 @@ export default {
   if(!["GET","HEAD"].includes(request.method.toUpperCase()))return new Response("Método não permitido",{status:405,headers:{"allow":"GET, HEAD","content-type":"text/plain; charset=utf-8"}});
   if(url.pathname==="/health")return new Response(request.method==="HEAD"?null:JSON.stringify({status:"ok",service:"eidos"}),{headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
   if(url.pathname==="/favicon.svg")return new Response(request.method==="HEAD"?null:FAVICON,{headers:{"content-type":"image/svg+xml; charset=utf-8","cache-control":"public, max-age=86400"}});
+  if(url.pathname==="/og-cover.png")return new Response(request.method==="HEAD"?null:Uint8Array.from(atob(EIDOS_OG_PNG),c=>c.charCodeAt(0)),{headers:{"content-type":"image/png","cache-control":"public, max-age=86400","x-content-type-options":"nosniff"}});
   if(url.pathname==="/og-cover.svg")return new Response(request.method==="HEAD"?null:renderEidosOg(),{headers:{"content-type":"image/svg+xml; charset=utf-8","cache-control":"public, max-age=86400","x-content-type-options":"nosniff"}});
   if(url.pathname==="/robots.txt")return new Response(request.method==="HEAD"?null:"User-agent: *\\nAllow: /\\nDisallow: /preview\\nDisallow: /briefing\\nSitemap: https://eidos.pixelinfinite.com.br/sitemap.xml\\n",{headers:{"content-type":"text/plain; charset=utf-8"}});
   if(url.pathname==="/sitemap.xml")return new Response(request.method==="HEAD"?null:renderEidosSitemap(),{headers:{"content-type":"application/xml; charset=utf-8"}});

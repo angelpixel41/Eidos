@@ -11,8 +11,8 @@ function pageShell(page,css,client){
 <meta name="robots" content="${page.noindex?"noindex,follow":"index,follow"}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${page.desc}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${base}/og-cover.svg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${base}/og-cover.svg">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${base}/og-cover.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${base}/og-cover.png">
 <link rel="canonical" href="${url}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ function subPage(path){
   noindex:true,
   body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Comece por uma ideia</span><h1>Vamos dar forma<br><em>ao seu projeto?</em></h1><p>Preencha o que já souber. O resumo é preparado no seu dispositivo e só será compartilhado se você escolher enviá-lo.</p></div></section>
   <div class="lp-body"><div class="lp-container"><section class="lp-section"><span class="lp-kicker">Briefing inicial / sem compromisso</span><h2>Conte o que você imagina.</h2><div class="lp-brief">
-  <form id="eidos-brief" class="lp-form" novalidate="false" autocomplete="on">
+  <form id="eidos-brief" class="lp-form" autocomplete="on">
    <label>Seu nome (opcional)<input name="nome" maxlength="100" autocomplete="name" placeholder="Como podemos chamar você?"></label>
    <label>Empresa ou projeto (opcional)<input name="empresa" maxlength="110" autocomplete="organization" placeholder="Nome do negócio ou ideia"></label>
    <label>Qual serviço procura? <select name="servico" required><option value="">Selecione</option><option>Site institucional</option><option>Landing page</option><option>E-commerce</option><option>Meta Ads</option><option>Google Ads</option><option>Web + Ads</option><option>Identidade visual / interface</option><option>Outro projeto</option></select></label>
