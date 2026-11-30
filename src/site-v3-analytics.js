@@ -27,5 +27,6 @@ export async function recordEidosEvent(request,env){
     try { env.EIDOS_ANALYTICS.writeDataPoint({blobs:[obj.event,"eidos-site"],doubles:[1]}); }
     catch{return new Response(null,{status:204,headers:HEADERS});}
   }
+  else { console.log("eidos-site-event",obj.event); }
   return new Response(null,{status:204,headers:HEADERS});
 }
