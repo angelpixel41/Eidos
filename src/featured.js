@@ -212,9 +212,126 @@ function renderBrenna() {
   .hero .btn {padding-inline:.72rem}
   .gallery-head {margin-bottom:.9rem}
  }
+
+/* Golden thread: one motion language, native scroll, touch and keyboard. */
+:root{--gold-bright:#ffe1ac;--rose:#bd7d6a;--thread:#be8a52}
+.hero-stage{overflow:clip}
+.hero-light{background:radial-gradient(ellipse at 85% 25%,#62402c 0%,#302119 33%,#1e1915 72%)}
+.hero{min-height:min(820px,90svh);gap:clamp(2rem,6vw,7rem)}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:.8rem}
+.hero-copy .eyebrow::before{content:"";width:35px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(3.4rem,8.2vw,8.4rem);line-height:.99;letter-spacing:-.068em}
+.hero h1 em{font-style:italic;color:var(--gold-bright)}
+.hero .intro{max-width:40ch;line-height:1.7}
+.hero .photo{position:relative;z-index:1}
+.hero .photo-frame{padding:8px;background:#231912;border:1px solid #e8bd8780;border-radius:6px;overflow:hidden;box-shadow:0 25px 80px #08050380}
+.hero .photo::before{content:"";position:absolute;inset:-16px 17px 35px -16px;border:1px solid #e8bd8760;border-radius:6px;pointer-events:none;z-index:-1}
+.hero .photo iframe{background:#fff}
+.hero .photo figcaption{color:#e8d5bf}
+.hero-mark{font:500 clamp(6rem,18vw,19rem)/.8 var(--serif);position:absolute;inset:auto auto -2rem 2%;color:#e9be8712;pointer-events:none;user-select:none;z-index:-1}
+.hero-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+.hero-ribbon path{fill:none;stroke:#e8bd87;stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.hero-ribbon .thread-glow{stroke:#e8bd8740;stroke-width:18}
+.hero-ribbon .thread-secondary{stroke:#e8bd8740}
+.scroll-cue{display:inline-flex;gap:.8rem;align-items:center;margin-top:2.1rem;text-decoration:none;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#e9cda8}
+.scroll-cue .cue-icon{width:26px;height:42px;border:1px solid #e8bd8770;border-radius:20px;display:grid;place-items:center}
+.scroll-cue .cue-icon::after{content:"";width:1px;height:13px;background:var(--gold-bright);transform-origin:top}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:9;pointer-events:none}
+.read-progress i{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#b9794f,#ffe1ac)}
+.ritual{position:relative;isolation:isolate;overflow:hidden;background:#f8f2e9;color:#31231c;padding:clamp(3.8rem,9vw,8rem) 0;border-bottom:1px solid #b88a5940}
+.ritual .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);align-items:end;gap:2rem}
+.ritual h2{font-size:clamp(2.5rem,7vw,6.8rem);line-height:1.04;letter-spacing:-.06em}
+.ritual h2 em{color:#925236;font-weight:500}
+.ritual .eyebrow{color:#925236;margin-bottom:1.1rem}
+.ritual-copy{border-left:1px solid #b88a5970;padding-left:1.4rem;color:#655449;line-height:1.8}
+.ritual svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ritual svg path{fill:none;stroke:#b47d4f55;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.gallery{background:linear-gradient(180deg,#f8f2e9,#eaddce);padding-top:clamp(3.5rem,7vw,6.5rem)}
+.gallery-head h2{font-size:clamp(3rem,8vw,7rem);line-height:.98}
+.gallery-head .eyebrow{color:#925236;margin-bottom:.65rem}
+.chapter-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #b39a8270}
+.chapter-nav a{min-width:0;justify-content:center;gap:.5rem;padding:.95rem .4rem;font-size:clamp(.75rem,1.5vw,.98rem)}
+.chapter-nav a small{font-size:.65rem;color:#805e47;letter-spacing:.07em}
+.chapter-nav a[aria-selected=true]{background:#92523610}
+.chapter{margin-top:0;border-radius:0 0 5px 5px;min-height:700px;padding:clamp(1.2rem,5vw,4.6rem)}
+.chapter-copy{position:relative;min-width:0;z-index:2}
+.chapter h3{font-size:clamp(2.5rem,6vw,6rem);overflow-wrap:anywhere}
+.chapter-index{display:flex;gap:.7rem;align-items:center;margin-bottom:1.15rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.chapter-index::before{content:"";width:35px;height:1px;background:currentColor}
+.chapter::after{inset:7% -14% 4% 33%;border-radius:49%;opacity:.5;transform:rotate(-20deg)}
+.chapter .photo-frame{overflow:hidden;padding:6px;border-radius:4px;background:#fff}
+.chapter .photo iframe{background:#fff}
+.chapter-controls{display:none;align-items:center;justify-content:space-between;padding:.8rem .2rem;gap:1rem;border-bottom:1px solid #b39a8270;color:#654d3b}
+.chapter-controls[data-ready]{display:flex}
+.chapter-controls button{appearance:none;font:inherit;min-width:44px;min-height:44px;border:1px solid #8d6c5170;background:transparent;color:#41281f;border-radius:50%;cursor:pointer}
+.chapter-controls button:active{background:#41281f;color:#fff}
+.chapter-controls button[disabled]{opacity:.35;cursor:default}
+.chapter-count{font-size:.77rem;letter-spacing:.14em}
+.chapter-progress{flex:1;height:1px;background:#a7826040;max-width:150px;overflow:hidden}
+.chapter-progress i{display:block;height:100%;width:100%;transform:scaleX(.33333);transform-origin:left;background:#925236}
+.contact{position:relative;isolation:isolate;overflow:hidden;background:#2e2019;color:#f8f2e9;padding-block:clamp(4rem,9vw,8rem)}
+.contact .eyebrow{color:#e8bd87}
+.contact h2 em{color:var(--gold-bright)}
+.contact .contact-copy{color:#e6d6c5}
+.contact::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:-30% -20% -35% 35%;border:1px solid #e8bd8750;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 0 28px #e8bd8709,0 0 0 62px #e8bd8709}
+.motion-pause{position:absolute;right:1rem;top:1rem;background:#1e1915;color:#f8f2e9;border:1px solid #e8bd8755;padding:.55rem .75rem;font:600 .72rem/1.3 "DM Sans",system-ui;z-index:2;cursor:pointer;min-height:44px}
+.motion-pause[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .hero .photo{animation:cover-open 1.05s .08s var(--ease) both}
+ .hero .photo::before{animation:frame-arrive 1.2s .12s var(--ease) both}
+ .hero-copy .eyebrow,.hero .intro,.hero .actions,.scroll-cue{animation:arrive .75s var(--ease) both}
+ .hero .intro{animation-delay:.12s}.hero .actions{animation-delay:.18s}.scroll-cue{animation-delay:.28s}
+ .hero-ribbon .thread-main{stroke-dasharray:1;stroke-dashoffset:1;animation:thread-draw 1.65s .05s var(--ease) both}
+ .hero-ribbon .thread-secondary{animation:arrive 1.2s .12s var(--ease) both}
+ .fan span{animation-duration:1.65s}
+ .scroll-cue .cue-icon::after{animation:cue-pulse 1.45s .25s var(--ease) 3}
+ .chapter[data-enter] .photo{animation:cover-open .68s var(--ease) both}
+ .chapter[data-enter] .chapter-copy{animation:chapter-in .55s var(--ease) both}
+ .chapter-progress i{transition:transform .55s var(--ease)}
+ .btn{position:relative;overflow:hidden;transition:background .22s,transform .22s var(--ease)}
+ .btn.primary::after{content:"";position:absolute;inset:-50% auto -50% -50%;width:20%;background:#fff5;transform:skewX(-25deg);pointer-events:none}
+ .btn.primary:hover::after,.btn.primary:focus-visible::after{animation:sheen .7s var(--ease)}
+ .btn:active{transform:scale(.97)}
+ .motion-on [data-reveal]:not([data-seen]){opacity:.22;transform:translateY(22px)}
+ .motion-on [data-reveal]{transition:opacity .75s var(--ease),transform .75s var(--ease)}
+ .motion-on [data-reveal][data-seen]{opacity:1;transform:none}
+}
+@keyframes cover-open{from{clip-path:inset(0 0 92% 0);transform:translateY(12px);opacity:.65}to{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes frame-arrive{from{opacity:0;transform:translate(12px,12px)}to{opacity:1;transform:none}}
+@keyframes thread-draw{to{stroke-dashoffset:0}}
+@keyframes cue-pulse{0%,100%{transform:translateY(-4px) scaleY(.5);opacity:.5}50%{transform:translateY(5px) scaleY(1);opacity:1}}
+@keyframes chapter-in{from{opacity:.25;transform:translateX(var(--shift,1.55rem))}to{opacity:1;transform:none}}
+@keyframes sheen{to{left:130%}}
+@media(max-width:850px){
+ .hero{min-height:0;gap:2.6rem;padding-top:3.3rem;padding-bottom:2.7rem}
+ .hero h1{font-size:clamp(3.1rem,11.6vw,6.2rem)}
+ .hero .photo{max-width:420px;width:calc(100% - 8px);justify-self:center}
+ .hero .photo::before{inset:-10px 12px 28px -8px}
+ .hero-ribbon{width:165%;left:-40%;opacity:.85}
+ .hero-mark{font-size:44vw;bottom:0}
+ .ritual .wrap{grid-template-columns:1fr;gap:1.25rem}
+ .ritual-copy{max-width:42ch}
+ .chapter{min-height:0;gap:1.5rem;padding:1.35rem}
+ .chapter .photo{width:min(100%,420px)}
+ .motion-pause{right:.65rem;top:.4rem}
+ .hero-copy .eyebrow{padding-right:0;margin-top:.3rem}
+ .chapter-nav a{flex-direction:column;gap:.12rem;text-align:center;line-height:1.25}
+ .chapter h3{font-size:clamp(2.65rem,9vw,4.6rem)}
+ .contact h2{font-size:clamp(3.2rem,10vw,5rem)}
+ .mobile-cta{display:flex;position:fixed;inset:auto 0 0;justify-content:center;background:#1e1915;z-index:4;padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom));border-top:1px solid #e8bd8755}
+ .mobile-cta .btn{width:100%}
+ footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:5rem}
+}
+html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.motion-paused [data-reveal]{opacity:1!important;transform:none!important}
+html.motion-paused .thread-main{stroke-dashoffset:0!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.read-progress,.motion-pause{display:none!important}}
+
 </style>
 </head>
-<body>
+<body data-motion-version="golden-thread-2026-11-30">
+<div class="read-progress" aria-hidden="true"><i></i></div>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <div class="notice"><strong>DEMONSTRAÇÃO NÃO OFICIAL</strong> · <a href="https://eidos.pixelinfinite.com.br/">Proposta visual Eidos</a></div>
 <div class="hero-stage dark">
@@ -225,32 +342,36 @@ function renderBrenna() {
  <main id="main">
   <div class="hero-light">
    ${fan}
+   <svg class="hero-ribbon" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="thread-glow" d="M-70 700 C220 820 380 50 640 200 S870 810 1280 70"/><path class="thread-secondary" d="M-80 640 C220 790 370 10 660 170 S900 790 1280 10"/><path class="thread-main" pathLength="1" d="M-70 700 C220 820 380 50 640 200 S870 810 1280 70"/></svg><span class="hero-mark" aria-hidden="true">B.</span><button class="motion-pause" type="button" hidden aria-pressed="false">Pausar movimento</button>
   <section class="wrap hero" aria-labelledby="hero-title">
    <div class="hero-copy">
     <p class="eyebrow">Beleza &amp; autocuidado · Planaltina, DF</p>
     <h1 id="hero-title"><span class="title-line"><span>Sua beleza,</span></span> <span class="title-line"><span>seu <em>momento.</em></span></span></h1>
     <p class="intro">Cílios, unhas, cuidados faciais e depilação a laser em Planaltina.</p>
     <div class="actions">${link(whatsapp,"Consultar pelo WhatsApp","btn primary")}<a class="btn" href="#servicos">Explorar portfólio</a></div>
+    <a class="scroll-cue" href="#ritual"><span class="cue-icon" aria-hidden="true"></span>Descubra seu ritual</a>
    </div>
    ${photo("DaIUK1HDfDd","Trabalho de cílios e sobrancelhas publicado pelo espaço","eager")}
   </section>
   </div>
+  <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="wrap"><div data-reveal><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title">A beleza mora<br>nos <em>detalhes.</em></h2></div><div class="ritual-copy" data-reveal>Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.</div></div></section>
   <section id="servicos" class="gallery" aria-labelledby="gallery-title">
    <div class="wrap">
-    <div class="gallery-head"><h2 id="gallery-title">De perto.</h2><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
+    <div class="gallery-head" data-reveal><div><p class="eyebrow">02 · Portfólio</p><h2 id="gallery-title">De perto.</h2></div><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
     <div class="chapter-nav" data-chapter-nav>
-     ${chapters.map(({key,label}) => `<a id="tab-${key}" href="#${key}">${label}</a>`).join("")}
+     ${chapters.map(({key,label},index) => `<a id="tab-${key}" href="#${key}"><small aria-hidden="true">0${index+1}</small>${label}</a>`).join("")}
     </div>
-    ${chapters.map(({key,label,id,image,text}) => `<div id="${key}" class="chapter">
-     <div class="chapter-copy"><h3>${label}</h3><p>${text}</p><div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
+    ${chapters.map(({key,label,id,image,text},index) => `<div id="${key}" class="chapter">
+     <div class="chapter-copy"><p class="chapter-index">Ritual 0${index+1} / 03</p><h3>${label}</h3><p>${text}</p><div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
      ${photo(id,image)}
     </div>`).join("")}
+    <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="polite">01 / 03</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-next aria-label="Próximo serviço">→</button></div>
    </div>
   </section>
   <section id="espaco" class="contact" aria-labelledby="contact-title">
    <div class="wrap contact-grid">
-    <div><p class="eyebrow">Estância 5 · Planaltina-DF</p><h2 id="contact-title">Seu próximo<br>momento.</h2></div>
-    <div class="contact-copy">
+    <div data-reveal><p class="eyebrow">03 · Estância 5 · Planaltina-DF</p><h2 id="contact-title">Seu próximo<br><em>momento.</em></h2></div>
+    <div class="contact-copy" data-reveal>
      <p>Consulte horários, procedimentos e o endereço pelo WhatsApp do espaço.</p>
      <p><a href="tel:+5561996242166">(61) 99624-2166</a></p>
      <div class="actions">${link(whatsapp,"Conversar no WhatsApp","btn primary")}${link(instagram,"Instagram","btn")}</div>
@@ -267,6 +388,10 @@ function renderBrenna() {
   const tabs = [...nav.querySelectorAll("a")];
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   let selected = -1;
+  const controls=document.querySelector(".chapter-controls");
+  const prev=controls.querySelector("[data-prev]"),next=controls.querySelector("[data-next]");
+  const count=controls.querySelector(".chapter-count"),chapterProgress=controls.querySelector(".chapter-progress i");
+  controls.dataset.ready="";
 
   function select(index, animate = false) {
    if (selected === index) {
@@ -284,7 +409,12 @@ function renderBrenna() {
     else delete panel.dataset.enter;
    });
    selected = index;
+   count.textContent=String(index+1).padStart(2,"0")+" / "+String(tabs.length).padStart(2,"0");
+   chapterProgress.style.transform="scaleX("+((index+1)/tabs.length)+")";
+   prev.disabled=index===0;next.disabled=index===tabs.length-1;
   }
+  prev.addEventListener("click",()=>select(Math.max(0,selected-1),true));
+  next.addEventListener("click",()=>select(Math.min(tabs.length-1,selected+1),true));
 
   nav.setAttribute("role","tablist");
   nav.setAttribute("aria-label","Portfólio do espaço");
@@ -330,6 +460,17 @@ function renderBrenna() {
     panels[index].scrollIntoView();
    }
   });
+ })();
+ (()=>{
+  const root=document.documentElement,media=matchMedia("(prefers-reduced-motion: reduce)"),toggle=document.querySelector(".motion-pause"),progress=document.querySelector(".read-progress i"),thread=document.querySelector(".ritual-thread"),ritual=document.querySelector(".ritual");
+  let paused=media.matches,raf=0,observer;
+  const apply=()=>{root.classList.toggle("motion-paused",paused);root.classList.toggle("motion-on",!paused&&!!observer);toggle.setAttribute("aria-pressed",String(paused));toggle.textContent=paused?"Ativar movimento":"Pausar movimento";if(!paused)schedule();else{progress.style.transform="scaleX(0)";thread.style.strokeDashoffset="0";}};
+  const update=()=>{raf=0;if(paused)return;const total=root.scrollHeight-innerHeight;progress.style.transform="scaleX("+Math.max(0,Math.min(1,total>0?scrollY/total:0))+")";const rect=ritual.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height*.25)));thread.style.strokeDasharray="1";thread.style.strokeDashoffset=String(1-p);};
+  function schedule(){if(!raf&&!paused)raf=requestAnimationFrame(update);}
+  if("IntersectionObserver" in window){observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.dataset.seen="";observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));}
+  toggle.hidden=media.matches;toggle.addEventListener("click",()=>{paused=!paused;apply();});
+  media.addEventListener?.("change",e=>{paused=e.matches;toggle.hidden=e.matches;apply();});
+  addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});apply();
  })();
 </script>
 </body>
