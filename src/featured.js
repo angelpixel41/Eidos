@@ -328,9 +328,50 @@ html.motion-paused [data-reveal]{opacity:1!important;transform:none!important}
 html.motion-paused .thread-main{stroke-dashoffset:0!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.read-progress,.motion-pause{display:none!important}}
 
+
+/* Scroll choreography: continuous, reversible, no scroll trapping. */
+.hero-light{--hero-scroll:0;--hero-shift:0px;--hero-zoom:1;--hero-rise:0px}
+.ritual{--scene:0;--orbit:0deg;--bloom:.7;--word-shift:18px;--veil:.85;--thread-dash:1}
+.gallery{--gallery-shift:0px;--gallery-progress:0}
+.contact{--contact-orbit:0deg}
+.ritual .ritual-sticky{position:relative;min-height:inherit;display:grid;align-items:center}
+.ritual .ritual-sticky>.wrap{position:relative;z-index:2}
+.ritual-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;z-index:0}
+.ritual-orbit svg{position:relative;inset:auto;width:min(100vw,780px);height:auto;overflow:visible;opacity:.55}
+.ritual-orbit .orbit-line{fill:none;stroke:#b07a4d;stroke-width:.65;vector-effect:non-scaling-stroke}
+.ritual-orbit .orbit-gold{fill:none;stroke:#ac7140;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ritual-orbit .orbit-core{fill:#d7b892;opacity:.23}
+.ritual-kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#925236;margin-top:1.4rem;display:flex;align-items:center;gap:.7rem}
+.ritual-kicker i{display:block;width:48px;height:1px;background:#b98f6e;position:relative}
+.ritual-kicker i::after{content:"";position:absolute;inset:0;background:#925236;transform-origin:left;transform:scaleX(1)}
+.scene-divider{height:4px;background:#bc8a5950;overflow:hidden}
+.scene-divider i{display:block;height:100%;background:linear-gradient(90deg,#925236,#e9bf83);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ html.scroll-cinema:not(.motion-paused) .hero-light .hero-ribbon{transform:translate3d(0,var(--hero-shift),0) scale(var(--hero-zoom));transform-origin:65% 30%}
+ html.scroll-cinema:not(.motion-paused) .hero-light .hero-copy{transform:translate3d(0,var(--hero-rise),0)}
+ html.scroll-cinema:not(.motion-paused) .hero-light .photo-frame{transform:scale(var(--hero-zoom));transform-origin:center;overflow:hidden}
+ html.scroll-cinema:not(.motion-paused) .ritual{padding:0;overflow:clip;min-height:145svh}
+ html.scroll-cinema:not(.motion-paused) .ritual .ritual-sticky{position:sticky;top:0;min-height:0;height:100svh;padding-block:2.5rem 4.8rem}
+ html.scroll-cinema:not(.motion-paused) .ritual-orbit svg{transform:rotate(var(--orbit)) scale(var(--bloom))}
+ html.scroll-cinema:not(.motion-paused) .ritual-orbit .orbit-gold{stroke-dasharray:1;stroke-dashoffset:var(--thread-dash)}
+ html.scroll-cinema:not(.motion-paused) .ritual h2{transform:translate3d(0,var(--word-shift),0);opacity:var(--veil)}
+ html.scroll-cinema:not(.motion-paused) .ritual-kicker i::after{transform:scaleX(var(--scene))}
+ html.scroll-cinema:not(.motion-paused) .gallery-head>div{transform:translate3d(0,var(--gallery-shift),0)}
+ html.scroll-cinema:not(.motion-paused) .scene-divider i{transform:scaleX(var(--gallery-progress))}
+ html.scroll-cinema:not(.motion-paused) .contact::after{transform:rotate(var(--contact-orbit)) scale(1.08)}
+ @media(max-width:850px){
+  html.scroll-cinema:not(.motion-paused) .ritual{min-height:132svh}
+  html.scroll-cinema:not(.motion-paused) .ritual .ritual-sticky{height:92svh;padding:2rem 0 5rem}
+  .ritual-orbit svg{width:124vw;max-width:none}
+  .ritual .ritual-sticky>.wrap{align-content:center;gap:1.7rem}
+ }
+ @media(max-height:520px){html.scroll-cinema:not(.motion-paused) .ritual{min-height:0;padding-block:3rem}html.scroll-cinema:not(.motion-paused) .ritual .ritual-sticky{position:relative;height:auto;padding:0}}
+}
+@media(prefers-reduced-motion:reduce){.ritual-orbit{opacity:.35}}
+
 </style>
 </head>
-<body data-motion-version="golden-thread-2026-11-30">
+<body data-motion-version="scroll-cinema-v2">
 <div class="read-progress" aria-hidden="true"><i></i></div>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
@@ -354,11 +395,11 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
    ${photo("DaIUK1HDfDd","Trabalho de cílios e sobrancelhas publicado pelo espaço","eager")}
   </section>
   </div>
-  <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="wrap"><div data-reveal><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title">A beleza mora<br>nos <em>detalhes.</em></h2></div><div class="ritual-copy" data-reveal>Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.</div></div></section>
+  <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="ritual-sticky"><div class="ritual-orbit" aria-hidden="true"><svg viewBox="0 0 640 640"><circle class="orbit-core" cx="320" cy="320" r="136"/><ellipse class="orbit-line" cx="320" cy="320" rx="268" ry="156" transform="rotate(-36 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="270" ry="186" transform="rotate(32 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="234" ry="270"/><path class="orbit-gold" pathLength="1" d="M320 50 C540 50 630 340 470 510 S100 600 73 350 S200 50 320 50"/></svg></div><div class="wrap"><div><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title">A beleza mora<br>nos <em>detalhes.</em></h2></div><div class="ritual-copy">Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.<span class="ritual-kicker"><i aria-hidden="true"></i>O cuidado continua</span></div></div></div></section>
   <section id="servicos" class="gallery" aria-labelledby="gallery-title">
    <div class="wrap">
     <div class="gallery-head" data-reveal><div><p class="eyebrow">02 · Portfólio</p><h2 id="gallery-title">De perto.</h2></div><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
-    <div class="chapter-nav" data-chapter-nav>
+    <div class="scene-divider" aria-hidden="true"><i></i></div><div class="chapter-nav" data-chapter-nav>
      ${chapters.map(({key,label},index) => `<a id="tab-${key}" href="#${key}"><small aria-hidden="true">0${index+1}</small>${label}</a>`).join("")}
     </div>
     ${chapters.map(({key,label,id,image,text},index) => `<div id="${key}" class="chapter">
@@ -471,6 +512,31 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
   toggle.hidden=media.matches;toggle.addEventListener("click",()=>{paused=!paused;apply();});
   media.addEventListener?.("change",e=>{paused=e.matches;toggle.hidden=e.matches;apply();});
   addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});apply();
+ })();
+
+ (() => {
+  const root=document.documentElement, media=matchMedia("(prefers-reduced-motion: reduce)");
+  const hero=document.querySelector(".hero-light"),ritual=document.querySelector(".ritual"),gallery=document.querySelector(".gallery"),contact=document.querySelector(".contact");
+  const clamp=n=>Math.max(0,Math.min(1,n));let pending=0;
+  function set(node,values){for(const [key,value] of Object.entries(values))node.style.setProperty(key,String(value));}
+  function update(){
+   pending=0;if(media.matches||root.classList.contains("motion-paused"))return;
+   const vh=innerHeight||1;
+   const h=hero.getBoundingClientRect(),r=ritual.getBoundingClientRect(),g=gallery.getBoundingClientRect(),c=contact.getBoundingClientRect();
+   const hp=clamp(-h.top/Math.min(h.height,vh));
+   const rp=clamp((vh*.8-r.top)/Math.max(1,r.height-vh*.12));
+   const gp=clamp((vh*.9-g.top)/(vh*.68));
+   const cp=clamp((vh-c.top)/(vh*.9));
+   set(hero,{"--hero-scroll":hp.toFixed(4),"--hero-shift":(hp*64).toFixed(2)+"px","--hero-rise":(-hp*25).toFixed(2)+"px","--hero-zoom":(1+hp*.065).toFixed(4)});
+   set(ritual,{"--scene":rp.toFixed(4),"--orbit":(-36+rp*110).toFixed(2)+"deg","--bloom":(.62+rp*.65).toFixed(4),"--word-shift":(18*(1-rp)).toFixed(2)+"px","--veil":(.84+rp*.16).toFixed(4),"--thread-dash":(1-rp).toFixed(4)});
+   set(gallery,{"--gallery-shift":((1-gp)*22).toFixed(2)+"px","--gallery-progress":gp.toFixed(4)});
+   set(contact,{"--contact-orbit":(-48+cp*30).toFixed(2)+"deg"});
+  }
+  function schedule(){if(!pending&&!media.matches&&!root.classList.contains("motion-paused"))pending=requestAnimationFrame(update);}
+  function sync(){root.classList.toggle("scroll-cinema",!media.matches&&!root.classList.contains("motion-paused"));schedule();}
+  if("MutationObserver" in window){new MutationObserver(records=>{if(records.some(record=>record.attributeName==="class"))sync();}).observe(root,{attributes:true,attributeFilter:["class"]});}
+  media.addEventListener?.("change",sync);
+  addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});sync();
  })();
 </script>
 </body>
