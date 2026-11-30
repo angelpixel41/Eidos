@@ -8,7 +8,7 @@ test("catalog has 12 unique non-official concepts",()=>{
  for(const p of projects){
   assert.equal(bySlug.get(p.slug),p);
   const html=renderProject(p);
-  assert.match(html,/DEMONSTRAÇÃO NÃO OFICIAL/);
+  assert.doesNotMatch(html,/DEMONSTRAÇÃO NÃO OFICIAL|Proposta visual (da )?Eidos|Conceito Eidos|Projeto Eidos/i);
   assert.match(html,/noindex,nofollow,noarchive/);
   assert.match(html,/Nenhum dado é enviado/);
   assert.doesNotMatch(html,/wa\.me|api\.whatsapp\.com/);
@@ -37,7 +37,7 @@ test("HEAD and request safety",async()=>{
  assert.equal((await router.fetch(new Request("https://jl-vidros.pixelinfinite.com.br/",{method:"POST"}))).status,405);
 });
 
-test("featured demos include real social references but never fake forms",async()=>{for(const slug of ["ph-ar","brenna-vilas-boas","fastt-clean"]){const r=await router.fetch(new Request("https://"+slug+".pixelinfinite.com.br/"));assert.equal(r.status,200);const html=await r.text();assert.match(html,/DEMONSTRAÇÃO NÃO OFICIAL/);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/responsivo|RESPONSIVO/);assert.doesNotMatch(html,/<form/i);if(slug!=="ph-ar")assert.match(html,/instagram.com/);}});
+test("featured demos include real social references but never fake forms",async()=>{for(const slug of ["ph-ar","brenna-vilas-boas","fastt-clean"]){const r=await router.fetch(new Request("https://"+slug+".pixelinfinite.com.br/"));assert.equal(r.status,200);const html=await r.text();assert.doesNotMatch(html,/DEMONSTRAÇÃO NÃO OFICIAL|Proposta visual (da )?Eidos|Conceito Eidos|Projeto Eidos/i);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/name="viewport"/);assert.doesNotMatch(html,/<form/i);if(slug!=="ph-ar")assert.match(html,/instagram.com/);}});
 
 test("FASTT CLEAN dedicated design is safe, responsive and source-linked",async()=>{
  const url="https://fastt-clean.pixelinfinite.com.br/";
@@ -78,3 +78,5 @@ test("Brenna redesign is isolated and transparent",async()=>{
  assert.doesNotMatch(other.headers.get("content-security-policy"),/images\.pexels\.com/);
  assert.doesNotMatch(await other.text(),/5561999951024/);
 });
+
+test("all prospect pages have final-product presentation and remain non-indexable",async()=>{for(const p of projects){const direct=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/"+p.slug));const html=await direct.text();assert.equal(direct.status,200);assert.equal(await preview.text(),html);assert.match(direct.headers.get("x-robots-tag"),/noindex/);assert.doesNotMatch(html,/demonstração|protótipo|proposta visual|conceito de website|eidos\.pixelinfinite\.com\.br|\bEidos\b/i);}});
