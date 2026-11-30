@@ -26,7 +26,7 @@ Evidência do CRM Seraphim: [frontend](https://github.com/angelpixel41/Seraphim/
 - P0: atualizar institucional e documentação; organizar catálogo e propostas, sem alterar identidade visual.
 - P1: piloto Sunamita, condicionado à aprovação de briefing, oferta, políticas publicitárias, criativos e verba. Contas e ativos pertencem à cliente. Configurar rastreamento somente após aprovação e verificação de privacidade.
 - P2: validar eventos de conversão, UTMs e parâmetros de atribuição, relatório mensal com investimento, CTR, CPC, CPL, leads qualificados e vendas confirmadas quando disponíveis. Distinguir dados de plataformas e dados comerciais.
-- P3: homologar CRM Seraphim via tenant isolado, mapeamento idempotente de leads, acesso mínimo, registro de falhas e deduplicação; testar sem dados reais. Somente após validação comercializar como funcional.
+- P3: homologar Seraphim CRM standalone, com possibilidade de integração opcional à supply chain, via tenant isolado, mapeamento idempotente de leads, acesso mínimo, registro de falhas e deduplicação; testar sem dados reais. Somente após validação comercializar como funcional. Ver [preparação Eidos](seraphim-crm.md), [contrato](seraphim-crm-contract.md) e [handoff](seraphim-crm-handoff.md).
 - P4: avaliar automação de WhatsApp com canal autorizado, reaproveitamento audiovisual e expansão para novos clientes.
 
 ## Operação
