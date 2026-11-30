@@ -63,26 +63,266 @@ export function renderFeatured(slug) {
 
 
 // Dedicated editorial concept, scoped to this prospect.
-function renderBrenna(){
- const insta="https://www.instagram.com/espacobrennavilasboas/", wa="https://wa.me/5561996242166";
- const photo=(id,alt,source,width=800,hero=false)=>`<figure class="photo ${hero?"hero-photo":""}"><div class="photo-frame"><iframe title="Publicação do Instagram: ${alt}" src="https://www.instagram.com/p/${id}/embed/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen scrolling="no" width="${width}" height="${hero?740:600}"></iframe></div><figcaption>Publicação original · <a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">Instagram</a></figcaption></figure>`;
- const link=(url,label,cls="")=>`<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
- const cards=[
- ["01","Pele & estética","Anúncio de Botox Day divulgado pelo perfil; confirme procedimentos e disponibilidade.","DQXfh9gD_qM","Anúncio de Botox Day publicado pelo espaço","botox-day"],
- ["02","Cuidados da pele","Publicação de produto profissional; consulte o espaço sobre os cuidados oferecidos.","DTQ2DixD7Gd","Produto de cuidados de pele publicado pelo espaço","produto-adcos"],
- ["03","Unhas","Manicure e pedicure.","DaGfYsFEQNq","Unhas e assinatura visual publicados pelo espaço","unhas-logo"]
+function renderBrenna() {
+ const instagram = "https://www.instagram.com/espacobrennavilasboas/";
+ const whatsapp = "https://wa.me/5561996242166";
+ const chapters = [
+  { key: "faciais", label: "Cuidados faciais", id: "DTQ2DixD7Gd", image: "Produto profissional de cuidados de pele", text: "Conheça os cuidados faciais divulgados pelo espaço. Consulte o perfil ou fale pelo WhatsApp para saber mais." },
+  { key: "unhas", label: "Unhas", id: "DaGfYsFEQNq", image: "Trabalho de unhas e assinatura visual do espaço", text: "Veja um trabalho publicado pelo Espaço Brenna Vilas Bôas e consulte a disponibilidade pelo WhatsApp." },
+  { key: "estetica", label: "Estética", id: "DQXfh9gD_qM", image: "Publicação de Botox Day", text: "Publicação de Botox Day do espaço. Confirme diretamente quais procedimentos estão disponíveis." }
  ];
- return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#211d18"><title>Espaço Brenna Vilas Bôas | Conceito Eidos</title><meta name="description" content="Demonstração não oficial de uma experiência digital para o Espaço Brenna Vilas Bôas, em Planaltina."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><style>
- :root{--ink:#211d18;--muted:#6b5f50;--paper:#f7f3ed;--cream:#e8dfd3;--rose:#bba06b;--line:#d8cbb9;--serif:"Playfair Display",Georgia,serif}
- *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #9b543c;outline-offset:4px}img{display:block;width:100%;height:100%;object-fit:cover}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09}h1{font-size:clamp(3rem,6.3vw,6.3rem);letter-spacing:-.055em}h1 em{font-weight:500;color:#a48755}h2{font-size:clamp(2.3rem,4.3vw,4.4rem);letter-spacing:-.045em}h3{font-size:clamp(1.7rem,2.8vw,2.5rem)}p{max-width:60ch}small,.small{font-size:.78rem}.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}.notice{padding:8px 16px;background:var(--ink);color:#fff8f0;text-align:center;font-size:.72rem;line-height:1.5}.notice a{font-weight:700}.skip{position:absolute;top:-100px;left:12px;background:white;padding:10px;z-index:10}.skip:focus{top:12px}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1.05}.brand-mark{font:italic 1.75rem var(--serif);border:1px solid #9d786d;border-radius:50% 50% 44% 44%;padding:8px 12px}.brand strong{font:500 1.25rem var(--serif);display:block}.brand small{font-size:.62rem;letter-spacing:.23em;text-transform:uppercase}.nav nav{display:flex;gap:26px;align-items:center;font-size:.83rem}.nav nav a{text-decoration:none}.btn{min-height:48px;padding:13px 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:.9rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}.btn:hover{background:#4b4132;transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--ink)}.btn.outline:hover{background:var(--cream)}.eyebrow{font-size:.7rem;text-transform:uppercase;font-weight:700;letter-spacing:.2em;color:var(--muted);margin-bottom:18px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center;padding:64px 0 55px}.hero-copy p:not(.eyebrow){margin-top:24px;color:var(--muted);font-size:1.05rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero-visual{position:relative;min-width:0}.photo-frame{background:linear-gradient(145deg,#eed8c8,#c89c8d);overflow:hidden;aspect-ratio:4/4.5;position:relative}.photo-frame:before{content:"";position:absolute;inset:12%;border:1px solid #fff8;border-radius:50% 50% 4% 4%;pointer-events:none}.photo-frame iframe{position:relative;display:block;width:100%;height:600px;border:0;background:#fff}.identity-card{aspect-ratio:5/4;background:#211d18;color:#f7f3ed;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #bba06b}.identity-card span,.identity-card small{font-size:.68rem;letter-spacing:.15em;color:#e3cfac}.identity-card strong{font:500 clamp(1.8rem,3vw,3rem) var(--serif)}.hero-photo .photo-frame{border-radius:48% 48% 4px 4px;aspect-ratio:auto}.hero-photo .photo-frame iframe{height:740px}.photo figcaption{font-size:.72rem;color:var(--muted);padding:8px 0}.hero-stamp{position:absolute;right:-12px;bottom:45px;background:var(--paper);padding:12px 18px;border:1px solid var(--line);font:italic 1.3rem var(--serif);box-shadow:0 8px 32px #41282d14}.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-block:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.8rem}.section{padding:90px 0}.section-head{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:end;margin-bottom:36px}.section-head>p{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.card{min-width:0}.card .photo-frame{aspect-ratio:auto}.card .photo-frame iframe{height:600px}.card:nth-child(2){margin-top:38px}.card-copy{border-top:1px solid var(--line);padding:17px 0}.card-copy small{display:block;letter-spacing:.16em;color:var(--muted);margin-bottom:8px}.card-copy p{color:var(--muted);margin-top:10px}.note{font-size:.83rem;color:var(--muted);margin-top:24px}.space{background:var(--cream);padding:72px 0}.space-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}.space .photo-frame{aspect-ratio:5/4}.space h2{margin-bottom:18px}.space p:not(.eyebrow){color:var(--muted);margin-bottom:14px}.details{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}.details>div{border-top:1px solid var(--line);padding-top:12px}.details strong{display:block}.details p{font-size:.9rem}.social{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}.social .handle{font-size:clamp(1rem,2.4vw,1.8rem);overflow-wrap:anywhere;margin:12px 0;color:var(--muted)}.social aside{border-left:1px solid var(--line);padding-left:24px}.footer{background:var(--ink);color:var(--paper);padding:55px 0 26px}.footer .eyebrow,.footer .note{color:#edcec1}.footer a{color:inherit}.footer .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}.footer .btn:hover{background:var(--rose)}.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.legal{border-top:1px solid #ffffff42;margin-top:38px;padding-top:18px;font-size:.76rem;line-height:1.7}.legal a{text-decoration:underline}.mobile-cta{display:none}
- @media(max-width:800px){.wrap{width:calc(100% - 36px)}.nav{gap:12px;padding:16px 0;flex-wrap:wrap}.nav nav{width:100%;justify-content:space-between;gap:8px}.nav nav a{min-height:44px;display:flex;align-items:center}.nav .btn{padding:8px 10px;font-size:.78rem}.hero,.space-grid,.section-head,.social,.foot-grid{grid-template-columns:1fr}.hero{padding:40px 0 24px}.hero h1{font-size:clamp(3.1rem,11vw,5.2rem)}.hero-photo .photo-frame iframe{height:min(740px,185vw);min-height:590px}.hero-stamp{right:0;bottom:42px}.cards{grid-template-columns:1fr;gap:26px}.card:nth-child(2){margin:0}.card .photo-frame iframe{height:min(620px,180vw);min-height:530px}.section{padding:58px 0}.space{padding:48px 0}.social aside{border-left:0;padding-left:0}.footer{padding-bottom:105px}.mobile-cta{position:fixed;display:block;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);z-index:5}.mobile-cta .btn{width:100%}.details{grid-template-columns:1fr}.actions .btn{flex:1 1 auto}}
- @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
- </style></head><body><a class="skip" href="#main">Pular para o conteúdo</a><div class="notice"><strong>DEMONSTRAÇÃO NÃO OFICIAL</strong> · Proposta visual Eidos, sem vínculo ou autorização do espaço. <a href="https://eidos.pixelinfinite.com.br/">Sobre a Eidos</a></div>
- <header class="wrap nav"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">✦</span><span><strong>Brenna Vilas Bôas</strong><small>Espaço de beleza</small></span></a><nav aria-label="Navegação principal"><a href="#servicos">Cuidados</a><a href="#espaco">O espaço</a>${link(wa,"WhatsApp","btn")}</nav></header>
- <main id="main"><section class="wrap hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Beleza &amp; autocuidado · Planaltina, DF</p><h1 id="hero-title">Sua beleza,<br>seu <em>momento.</em></h1><p>Um convite a cuidar de si. Explore os serviços de beleza divulgados pelo Espaço Brenna Vilas Bôas e encontre o próximo momento para você.</p><div class="actions">${link(wa,"Consultar pelo WhatsApp","btn")}<a class="btn outline" href="#servicos">Conhecer cuidados</a></div><p class="small">Procedimentos e horários devem ser confirmados diretamente com o estabelecimento.</p></div><div class="hero-visual">${photo("DaIUK1HDfDd","Close-up de cílios e sobrancelha publicado pelo espaço","cilios",1100,true)}<span class="hero-stamp" aria-hidden="true">Um tempo para si.</span></div></section>
- <div class="wrap meta"><span>Planaltina-DF · Estância 5</span><span>Depilação a laser · estética</span><span>Contato pelo perfil oficial</span></div>
- <section id="servicos" class="wrap section"><div class="section-head"><div><p class="eyebrow">01 / Rituais de beleza</p><h2>O cuidado está<br>nos detalhes.</h2></div><p>Conheça algumas das categorias divulgadas em perfis comerciais públicos. Cada atendimento deve ser combinado diretamente com o espaço.</p></div><div class="cards">${cards.map(([n,t,d,id,a,s])=>`<article class="card">${photo(id,a,s)}<div class="card-copy"><small>${n} / CUIDADO</small><h3>${t}</h3><p>${d}</p><div class="actions">${link(wa,"Consultar serviço","btn outline")}</div></div></article>`).join("")}</div><p class="note">Fotos e artes incorporadas do perfil público. Confirme diretamente com o espaço os procedimentos e a disponibilidade.</p></section>
- <section id='espaco' class='space'><div class='wrap space-grid'><div><p class='eyebrow'>02 / Onde encontrar</p><h2>Atendimento em<br>Planaltina.</h2><p>O perfil informa Planaltina-DF, região Estância 5. Endereço exato e horários devem ser confirmados diretamente com o espaço.</p><div class='details'><div><strong>Região divulgada</strong><p>Planaltina-DF · Estância 5</p></div><div><strong>Contato divulgado</strong><p>WhatsApp · (61) 99624-2166</p></div></div><div class='actions'>${link(wa,"Falar com o espaço","btn")}<a class='btn outline' href='${insta}' target='_blank' rel='noopener noreferrer'>Ver perfil oficial</a></div></div><aside class='identity-card' role='note'><span>IDENTIDADE OBSERVADA NO PERFIL</span><strong>Preto, dourado e tipografia elegante.</strong><small>Marca e fotografias oficiais aparecem apenas nas incorporações do Instagram.</small></aside></div></section>
- <section class="wrap section social" id="instagram"><div><p class="eyebrow">03 / Mais perto de você</p><h2>Inspire-se.<br>Conheça o trabalho real.</h2><p class="handle">@espacobrennavilasboas</p>${link(insta,"Explorar Instagram","btn")}</div><aside><p>Publicações exibidas pela incorporação oficial do Instagram; conteúdo, autoria e controles permanecem na plataforma.</p></aside></section></main>
- <footer class="footer" id="contato"><div class="wrap"><div class="foot-grid"><div><p class="eyebrow">04 / Próximo passo</p><h2>Reserve um<br>momento para você.</h2><div class="actions">${link(wa,"Conversar no WhatsApp","btn")}</div></div><div><p>Contato comercial divulgado: <a href="tel:+5561996242166">(61) 99624-2166</a>.</p><p class="note">*Informações públicas, sujeitas a alteração. A demonstração não recebe agendamentos nem coleta dados de formulários.</p><p class="note">${link(insta,"Instagram")}</p></div></div><div class="legal"><strong>DEMONSTRAÇÃO NÃO OFICIAL</strong> · Identidade visual conceitual. Fotografias e artes são exibidas pelo Instagram, com crédito e link para cada publicação. Localização e WhatsApp confirmados no perfil público · <a href="https://eidos.pixelinfinite.com.br/">Eidos</a> · Layout responsivo.</div></div></footer><div class="mobile-cta">${link(wa,"Consultar pelo WhatsApp","btn")}</div></body></html>`;
+ const photo = (id, description, loading = "lazy") => `<figure class="photo">
+  <div class="photo-frame"><iframe title="Instagram: ${description}" src="https://www.instagram.com/p/${id}/embed/" loading="${loading}" referrerpolicy="strict-origin-when-cross-origin" width="400" height="660"></iframe></div>
+  <figcaption><a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">Ver publicação original no Instagram <span aria-hidden="true">↗</span></a></figcaption>
+ </figure>`;
+ const link = (url, label, className = "") => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+ const fan = `<div class="fan" aria-hidden="true">${Array.from({length: 9}, (_, index) => `<span style="--i:${index}"></span>`).join("")}</div>`;
+
+ return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#1e1915">
+<title>Espaço Brenna Vilas Bôas | Conceito Eidos</title>
+<meta name="description" content="Demonstração não oficial de um site responsivo para o Espaço Brenna Vilas Bôas, em Planaltina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+ :root {
+  --ink:#1e1915; --paper:#f8f2e9; --muted:#655449; --gold:#e8bd87; --auburn:#42281f;
+  --serif:"Playfair Display",Georgia,serif; --ease:cubic-bezier(.22,1,.36,1);
+ }
+ * {box-sizing:border-box}
+ html {scroll-padding-top:1rem}
+ body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+ p,h1,h2,h3,figure {margin:0}
+ h1,h2,h3 {font:500 1em/1.08 var(--serif);letter-spacing:-.045em}
+ h2 {font-size:clamp(2.6rem,6.2vw,6rem)}
+ p {max-width:54ch}
+ a {color:inherit;text-underline-offset:.22em}
+ :focus-visible {outline:3px solid #bc633e;outline-offset:5px}
+ .wrap {width:min(1240px,calc(100% - 64px));margin-inline:auto}
+ .skip {position:absolute;z-index:10;top:.6rem;left:.6rem;padding:.75rem;background:var(--paper);transform:translateY(-150%)}
+ .skip:focus {transform:none}
+ .notice {padding:.55rem 1rem;background:#12100e;color:var(--paper);text-align:center;font-size:.74rem}
+ .dark {background:var(--ink);color:var(--paper)}
+ .nav {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;border-bottom:1px solid #eacfa540}
+ .brand {text-decoration:none;display:grid;gap:.16rem;font:500 1.25rem var(--serif)}
+ .brand small,.eyebrow {font:700 .68rem/1.45 "DM Sans",system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+ .brand small,.dark .eyebrow {color:var(--gold)}
+ .nav nav,.actions {display:flex;flex-wrap:wrap;align-items:center;gap:clamp(.75rem,2vw,1.65rem)}
+ .nav nav>a:not(.btn) {padding:.6rem .1rem;text-decoration:none;font-size:.86rem}
+ .nav nav>a:hover:not(.btn) {text-decoration:underline}
+ .btn {display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:46px;padding:.65rem 1rem;border:1px solid currentColor;text-decoration:none;font-size:.86rem;font-weight:700}
+ .btn:hover {background:#ac744027}
+ .btn.primary {background:var(--gold);border-color:var(--gold);color:var(--ink)}
+ .btn.primary:hover {background:#ffdab0;border-color:#ffdab0}
+ .btn span {display:inline-block;font-family:system-ui,sans-serif}
+ .hero-stage {position:relative;isolation:isolate}
+ .hero-light {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 37%,#543423 0%,var(--ink) 65%)}
+ .hero {position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:2rem;padding-block:clamp(2.5rem,6vw,5.2rem)}
+ .hero-copy {position:relative;z-index:1}
+ .hero h1 {font-size:clamp(3.3rem,7.3vw,7.6rem);line-height:.99;margin:.8rem 0 1.2rem}
+ .hero h1 em {color:var(--gold);font-weight:500}
+ .title-line {display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.1em}
+ .title-line>span {display:block}
+ .intro {max-width:38ch;color:#daccbc}
+ .hero-copy .actions,.contact .actions,.chapter-copy .actions {margin-top:1.35rem}
+ .photo {min-width:0;width:min(100%,420px);margin-inline:auto}
+ .hero .photo {width:min(100%,445px);justify-self:end;margin:0}
+ .photo-frame {position:relative;background:linear-gradient(150deg,#5c3d2b,#35241b);border:1px solid #eed1a94f;box-shadow:0 18px 65px #140b0863}
+ .photo iframe {display:block;width:100%;height:660px;border:0}
+ .photo figcaption {padding-top:.6rem;font-size:.74rem;color:inherit}
+ .fan {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;color:#e8bd8755}
+ .fan span {position:absolute;inset:48% auto auto 64%;width:calc(62vw + var(--i)*2.7vw);height:calc(27vw + var(--i)*1.4vw);border:1px solid currentColor;border-radius:49% 62% 48% 58%;transform-origin:0 50%;rotate:calc(-48deg + var(--i)*5deg)}
+ .gallery {position:relative;background:var(--paper);color:var(--ink);padding-block:clamp(3.5rem,7vw,7rem)}
+ .gallery-head {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;align-items:end;margin-bottom:1.5rem}
+ .gallery-head p {color:var(--muted);max-width:31ch}
+ .chapter-nav {display:flex;flex-wrap:wrap;gap:0 .65rem;border-bottom:1px solid #8d6c514d}
+ .chapter-nav a {position:relative;display:inline-flex;align-items:center;min-height:48px;padding:.45rem .5rem;text-decoration:none;font-size:.88rem;font-weight:700}
+ .chapter-nav a::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#925236;transform:scaleX(0);transform-origin:left}
+ .chapter-nav a:hover::after,.chapter-nav a[aria-selected="true"]::after {transform:scaleX(1)}
+ .chapter-nav a[aria-selected="true"] {color:#743f2a}
+ .chapter {--accent:#d6a57a;--glow:#78543d;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem);color:var(--paper);background:#30211a;padding:clamp(1.25rem,5vw,4.6rem);margin-top:1rem;overflow:hidden}
+ .chapter[hidden] {display:none}
+ #unhas {--accent:#f0ada2;--glow:#884c50}
+ #estetica {--accent:#eac084;--glow:#805130}
+ .chapter::before {content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 74% 45%,var(--glow),transparent 68%);pointer-events:none}
+ .chapter::after {content:"";position:absolute;z-index:-1;inset:5% 5% 5% 41%;border:1px solid var(--accent);opacity:.4;border-radius:50%;transform:rotate(-20deg);pointer-events:none}
+ .chapter h3 {font-size:clamp(2.5rem,5.4vw,5.2rem);margin-bottom:1rem;color:var(--accent)}
+ .chapter-copy p {color:#faecdf}
+ .chapter-copy .btn {color:var(--paper)}
+ .contact {color:var(--ink);padding-block:clamp(3.15rem,7vw,6rem);background:#ece0d1}
+ .contact-grid {display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:1.6rem 3rem}
+ .contact .eyebrow {margin-bottom:.75rem;color:var(--muted)}
+ .contact-copy p+p {margin-top:.5rem}
+ footer {padding:1.5rem 0;color:#e7d8c8;font-size:.78rem}
+ footer p {max-width:none}
+ .mobile-cta {display:none}
+ @media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .btn span,.chapter-nav a::after {transition:transform .35s var(--ease)}
+  .btn:hover span,.btn:focus-visible span {transform:translate(2px,-2px)}
+  .title-line>span {animation:unfold .92s var(--ease) both}
+  .title-line+.title-line>span {animation-delay:.13s}
+  .hero .photo {animation:arrive 1.05s .13s var(--ease) both}
+  .fan span {animation:open-fan 1.35s calc(var(--i)*.045s) var(--ease) both}
+  .chapter[data-enter] .photo {animation:slide-print .62s var(--ease) both}
+  .chapter[data-enter] .chapter-copy {animation:arrive .55s var(--ease) both}
+  .chapter[data-enter]::after {animation:trace-light .85s var(--ease) both}
+  .chapter[data-enter="back"] {--shift:-1.55rem}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% cover 35%) {
+   .gallery-head::after {content:"";flex:0 0 100%;height:1px;background:#925236;transform-origin:left;animation:draw-line linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  }
+ }
+ @keyframes unfold {from {transform:translateY(108%)} to {transform:translateY(0)}}
+ @keyframes arrive {from {opacity:0;transform:translateY(1.2rem)} to {opacity:1;transform:translateY(0)}}
+ @keyframes open-fan {from {opacity:.15;transform:rotate(-21deg) scale(.75)} to {opacity:1;transform:rotate(0) scale(1)}}
+ @keyframes slide-print {from {opacity:0;transform:translateX(var(--shift,1.55rem))} to {opacity:1;transform:translateX(0)}}
+ @keyframes trace-light {from {opacity:.04;transform:rotate(0deg) scale(.82)} to {opacity:.4;transform:rotate(-20deg) scale(1)}}
+ @keyframes draw-line {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+ @media (max-width:850px) {
+  .wrap {width:calc(100% - 36px)}
+  .hero,.chapter,.contact-grid {grid-template-columns:1fr}
+  .hero .photo {justify-self:center}
+  .fan span {inset:52% auto auto 14%;width:calc(106vw + var(--i)*2.7vw);height:calc(54vw + var(--i)*1.4vw)}
+  .photo iframe {height:clamp(520px,161vw,660px)}
+ }
+ @media (max-width:470px) {
+  html {scroll-padding-bottom:5rem}
+  footer {padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+  .mobile-cta {position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:center;background:var(--ink);padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom));border-top:1px solid #eacfa540}
+  .mobile-cta .btn {width:100%}
+  .nav {align-items:start;flex-direction:column}
+  .nav nav {width:100%;justify-content:space-between;gap:.5rem}
+  .hero h1 {font-size:clamp(2.85rem,12.6vw,4.5rem)}
+  .hero .actions {gap:.55rem}
+  .hero .btn {padding-inline:.72rem}
+  .gallery-head {margin-bottom:.9rem}
+ }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="notice"><strong>DEMONSTRAÇÃO NÃO OFICIAL</strong> · <a href="https://eidos.pixelinfinite.com.br/">Proposta visual Eidos</a></div>
+<div class="hero-stage dark">
+ <header class="wrap nav">
+  <a class="brand" href="#main">Brenna Vilas Bôas<small>Espaço de beleza</small></a>
+  <nav aria-label="Navegação principal"><a href="#servicos">Portfólio</a><a href="#espaco">O espaço</a>${link(whatsapp,"WhatsApp","btn")}</nav>
+ </header>
+ <main id="main">
+  <div class="hero-light">
+   ${fan}
+  <section class="wrap hero" aria-labelledby="hero-title">
+   <div class="hero-copy">
+    <p class="eyebrow">Beleza &amp; autocuidado · Planaltina, DF</p>
+    <h1 id="hero-title"><span class="title-line"><span>Sua beleza,</span></span> <span class="title-line"><span>seu <em>momento.</em></span></span></h1>
+    <p class="intro">Cílios, unhas, cuidados faciais e depilação a laser em Planaltina.</p>
+    <div class="actions">${link(whatsapp,"Consultar pelo WhatsApp","btn primary")}<a class="btn" href="#servicos">Explorar portfólio</a></div>
+   </div>
+   ${photo("DaIUK1HDfDd","Trabalho de cílios e sobrancelhas publicado pelo espaço","eager")}
+  </section>
+  </div>
+  <section id="servicos" class="gallery" aria-labelledby="gallery-title">
+   <div class="wrap">
+    <div class="gallery-head"><h2 id="gallery-title">De perto.</h2><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
+    <div class="chapter-nav" data-chapter-nav>
+     ${chapters.map(({key,label}) => `<a id="tab-${key}" href="#${key}">${label}</a>`).join("")}
+    </div>
+    ${chapters.map(({key,label,id,image,text}) => `<div id="${key}" class="chapter">
+     <div class="chapter-copy"><h3>${label}</h3><p>${text}</p><div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
+     ${photo(id,image)}
+    </div>`).join("")}
+   </div>
+  </section>
+  <section id="espaco" class="contact" aria-labelledby="contact-title">
+   <div class="wrap contact-grid">
+    <div><p class="eyebrow">Estância 5 · Planaltina-DF</p><h2 id="contact-title">Seu próximo<br>momento.</h2></div>
+    <div class="contact-copy">
+     <p>Consulte horários, procedimentos e o endereço pelo WhatsApp do espaço.</p>
+     <p><a href="tel:+5561996242166">(61) 99624-2166</a></p>
+     <div class="actions">${link(whatsapp,"Conversar no WhatsApp","btn primary")}${link(instagram,"Instagram","btn")}</div>
+    </div>
+   </div>
+  </section>
+ </main>
+ <footer class="dark"><div class="wrap"><p><strong>DEMONSTRAÇÃO NÃO OFICIAL</strong> · Proposta visual da <a href="https://eidos.pixelinfinite.com.br/">Eidos</a>. Imagens incorporadas das publicações originais do espaço.</p></div></footer>
+ <div class="mobile-cta">${link(whatsapp,"Consultar pelo WhatsApp","btn primary")}</div>
+</div>
+<script>
+ (() => {
+  const nav = document.querySelector("[data-chapter-nav]");
+  const tabs = [...nav.querySelectorAll("a")];
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  let selected = -1;
+
+  function select(index, animate = false) {
+   if (selected === index) {
+    tabs.forEach((tab, position) => { tab.tabIndex = position === index ? 0 : -1; });
+    return;
+   }
+   const direction = index < selected ? "back" : "forward";
+   tabs.forEach((tab, position) => {
+    const active = position === index;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    const panel = panels[position];
+    panel.hidden = !active;
+    if (active && animate) panel.dataset.enter = direction;
+    else delete panel.dataset.enter;
+   });
+   selected = index;
+  }
+
+  nav.setAttribute("role","tablist");
+  nav.setAttribute("aria-label","Portfólio do espaço");
+  tabs.forEach((tab,index) => {
+   const panel = panels[index];
+   tab.setAttribute("role","tab");
+   tab.setAttribute("aria-controls",panel.id);
+   panel.setAttribute("role","tabpanel");
+   panel.setAttribute("aria-labelledby",tab.id);
+   panel.tabIndex = 0;
+
+   tab.addEventListener("click", event => {
+    event.preventDefault();
+    select(index,true);
+   });
+   tab.addEventListener("keydown", event => {
+    const last = tabs.length - 1;
+    if (event.key === " " || event.key === "Enter") {
+     event.preventDefault();
+     select(index,true);
+     return;
+    }
+    const destinations = {ArrowLeft:(index + last) % tabs.length,ArrowRight:(index + 1) % tabs.length,Home:0,End:last};
+    if (!Object.hasOwn(destinations,event.key)) return;
+    event.preventDefault();
+    const next = destinations[event.key];
+    tabs.forEach((item, position) => { item.tabIndex = position === next ? 0 : -1; });
+    tabs[next].focus();
+   });
+  });
+  nav.addEventListener("focusout", event => {
+   if (nav.contains(event.relatedTarget)) return;
+   tabs.forEach((tab, index) => { tab.tabIndex = index === selected ? 0 : -1; });
+  });
+  function hashIndex() {
+   return tabs.findIndex(tab => tab.hash === location.hash);
+  }
+  select(Math.max(0,hashIndex()));
+  window.addEventListener("hashchange", () => {
+   const index = hashIndex();
+   if (index >= 0) {
+    select(index);
+    panels[index].scrollIntoView();
+   }
+  });
+ })();
+</script>
+</body>
+</html>`;
 }
