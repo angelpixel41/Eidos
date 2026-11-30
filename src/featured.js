@@ -191,7 +191,13 @@ function renderBrenna() {
   .wrap {width:calc(100% - 36px)}
   .hero,.chapter,.contact-grid {grid-template-columns:1fr}
   .hero .photo {justify-self:center}
-  .fan span {inset:52% auto auto 14%;width:calc(106vw + var(--i)*2.7vw);height:calc(54vw + var(--i)*1.4vw)}
+  .fan {color:#e8bd8780}
+  .fan span {
+   inset:clamp(3.5rem,14vw,7rem) auto auto 57%;
+   width:calc(104vw + var(--i)*2.7vw);
+   height:calc(38vw + var(--i)*2.1vw);
+   rotate:calc(-31deg + var(--i)*6deg);
+  }
   .photo iframe {height:clamp(520px,161vw,660px)}
  }
  @media (max-width:470px) {
