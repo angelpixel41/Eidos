@@ -37,6 +37,7 @@ export default {
   if(u.pathname==="/robots.txt")return new Response("User-agent: *\nDisallow: /\n",{headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public,max-age=3600"}});
   if(u.pathname!=="/" && !u.pathname.startsWith("/preview/"))return respond("Página não encontrada",404,{"content-type":"text/plain; charset=utf-8"});
   const page=isFeatured(slug)?renderFeatured(slug):renderProject(project);
-  return respond(method==="HEAD"?null:page);
+  const extra=slug==="brenna-vilas-boas"?{"content-security-policy":headers["content-security-policy"].replace("img-src 'self' data:","img-src 'self' data: https://images.pexels.com"),"referrer-policy":"no-referrer"}:{};
+  return respond(method==="HEAD"?null:page,200,extra);
  }
 };
