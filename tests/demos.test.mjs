@@ -2,8 +2,8 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import router from "../src/router.js";
 import {projects,bySlug,renderProject} from "../src/demos.js";
-test("catalog has 18 unique non-official concepts",()=>{
- assert.equal(projects.length,18);
+test("catalog has 12 unique non-official concepts",()=>{
+ assert.equal(projects.length,12);
  assert.equal(new Set(projects.map(p=>p.slug)).size,18);
  for(const p of projects){
   assert.equal(bySlug.get(p.slug),p);

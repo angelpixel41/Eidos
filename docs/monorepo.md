@@ -1,9 +1,9 @@
 # Eidos — monorepo de sites e demonstrações
 
-## Inventário (18 conceitos)
+## Inventário (12 conceitos)
 
 - **Legados:** Bocca (aguardando retorno do técnico), Criative (sem resposta), ImplaMaster, John Auto Center e Divas (abordagem não confirmada).
-- **Novos leads:** PH Ar, Marmoraria Montes Claros, JL Vidros, FASTT CLEAN, Espaço Brenna Vilas Bôas, Jenni Studio de Beleza, Essência da Beleza Studio, Jhulia Alves Rech, Gabriela Cristina Candido, Laicia da Costa Santos, Sara de Barros, Henrique Cesar Gomes Lopes e Fabyanne Braz Santos.
+- **Novos leads:** PH Ar, Marmoraria Montes Claros, JL Vidros, FASTT CLEAN, Espaço Brenna Vilas Bôas, Jenni Studio de Beleza, Essência da Beleza Studio.
 - **Excluídos:** Martins Móveis (já tem site), Imperium e Vitorino (recusaram); **NeedTech** é projeto pago, mantido fora.
 
 ## Código e rotas
@@ -32,3 +32,7 @@ Em 25/11/2026, o Worker `eidos` recebeu 17 novos Custom Domains (todos os projet
 ## Migração final GitHub
 
 O conector atual não oferece criação/renomeação/exclusão de repositórios. Usar `angelpixel41/pageflow` como base canônica para manter todo histórico; em GitHub → Settings → General → Repository name → digitar `Eidos`. Depois de confirmar migração e revisão do histórico, os cinco repositórios satélite (que continham somente README) podem ser deletados manualmente em Settings → Danger Zone; a exclusão não é feita por este código.
+
+## Atualização 29/11/2026 — perfis individuais descartados
+
+Os seis cadastros profissionais divulgados por nomes pessoais foram removidos do catálogo e da prospecção ativa por solicitação do proprietário da Eidos: jhulia-alves, gabriela-candido, laicia-costa, sara-barros, henrique-lopes, fabyanne-braz. URLs correspondentes devem ser removidas de Cloudflare Custom Domains. Não recriar nem priorizar esses prospects sem nova autorização explícita.

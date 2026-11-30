@@ -4,9 +4,9 @@
 
 - Site institucional: https://eidos.pixelinfinite.com.br/
 - Catálogo interno de conceitos (não oficial): https://eidos.pixelinfinite.com.br/preview
-- Repositório canônico atual: https://github.com/angelpixel41/pageflow (renomeação administrativa para `Eidos` pendente)
+- Repositório canônico atual: https://github.com/angelpixel41/Eidos
 - Branch principal: `main`
-- Cloudflare Worker: `eidos` (um Worker roteia 18 conceitos e o site institucional)
+- Cloudflare Worker: `eidos` (um Worker roteia 12 conceitos e o site institucional)
 - Deploy: Cloudflare Workers, sem GitHub Actions
 
 ## Inventário de demonstrações
@@ -27,12 +27,6 @@ Os conceitos são **propostas de design**, não representam contratação, autor
 | Espaço Brenna Vilas Bôas | https://brenna-vilas-boas.pixelinfinite.com.br/ | Novo prospect |
 | Jenni Studio | https://jenni-studio.pixelinfinite.com.br/ | Prospect pendente de validação |
 | Essência da Beleza | https://essencia-beleza.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Jhulia Alves Rech | https://jhulia-alves.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Gabriela Cristina Candido | https://gabriela-candido.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Laicia da Costa Santos | https://laicia-costa.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Sara de Barros | https://sara-barros.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Henrique Cesar Gomes Lopes | https://henrique-lopes.pixelinfinite.com.br/ | Prospect pendente de validação |
-| Fabyanne Braz Santos | https://fabyanne-braz.pixelinfinite.com.br/ | Prospect pendente de validação |
 
 **NeedTech** é um cliente pagante com projeto independente no repositório `angelpixel41/NeedTech`; está apenas vinculado ao portfólio por https://needtechdf.com.br/. **Martins Móveis Planejados foi excluída** da prospecção (já possui site próprio).
 
@@ -57,6 +51,6 @@ Atenção: `npm run deploy` atualiza o Worker de produção `eidos`. Antes de pu
 
 ## Renomeação final do GitHub
 
-Os conectores da sessão não têm permissão para renomear nem excluir repositórios. O repositório de origem `angelpixel41/pageflow` é **a base canônica** e pode ser renomeado para `Eidos` nas configurações sem perder histórico de commits. Depois de confirmar a renomeação e conteúdo, arquivar/excluir os cinco repositórios satélites. Não excluir `NeedTech`.
+Os conectores da sessão não têm permissão para renomear nem excluir repositórios. O repositório de origem `angelpixel41/pageflow` é **a base canônica** e pode ser renomeado para `Eidos` nas configurações sem perder histórico de commits. Os cinco repositórios satélites já foram excluídos após a consolidação. Não excluir `NeedTech`.
 
 Veja [instruções para renomear e limpar os repositórios](docs/github-migration.md).
