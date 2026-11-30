@@ -4,7 +4,7 @@
  "main":"worker.js",
  "compatibility_date":"2026-11-18",
  "observability":{"enabled":true},
- "vars":{"IRIS_LIVE":"false","IRIS_CRM_LIVE":"false","IRIS_RETENTION_DAYS":"90","META_GRAPH_VERSION":"v27.0"},
+ "vars":{"IRIS_LIVE":"false","IRIS_CRM_LIVE":"false","IRIS_STRIPE_LIVE":"false","IRIS_RETENTION_DAYS":"90","META_GRAPH_VERSION":"v27.0"},
  "d1_databases":[{"binding":"DB","database_name":"eidos-iris","database_id":"REPLACE_WITH_PROVISIONED_D1_ID"}],
  "queues":{"producers":[{"binding":"INBOX","queue":"eidos-iris-inbox"}],"consumers":[{"queue":"eidos-iris-inbox","max_batch_size":1,"max_concurrency":1,"max_retries":3,"dead_letter_queue":"eidos-iris-dlq"}]},
  "triggers":{"crons":["*/5 * * * *"]}

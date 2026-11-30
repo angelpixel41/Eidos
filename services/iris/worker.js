@@ -2,6 +2,7 @@ import {decide,groq,HANDOFF,fixed} from './engine.js';
 import {signed,incoming,withinWindow,sendMessage} from './channels.js';
 import {dashboard, dashboardScript} from './dashboard.js';
 import {action,maintenance,adminOps} from './operations.js';
+import {stripeWebhook,stripeInvoices} from './billing.js';
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const now=()=>Date.now(), period=()=>new Date().toISOString().slice(0,7);
 const stmt=(env,s,...p)=>env.DB.prepare(s).bind(...p);
@@ -116,9 +117,10 @@ async function admin(request,env,url,authn){
  const exists=await stmt(env,'SELECT id,name,enabled,monthly_limit,reply_limit FROM tenants WHERE id=?',tenant).first();
  if(!exists)return json({error:'not_found'},404);
  const path=url.pathname.slice('/api/admin/'.length);
- if(role==='viewer'&&!(request.method==='GET'&&['overview','knowledge','slots','billing'].includes(path)))return json({error:'forbidden'},403);
- if(role!=='admin'&&['privacy-export','privacy-delete','billing','audit'].includes(path))return json({error:'forbidden'},403);
+ if(role==='viewer'&&!(request.method==='GET'&&['overview','knowledge','slots','billing','stripe-invoices'].includes(path)))return json({error:'forbidden'},403);
+ if(role!=='admin'&&(['privacy-export','privacy-delete','audit'].includes(path)||(path==='billing'&&request.method!=='GET')))return json({error:'forbidden'},403);
  if(request.method==='GET'){
+  if(path==='stripe-invoices')return json(await stripeInvoices(env,tenant));
   if(path==='overview')return json({role,tenant:exists,usage:await list(env,'SELECT * FROM usage WHERE tenant=? ORDER BY period DESC LIMIT 12',tenant),channels:await list(env,'SELECT channel,account,enabled FROM channels WHERE tenant=?',tenant)});
   if(path==='knowledge')return json(await list(env,'SELECT id,title,answer,active FROM knowledge WHERE tenant=? ORDER BY id LIMIT 500',tenant));
   const extra=await adminOps(env,tenant,path,'GET');if(extra)return json(extra.value,extra.status);
@@ -172,6 +174,7 @@ export default {
   try{
    if(request.method==='GET'&&(url.pathname==='/admin'||url.pathname==='/admin.js'))return new Response(url.pathname==='/admin'?dashboard:dashboardScript,{headers:{'Content-Type':url.pathname==='/admin'?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"}});
    if(url.pathname==='/health'&&request.method==='GET')return json({service:'iris',live:env.IRIS_LIVE==='true'});
+   if(url.pathname==='/webhooks/stripe')return request.method==='POST'?await stripeWebhook(request,env,await readBody(request,262144)):json({error:'method'},405);
    if(url.pathname==='/webhooks/meta')return await webhook(request,env,url);
    if(url.pathname.startsWith('/api/admin/')){
     const tenant=await auth(request,env);return tenant?await admin(request,env,url,tenant):json({error:'unauthorized'},401);
