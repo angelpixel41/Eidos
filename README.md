@@ -1,6 +1,6 @@
 # Eidos — Pixel Infinite
 
-**Eidos** é o estúdio de web design e experiências digitais da Pixel Infinite. **Damos forma ao imaginado.**
+**Eidos** é a agência de presença digital, tecnologia e performance da Pixel Infinite. **Damos forma ao imaginado.**
 
 - Site institucional: https://eidos.pixelinfinite.com.br/
 - Catálogo interno de conceitos (não oficial): https://eidos.pixelinfinite.com.br/preview
@@ -8,6 +8,19 @@
 - Branch principal: `main`
 - Cloudflare Worker: `eidos` (um Worker roteia 12 conceitos e o site institucional)
 - Deploy: Cloudflare Workers, sem GitHub Actions
+
+## Frentes comerciais
+
+| Frente | Oferta |
+| --- | --- |
+| Eidos Web | Sites, landing pages, e-commerce, domínio, hospedagem e manutenção |
+| Eidos Ads | Gestão de Meta Ads e Google Ads, mensuração, criativos e otimização |
+| Eidos Creative | Identidade visual, interfaces, criativos e conteúdo com IA |
+| Eidos Automation | Integrações, automação comercial e CRM Seraphim (sujeito à homologação) |
+
+Prioridade inicial: Web e Ads. Gestão mensal e verba de mídia são separadas; não garantir vendas nem iniciar gastos sem autorização. Creative e Automation são complementares, mediante escopo e validação.
+
+O Seraphim é o projeto canônico de CRM; não criar outro CRM no Eidos. Veja [plano de expansão](docs/expansao-digital.md).
 
 ## Inventário de demonstrações
 
@@ -49,8 +62,8 @@ npm run deploy
 
 Atenção: `npm run deploy` atualiza o Worker de produção `eidos`. Antes de publicar, executar os testes e conferir o site institucional. Para correções de DNS ou rollback, consultar a Cloudflare. As associações de Custom Domains foram configuradas diretamente na Cloudflare em 25/11/2026.
 
-## Renomeação final do GitHub
+## Histórico de consolidação
 
-Os conectores da sessão não têm permissão para renomear nem excluir repositórios. O repositório de origem `angelpixel41/pageflow` é **a base canônica** e pode ser renomeado para `Eidos` nas configurações sem perder histórico de commits. Os cinco repositórios satélites já foram excluídos após a consolidação. Não excluir `NeedTech`.
+O repositório canônico atual é `angelpixel41/Eidos`, anteriormente PageFlow. Os cinco repositórios satélites foram excluídos após a consolidação. Não excluir `NeedTech`.
 
 Veja [instruções para renomear e limpar os repositórios](docs/github-migration.md).
