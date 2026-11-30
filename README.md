@@ -22,6 +22,24 @@ Prioridade inicial: Web e Ads. Gestão mensal e verba de mídia são separadas; 
 
 O Seraphim é o projeto canônico de CRM; não criar outro CRM no Eidos. Será oferecido como **Seraphim CRM standalone**, integrável à suite de supply chain, após homologação. Veja [plano de expansão](docs/expansao-digital.md), [preparação comercial e técnica](docs/seraphim-crm.md), [contrato proposto](docs/seraphim-crm-contract.md) e [handoff para Seraphim](docs/seraphim-crm-handoff.md).
 
+## Eidos 3.0 — experiência comercial
+
+Páginas institucionais:
+- [Início](https://eidos.pixelinfinite.com.br/) — identidade, CTA e portfólio segmentado.
+- [Web](https://eidos.pixelinfinite.com.br/web) — sites, landing pages, manutenção e UX.
+- [Ads](https://eidos.pixelinfinite.com.br/ads) — Meta Ads e Google Ads sem promessas de resultado.
+- [Case NeedTech](https://eidos.pixelinfinite.com.br/cases/needtech) — projeto real, sem dados operacionais ou números inventados.
+- [Briefing](https://eidos.pixelinfinite.com.br/briefing) — formulário local, resumo para e-mail/cópia. Não persiste dados de leads.
+- [Privacidade](https://eidos.pixelinfinite.com.br/privacidade).
+
+Galeria de portfólio com filtros por setor, alternância de visualização ilustrativa desktop/mobile e marcação clara de projetos de clientes versus demonstrações. A galeria não usa capturas falsas de sites.
+
+**Mensuração:** Cloudflare Web Analytics manual exclusivamente no institucional (site tag `0c1ae67f0e824f078c704f045b3ece6f`; não instalar automaticamente em outros subdomínios). Métricas de páginas e Web Vitals sem cookies. Eventos pré-definidos e sem PII são aceitos em `POST /events` e registrados apenas pelos nomes nos Workers Logs, pois o Analytics Engine está desabilitado na conta. Ativação posterior do dataset opcional depende de autorização, revisão e configuração da conta. Não armazenar respostas do briefing.
+
+**Integrações:** Maria (antiga Íris) e Seraphim CRM seguem **não homologadas** e não possuem rotas públicas no Eidos. Consultar `src/integrations/launch-gates.js` e [plano de entrega](docs/plan-site-eidos-3.md).
+
+Arquivos: `src/site-v3-{home,pages,styles,client,og,analytics}.js`, `tests/site-v3.test.mjs`. Projeto continua com Worker `eidos` e roteamento `src/router.js`.
+
 ## Inventário de demonstrações
 
 Os conceitos são **propostas de design**, não representam contratação, autorização nem conteúdo verificado do estabelecimento. As rotas não recebem formulários, não coletam dados, não incluem depoimentos fictícios e usam `noindex`. Antes de utilizar comercialmente, confirmar se o negócio existe, se não tem site e se a abordagem é apropriada.
@@ -54,6 +72,7 @@ Os conceitos são **propostas de design**, não representam contratação, autor
 - `src/integrations/seraphim-crm.js`: adaptador server-to-server proposto, desativado por padrão e não conectado a rotas públicas.
 - `tests/seraphim-crm.test.mjs`: testes unitários do adaptador com rede simulada.
 - `tests/demos.test.mjs`: testes de rotas, segurança e renderização.
+- `tests/site-v3.test.mjs`: rotas comerciais, portfólio, segurança, SEO, privacidade e telemetria.
 
 ```sh
 npm install

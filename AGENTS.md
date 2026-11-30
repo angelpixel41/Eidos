@@ -23,3 +23,12 @@
 - Seguir docs/seraphim-crm.md e docs/seraphim-crm-contract.md. Desenvolvimento do CRM-only e integrações supply chain ocorre no Seraphim; Eidos é canal comercial e consumidor da API.
 - Não conectar o adaptador a formulários públicos nem habilitar tráfego real antes de homologação documentada, autorização e revisão de segurança. Instância server-side por tenant; nunca expor credenciais no cliente. O contrato é proposto, não API publicada.
 - Não vender CRM como disponível antes dos gates de lançamento. Manter oferta independente de Ads e permitir habilitar supply chain no Seraphim sem duplicar cadastros.
+
+## Site institucional Eidos 3.0 — regras de segurança
+- `src/site-v3-home.js` personaliza apenas a home; `src/site-v3-pages.js` provê Web, Ads, case, briefing e privacidade. Preservar `src/router.js` como ponto único de entrada do Worker.
+- O briefing não deve enviar dados para backend, logs, Analytics Engine, Maria ou Seraphim. Só envia por e-mail após ação explícita do visitante.
+- O Beacon do Cloudflare Web Analytics é **manual** e restrito ao institucional; não habilitar auto_install para a zona. Cookies, retargeting, pixels e integrações de terceiros necessitam aprovação e revisão de privacidade.
+- `POST /events` só pode ser acessado pelo hostname Eidos e aceitar eventos de uma allowlist com corpo curto; jamais logar PII.
+- O Cloudflare Analytics Engine está desabilitado na conta em 30/11/2026; não incluir binding sem ativação aprovada. Eventos válidos são registrados em logs sem identificadores.
+- Maria (antes Íris) e Seraphim CRM são **fail-closed** até homologação, revisão de segurança e publicação separada. `src/integrations/launch-gates.js` é documentação executável; não conectar rotas públicas.
+- Para alterações do institucional executar testes em runtime QA antes de produção. Nunca alterar domínios ou dados de clientes para resolver problema de layout.

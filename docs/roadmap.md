@@ -1,27 +1,28 @@
-# Eidos — evolução do estúdio digital
+# Eidos — roadmap institucional (30/11/2026)
 
-## Entregue em 22/11/2026
-- Identidade PageFlow substituída pela Eidos no código institucional.
-- Site editorial criativo e responsivo implementado.
-- Serviços, conceitos comerciais, método e contato no ar.
-- NeedTech apresentada no portfólio como produto Eidos publicado, com link para https://needtechdf.com.br.
-- Worker `eidos` publicado na Cloudflare.
-- Domínio oficial: https://eidos.pixelinfinite.com.br.
-- Antigo Worker/hostname PageFlow removidos.
-- Arquivos de configuração `package.json` e `wrangler.jsonc` migrados ao nome `eidos`.
+## Concluído no código — versão 3.0
+- Reforço de proposta comercial e CTAs: sites, anúncios e briefing.
+- Portfólio com NeedTech como trabalho real publicado; Bocca, Criative, FASTT CLEAN e Brenna com aviso de conceito não oficial.
+- Galeria de conceitos com filtros por nicho e alternância desktop/mobile **ilustrativa**.
+- Case NeedTech, com descrição real do site e integração Bling sem métricas fictícias.
+- Landing pages `/web` e `/ads`.
+- Briefing local e contato explícito por e-mail, sem persistência ou CRM.
+- Privacidade, sitemap, metadados sociais, imagem PNG de compartilhamento e JSON-LD.
+- Cloudflare Web Analytics configurado sem auto-injeção (somente institucional), além de eventos predefinidos anonimizados nos Workers Logs.
+- Gate Maria (antiga Íris) e CRM Seraphim registrado como **não homologado**, sem rotas públicas.
+- Testes de rotas e segurança automatizados no repositório e execução de QA no runtime Cloudflare.
 
-## Próximas melhorias
-1. **Renomeação administrativa no GitHub**: `pageflow` → `eidos` e renomear os cinco repositórios de clientes, preservando commits.
-2. Testar layout em dispositivos físicos e com leitores de tela.
-3. Criar páginas próprias de serviços e cases mais detalhados.
-4. Validar todos os destinos externos do portfólio periodicamente.
-5. Considerar formulário de captação com proteção anti-spam, consentimento e política de privacidade.
-6. Implementar métrica de conversão sem coletar dados desnecessários.
-7. Monitorar Core Web Vitals e acessibilidade antes de campanhas.
+## Dependências futuras
+1. Homologar Maria separadamente: autenticação dos tenants, assinatura Meta, custeio, fila, limites de segurança, atendimento humano, testes reais.
+2. Homologar Seraphim CRM-only isolado: RBAC por tenant, migrações, recuperação, API versionada e integração sintética antes de habilitar ao público.
+3. Se autorizado, habilitar Analytics Engine no painel Cloudflare e substituir fallback de logs por consultas agregadas por evento.
+4. Validar Web Vitals em tráfego real, consentimento/privacidade, navegação por teclado, screen readers e dispositivos físicos.
+5. Melhorar cases reais com resultados **auditados e autorizados**; fotos reais somente mediante autorização.
+6. Revisar regularmente domínios públicos e demos não oficiais; manter `noindex`.
+7. Não habilitar campanha, gasto ou pixel de anúncios sem autorização do cliente.
 
 ## Operação
-- Worker: `eidos`
-- DNS: custom domain Cloudflare `eidos.pixelinfinite.com.br`
-- Branch: `main`
-- Contato: `angel@pixelinfinite.com.br`
-- Não alterar o domínio principal Pixel Infinite nem sites próprios dos clientes.
+- Repo `angelpixel41/Eidos` · branch `main` · Worker `eidos`.
+- Custom domain `eidos.pixelinfinite.com.br` preservado; todas as demos no mesmo roteador com isolamento.
+- Nenhum GitHub Actions; publicação manual e validação.
+- [Plano completo](plan-site-eidos-3.md).

@@ -10,7 +10,7 @@
 5. Página `/web`: escopo, processo, entregáveis, manutenção, SEO técnico e contato.
 6. Página `/ads`: Meta/Google Ads, estratégia, mensuração e acompanhamento; mídia paga à parte; sem promessa de performance nem gastos automáticos.
 7. SEO: títulos únicos, description, canonical, OG/Twitter preview, JSON-LD compatível e sitemap. Preservar `/preview` e os subdomínios com `noindex`.
-8. Mensuração: eventos **agregados sem PII**, com nomes predefinidos para clique em CTA, navegação e início do briefing. Usar Analytics Engine (binding `EIDOS_ANALYTICS`) apenas no Worker Eidos; sem cookies, identificadores persistentes, CPF, telefone ou conteúdo do briefing.
+8. Mensuração: eventos **agregados sem PII**, com nomes predefinidos para clique em CTA, navegação e início do briefing. Usar Cloudflare Web Analytics manual no site institucional para visitas/Web Vitals. Analytics Engine foi tentado, mas a conta não o habilitou (erro 10089), portanto o binding NÃO é publicado; até autorização, eventos permitidos são registrados somente por nome nos Workers Logs (sem PII). Respeitar DNT/GPC e não instalar beacon nos conceitos.
 9. Integrações: **Maria** (antiga Íris) e Seraphim CRM continuam **não homologados e fora das rotas públicas**. Preparar gates/contratos e oferecer contato humano. Não criar CRM duplicado.
 
 ## Limites
