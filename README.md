@@ -42,7 +42,7 @@ Arquivos: `src/site-v3-{home,pages,styles,client,og,analytics}.js`, `tests/site-
 
 ## Inventário de demonstrações
 
-Os conceitos são **propostas de design**, não representam contratação, autorização nem conteúdo verificado do estabelecimento. As rotas não recebem formulários, não coletam dados, não incluem depoimentos fictícios e usam `noindex`. Antes de utilizar comercialmente, confirmar se o negócio existe, se não tem site e se a abordagem é apropriada.
+Os conceitos são **propostas de design**, não representam contratação, autorização nem conteúdo verificado do estabelecimento. A interface de cada site deve ter acabamento de produto final, sem faixas ou textos de demonstração ou promoção da Eidos. A classificação de prospect fica no catálogo institucional e nos registros internos. As rotas não recebem envios de formulários, não coletam dados, não incluem depoimentos fictícios e usam `noindex`. Antes de utilizar comercialmente, confirmar se o negócio existe, se não tem site e se a abordagem é apropriada.
 
 | Projeto | Subdomínio / preview | Situação |
 | --- | --- | --- |
