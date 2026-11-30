@@ -38,3 +38,20 @@ test("HEAD and request safety",async()=>{
 });
 
 test("featured demos include real social references but never fake forms",async()=>{for(const slug of ["ph-ar","brenna-vilas-boas","fastt-clean"]){const r=await router.fetch(new Request("https://"+slug+".pixelinfinite.com.br/"));assert.equal(r.status,200);const html=await r.text();assert.match(html,/DEMONSTRAÇÃO NÃO OFICIAL/);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/responsivo|RESPONSIVO/);assert.doesNotMatch(html,/<form/i);if(slug!=="ph-ar")assert.match(html,/instagram.com/);}});
+
+test("FASTT CLEAN dedicated design is safe, responsive and source-linked",async()=>{
+ const url="https://fastt-clean.pixelinfinite.com.br/";
+ const r=await router.fetch(new Request(url));
+ assert.equal(r.status,200);
+ assert.match(r.headers.get("x-robots-tag"),/noindex/);
+ assert.match(r.headers.get("content-security-policy"),/frame-ancestors 'none'/);
+ const h=await r.text();
+ for(const id of ["inicio","servicos","galeria","processo","contato"])assert.match(h,new RegExp('id="'+id+'"'));
+ for(const label of ["Lavagem técnica","Higienização interna","Polimento","Vitrificação","Restauração de faróis","Interior e couro"])assert.ok(h.includes(label));
+ assert.match(h,/Ilustração original de conceito/);
+ assert.match(h,/prefers-reduced-motion/);
+ assert.match(h,/instagram\.com\/fasttclean/);
+ assert.doesNotMatch(h,/<form|wa\.me|api\.whatsapp\.com|99253-8409/i);
+ const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/fastt-clean"));
+ assert.equal(await preview.text(),h);
+});
