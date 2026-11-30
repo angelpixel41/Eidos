@@ -1,0 +1,28 @@
+export const dashboard=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Íris | Eidos</title><style>
+*{box-sizing:border-box}body{background:#f5f4f8;color:#211d30;font:16px system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #d8d5e2;margin-bottom:20px}h1{margin:0;font-size:32px}h2{font-size:20px}p{line-height:1.5}section{background:white;padding:20px;border:1px solid #ddd9e6;border-radius:12px;margin:16px 0}label{display:block;margin:10px 0 4px}input,textarea,select,button{font:inherit;max-width:100%;padding:10px;border:1px solid #ada9bc;border-radius:6px}input,textarea,select{width:100%}button{background:#412c76;color:white;cursor:pointer;margin:5px 5px 5px 0}button:disabled{opacity:.5;cursor:wait}textarea{min-height:100px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.entry{padding:12px 0;border-top:1px solid #e6e3ed}small{color:#5a526e}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}#status{min-height:24px} [hidden]{display:none!important}
+</style></head><body><main><header><small>EIDOS • AUTOMATION</small><h1>Íris</h1><p>Central de atendimento • versão de homologação</p></header><section id="login"><h2>Acesso da empresa</h2><label for="token">Token de acesso</label><input id="token" type="password" autocomplete="off" spellcheck="false"><button id="connect">Conectar</button><p><small>O token fica apenas na memória desta página. Não compartilhe credenciais.</small></p></section><p id="status" role="status" aria-live="polite"></p><div id="panel" hidden><button id="refresh">Atualizar dados</button><button id="logout">Sair</button><section><h2>Visão geral e consumo</h2><pre id="overview"></pre></section><div class="grid"><section><h2>Base de conhecimento</h2><label for="kid">Identificador</label><input id="kid" maxlength="250"><label for="ktitle">Pergunta ou assunto</label><input id="ktitle" maxlength="150"><label for="kanswer">Resposta aprovada</label><textarea id="kanswer" maxlength="900"></textarea><label for="kactive">Estado</label><select id="kactive"><option value="true">Ativo</option><option value="false">Inativo</option></select><button id="save">Salvar informação</button><div id="knowledge"></div></section><section><h2>Controle de atendimento</h2><label for="channel">Canal</label><select id="channel"><option>whatsapp</option><option>instagram</option></select><label for="account">Conta</label><input id="account"><label for="sender">Contato</label><input id="sender"><label for="mode">Modo</label><select id="mode"><option value="human">Humano</option><option value="auto">Automático</option><option value="optout">Interromper mensagens</option></select><button id="change">Aplicar</button><p><small>Mensagens manuais devem ser enviadas pelo canal autorizado. Opt-out não pode ser revertido aqui.</small></p></section></div><section><h2>Últimos atendimentos e pendências</h2><div id="events"></div></section></div></main><script src="/admin.js" defer></script></body></html>`;
+export const dashboardScript=`
+const el=id=>document.getElementById(id);
+let token='', generation=0;
+function show(text){el('status').textContent=text}
+async function request(path,body){
+ const r=await fetch('/api/admin/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ if(!r.ok)throw Error('Operação não concluída ('+r.status+').');return r.json();
+}
+function entry(parent,text,click){
+ const div=document.createElement('div');div.className='entry';const p=document.createElement('p');p.textContent=text;div.append(p);if(click){const b=document.createElement('button');b.type='button';b.textContent='Selecionar';b.addEventListener('click',click);div.append(b)}parent.append(div);
+}
+async function refresh(){
+ const g=++generation;const [o,k,e]=await Promise.all(['overview','knowledge','events'].map(x=>request(x)));if(g!==generation||!token)return;
+ el('overview').textContent=JSON.stringify(o,null,2);el('knowledge').replaceChildren();el('events').replaceChildren();
+ for(const x of k)entry(el('knowledge'),x.title+' • '+(x.active?'Ativo':'Inativo'),()=>{el('kid').value=x.id;el('ktitle').value=x.title;el('kanswer').value=x.answer;el('kactive').value=String(Boolean(x.active))});
+ for(const x of e)entry(el('events'),x.channel+' • '+x.state+' • '+(x.reason||'')+'\\n'+x.body+'\\n'+(x.reply||''),()=>{el('channel').value=x.channel;el('account').value=x.account;el('sender').value=x.sender});
+ el('panel').hidden=false;el('login').hidden=true;show('Dados atualizados.');
+}
+function bind(id,fn){el(id).addEventListener('click',async()=>{const b=el(id);b.disabled=true;try{await fn()}catch(e){show(e.message)}finally{b.disabled=false}})}
+bind('connect',async()=>{token=el('token').value.trim();el('token').value='';if(!token)throw Error('Informe o token.');try{await refresh()}catch(e){token='';throw e}});
+bind('refresh',refresh);
+bind('logout',()=>{token='';generation++;el('panel').hidden=true;el('login').hidden=false;for(const id of ['overview','knowledge','events'])el(id).replaceChildren();for(const id of ['kid','ktitle','kanswer','account','sender'])el(id).value='';show('Sessão encerrada.')});
+bind('save',async()=>{await request('knowledge',{id:el('kid').value,title:el('ktitle').value,answer:el('kanswer').value,active:el('kactive').value==='true'});await refresh()});
+bind('change',async()=>{await request('mode',{channel:el('channel').value,account:el('account').value,sender:el('sender').value,mode:el('mode').value});await refresh()});
+`;

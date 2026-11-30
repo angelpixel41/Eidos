@@ -27,6 +27,7 @@ export function withinWindow(received,now=Date.now()){return Number.isFinite(rec
 export async function sendMessage({event,reply,token,version,fetchImpl=fetch}){
  if(!withinWindow(event.received)||!token||!/^v\d{1,2}\.\d$/.test(version||'')||!idOk(event.account)||!idOk(event.sender))throw Error('channel_unavailable');
  const wa=event.channel==='whatsapp';
+ if(typeof reply!=='string'||!reply.trim()||reply.length>(wa?4096:1000))throw Error('channel_length');
  if(!wa&&event.channel!=='instagram')throw Error('channel_unavailable');
  const host=wa?'graph.facebook.com':'graph.instagram.com';
  const body=wa?{messaging_product:'whatsapp',to:event.sender,type:'text',text:{body:reply,preview_url:false}}:{recipient:{id:event.sender},message:{text:reply}};

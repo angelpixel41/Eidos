@@ -4,7 +4,7 @@ Decisão: nome único Íris, GPT-OSS 20B (openai/gpt-oss-20b) pela Groq, nenhuma
 
 ## Operação
 - Workers, D1 e Queues; assinatura HMAC dos webhooks Meta, conexão por conta autorizada, sem intermediário, sem disparos de marketing, sem templates pagos automáticos; janela conservadora de 23h.
-- Cadastro de tenant, canal e limites via operador Eidos; painel administrativo inicial por API autenticada por token exclusivo de tenant. Segredos jamais em Git. Não aceitar tenant do corpo nem usar credenciais compartilhadas entre clientes.
+- Cadastro de tenant, canal e limites via operador Eidos; painel administrativo inicial /admin e API autenticada por token exclusivo de tenant. Segredos jamais em Git. Não aceitar tenant do corpo nem usar credenciais compartilhadas entre clientes.
 - Fluxo: persistência com chave idempotente, fila com referência opaca, processamento serial inicial, histórico de até oito interações, busca lexical em até 500 fatos aprovados, Groq com saída estruturada, renderização determinística de fatos e perguntas. Nenhum preço/prazo/agenda gerado livremente. Saudações, agradecimentos e solicitações de interrupção/humano não consomem tokens.
 - Raciocínio low; segunda tentativa medium apenas se decisão inválida. Falhas, limite ou ausência de conhecimento encaminham à equipe. Não prometer atendimento sem erros. Seleção errada de um fato aprovado ainda é possível; homologação é obrigatória.
 - Entrega ambígua vira unknown e bloqueia automação da conversa. Não reenviar automaticamente. Cron recupera eventos pendentes e marca processamento abandonado. Humanos precisam acompanhar a fila administrativa e confirmar entrega no canal.
@@ -27,7 +27,7 @@ Bearer por tenant. GET /api/admin/overview, /knowledge, /events; POST /api/admin
 
 ## Próximos gates
 1. Testes de integração D1/Queues/concorrência, assinatura e entrega Meta em sandbox, validar formatos Groq com chave real e comportamento em PT-BR com corpus adversarial.
-2. Interface administrativa com RBAC, onboarding/OAuth Meta, rotação de segredos, gestão de operadores, rate limit, alertas, política de retenção e exclusão, revisão de segurança e LGPD.
+2. Evoluir painel administrativo para RBAC, onboarding/OAuth Meta, rotação de segredos, gestão de operadores, rate limit, alertas, política de retenção e exclusão, revisão de segurança e LGPD.
 3. Ferramentas reais de agenda, catálogo dinâmico e Seraphim CRM por API autenticada, sem CRM paralelo, após contrato homologado. Não declarar agendamento concluído sem confirmação real. Neste MVP pedidos de ação são encaminhados a humanos. Mídias também são encaminhadas.
 4. Cobrança, franquias, exportação, testes de carga e análise de margem; ativar somente após homologação e autorização. Nenhum gasto/deploy automático.
 5. Futuro: RAG semântico, alta escala e fallback homologado. Não treinar modelo com conversas de clientes por padrão.

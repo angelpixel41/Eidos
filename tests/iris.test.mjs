@@ -18,3 +18,6 @@ test('expired messages never sent',async()=>{assert.equal(withinWindow(Date.now(
 test('channel validates delivery receipts',async()=>{const event={channel:'whatsapp',account:'1',sender:'2',received:Date.now()};await assert.rejects(sendMessage({event,reply:'oi',token:'test',version:'v27.0',fetchImpl:async()=>Response.json({})}));assert.equal(await sendMessage({event,reply:'oi',token:'test',version:'v27.0',fetchImpl:async()=>Response.json({messages:[{id:'m1'}]})}),'m1')});
 
 test('opaque Meta IDs may contain base64 padding',()=>{const r=incoming({object:'whatsapp_business_account',entry:[{changes:[{field:'messages',value:{metadata:{phone_number_id:'1'},messages:[{id:'wamid.a+/=',from:'2',timestamp:'1800000000',type:'text',text:{body:'oi'}}]}}]}]});assert.equal(r[0].id,'wamid.a+/=')});
+
+test('exact approved FAQ bypasses LLM',async()=>{const d=await decide({text:'Preço de limpeza?',rows,complete:()=>assert.fail()});assert.equal(d.reason,'exact_faq');assert.equal(d.reply,rows[0].answer)});
+test('oversized Instagram response is never sent',async()=>{await assert.rejects(sendMessage({event:{channel:'instagram',account:'1',sender:'2',received:Date.now()},reply:'a'.repeat(1001),token:'test',version:'v27.0',fetchImpl:()=>assert.fail()}))});

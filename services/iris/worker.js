@@ -1,5 +1,6 @@
-import {decide,groq,HANDOFF} from './engine.js';
+import {decide,groq,HANDOFF,fixed} from './engine.js';
 import {signed,incoming,withinWindow,sendMessage} from './channels.js';
+import {dashboard, dashboardScript} from './dashboard.js';
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const now=()=>Date.now(), period=()=>new Date().toISOString().slice(0,7);
 const stmt=(env,s,...p)=>env.DB.prepare(s).bind(...p);
@@ -35,7 +36,7 @@ async function state(env,e,next,reason,reply=null,provider=null){
  await stmt(env,'UPDATE events SET state=?,reason=?,reply=?,provider_id=?,changed=? WHERE '+where,next,reason,reply,provider,now(),...keys(e)).run();
 }
 async function setMode(env,e,mode){
- await stmt(env,'INSERT INTO conversations(tenant,channel,account,sender,mode,updated) VALUES(?,?,?,?,?,?) ON CONFLICT(tenant,channel,account,sender) DO UPDATE SET mode=excluded.mode,updated=excluded.updated',...convKeys(e),mode,now()).run();
+ await stmt(env,'INSERT INTO conversations(tenant,channel,account,sender,mode,updated) VALUES(?,?,?,?,?,?) ON CONFLICT(tenant,channel,account,sender) DO UPDATE SET mode=excluded.mode,updated=excluded.updated WHERE conversations.mode<>\'optout\' OR excluded.mode=\'optout\'',...convKeys(e),mode,now()).run();
 }
 async function usageRow(env,tenant,p){await stmt(env,'INSERT OR IGNORE INTO usage(tenant,period) VALUES(?,?)',tenant,p).run();}
 async function claimReply(env,e,p){
@@ -83,12 +84,15 @@ export async function processEvent(env,ref){
   const route=await stmt(env,'SELECT t.enabled,c.enabled AS channel_enabled FROM tenants t JOIN channels c ON c.tenant=t.id WHERE t.id=? AND c.channel=? AND c.account=?',e.tenant,e.channel,e.account).first();
   if(!route?.enabled||!route.channel_enabled||!withinWindow(e.received)){await state(env,e,'handoff','disabled_or_expired');return;}
   const mode=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
-  if(mode&&mode.mode!=='auto'){await state(env,e,'ignored',mode.mode);return;}
+  if(mode&&mode.mode!=='auto'){if(fixed(e.body)?.mode==='optout')await setMode(env,e,'optout');await state(env,e,'ignored',mode.mode);return;}
+  const newer=await stmt(env,"SELECT id FROM events WHERE "+convWhere+" AND state='sent' AND received>? LIMIT 1",...convKeys(e),e.received).first();
+  if(newer){await setMode(env,e,'human');await state(env,e,'handoff','out_of_order');return;}
   const p=period();
   if(!await claimReply(env,e,p)){await setMode(env,e,'human');await state(env,e,'handoff','reply_limit');return;}
   const rows=await list(env,'SELECT id,title,answer FROM knowledge WHERE tenant=? AND active=1 ORDER BY id LIMIT 500',e.tenant);
   const history=(await list(env,"SELECT body,reply FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? AND state='sent' AND received<=? AND id<>? ORDER BY received DESC LIMIT 8",...convKeys(e),e.received,e.id)).reverse();
   const decision=e.body==='[mídia não suportada]'?{reply:HANDOFF,mode:'human',reason:'unsupported_media'}:await decide({text:e.body,history,rows,complete:args=>metered(env,e,p,args)});
+  if(e.channel==='instagram'&&decision.reply.length>1000){decision.reply=HANDOFF;decision.mode='human';decision.reason='channel_length';}
   if(decision.mode)await setMode(env,e,decision.mode);
   const token=own(safeMap(env.META_CHANNEL_TOKENS),e.tenant+':'+e.channel+':'+e.account);
   const enabled=await stmt(env,'SELECT t.enabled,c.enabled AS channel_enabled FROM tenants t JOIN channels c ON c.tenant=t.id WHERE t.id=? AND c.channel=? AND c.account=?',e.tenant,e.channel,e.account).first();
@@ -136,6 +140,7 @@ export default {
  async fetch(request,env){
   const url=new URL(request.url);
   try{
+   if(request.method==='GET'&&(url.pathname==='/admin'||url.pathname==='/admin.js'))return new Response(url.pathname==='/admin'?dashboard:dashboardScript,{headers:{'Content-Type':url.pathname==='/admin'?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"}});
    if(url.pathname==='/health'&&request.method==='GET')return json({service:'iris',live:env.IRIS_LIVE==='true'});
    if(url.pathname==='/webhooks/meta')return await webhook(request,env,url);
    if(url.pathname.startsWith('/api/admin/')){
