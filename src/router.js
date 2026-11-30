@@ -1,5 +1,6 @@
 import institutional from "./index.js";
 import {projects, bySlug, renderProject} from "./demos.js";
+import {isFeatured, renderFeatured} from "./featured.js";
 const zone="pixelinfinite.com.br";
 const headers={
  "content-type":"text/html; charset=utf-8",
@@ -35,7 +36,7 @@ export default {
   if(u.pathname==="/health")return new Response(JSON.stringify({status:"ok",project:slug,demo:true}),{headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex"}});
   if(u.pathname==="/robots.txt")return new Response("User-agent: *\nDisallow: /\n",{headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public,max-age=3600"}});
   if(u.pathname!=="/" && !u.pathname.startsWith("/preview/"))return respond("Página não encontrada",404,{"content-type":"text/plain; charset=utf-8"});
-  const page=renderProject(project);
+  const page=isFeatured(slug)?renderFeatured(slug):renderProject(project);
   return respond(method==="HEAD"?null:page);
  }
 };

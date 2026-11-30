@@ -4,7 +4,7 @@ import router from "../src/router.js";
 import {projects,bySlug,renderProject} from "../src/demos.js";
 test("catalog has 12 unique non-official concepts",()=>{
  assert.equal(projects.length,12);
- assert.equal(new Set(projects.map(p=>p.slug)).size,18);
+ assert.equal(new Set(projects.map(p=>p.slug)).size,12);
  for(const p of projects){
   assert.equal(bySlug.get(p.slug),p);
   const html=renderProject(p);
@@ -36,3 +36,5 @@ test("HEAD and request safety",async()=>{
  assert.equal(await r.text(),"");
  assert.equal((await router.fetch(new Request("https://jl-vidros.pixelinfinite.com.br/",{method:"POST"}))).status,405);
 });
+
+test("featured demos include real social references but never fake forms",async()=>{for(const slug of ["ph-ar","brenna-vilas-boas","fastt-clean"]){const r=await router.fetch(new Request("https://"+slug+".pixelinfinite.com.br/"));assert.equal(r.status,200);const html=await r.text();assert.match(html,/DEMONSTRAÇÃO NÃO OFICIAL/);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/responsivo|RESPONSIVO/);assert.doesNotMatch(html,/<form/i);if(slug!=="ph-ar")assert.match(html,/instagram.com/);}});
