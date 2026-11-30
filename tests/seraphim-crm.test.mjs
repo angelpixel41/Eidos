@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createSeraphimCrmClient} from "../src/integrations/seraphim-crm.js";
+const lead={external_id:"qa-1",source:"landing_page",contact:{name:"QA",email:"qa@example.invalid"},captured_at:"2026-11-29T12:00:00Z"};
+const config={enabled:true,baseUrl:"https://crm.example.invalid/",token:"synthetic-test-token"};
+test("disabled by default, no network",async()=>{const c=createSeraphimCrmClient({fetchImpl:()=>assert.fail("network")});assert.equal(c.enabled,false);await assert.rejects(c.ingestLead(lead,"qa-1"),/disabled/);});
+test("rejects insecure origin and missing token",()=>{assert.throws(()=>createSeraphimCrmClient({...config,baseUrl:"http://crm.example.invalid"}));assert.throws(()=>createSeraphimCrmClient({...config,token:""}));});
+test("uses server credential and same idempotency key, returns no PII",async()=>{const c=createSeraphimCrmClient({...config,fetchImpl:async(url,req)=>{assert.equal(url,"https://crm.example.invalid/api/v1/crm/leads");assert.equal(req.headers["Idempotency-Key"],"qa-1");assert.equal(req.headers.Authorization,"Bearer synthetic-test-token");assert.equal(req.redirect,"error");return Response.json({lead_id:"L1",status:"accepted",email:"qa@example.invalid"},{status:201});}});assert.deepEqual(await c.ingestLead(lead,"qa-1"),{ok:true,lead_id:"L1",status:201});});
+test("rejects tenant override and extra PII",async()=>{const c=createSeraphimCrmClient({...config,fetchImpl:()=>assert.fail("network")});await assert.rejects(c.ingestLead({...lead,tenant_id:1},"qa-1"));await assert.rejects(c.ingestLead({...lead,contact:{...lead.contact,cpf:"x"}},"qa-1"));});
+test("transient vs permanent failures",async()=>{for(const status of [401,403,409,429,500]){const c=createSeraphimCrmClient({...config,fetchImpl:async()=>new Response(null,{status})});assert.deepEqual(await c.ingestLead(lead,"qa-1"),{ok:false,retryable:status===429||status>=500,status});}});
+test("network and malformed success fail safely",async()=>{for(const fetchImpl of [async()=>{throw new Error("private");},async()=>Response.json({status:"accepted"},{status:200})]){const c=createSeraphimCrmClient({...config,fetchImpl});const r=await c.ingestLead(lead,"qa-1");assert.equal(r.ok,false);assert.equal(r.retryable,true);}});
