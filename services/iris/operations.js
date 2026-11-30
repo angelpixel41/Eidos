@@ -69,6 +69,7 @@ export async function maintenance(env){
  if(Number.isInteger(days)&&days>=30&&days<=365){
   const cutoff=now()-days*86400000;
   await st(env,"DELETE FROM events WHERE created<? AND state IN ('sent','handoff','ignored','unknown')",cutoff).run();
+  await st(env,"DELETE FROM iris_manual_sends WHERE created<? AND state<>'sending'",cutoff).run();
   await st(env,"UPDATE iris_crm_outbox SET payload='{}' WHERE changed<? AND status IN ('accepted','failed','cancelled')",cutoff).run();
   await st(env,"UPDATE iris_slots SET sender=NULL,channel=NULL,account=NULL,active=0 WHERE ends<? AND sender IS NOT NULL",cutoff).run();
  }
@@ -79,6 +80,7 @@ export async function adminOps(env,tenant,path,method,b={}){
   if(path==='slots')return response(await all(env,'SELECT id,label,starts,ends,active,booked_at FROM iris_slots WHERE tenant=? ORDER BY starts DESC LIMIT 200',tenant));
   if(path==='crm')return response(await all(env,'SELECT id,channel,status,attempts,lead_id,changed FROM iris_crm_outbox WHERE tenant=? ORDER BY changed DESC LIMIT 100',tenant));
   if(path==='billing')return response(await all(env,'SELECT * FROM iris_billing WHERE tenant=? ORDER BY period DESC LIMIT 24',tenant));
+  if(path==='manual-sends')return response(await all(env,'SELECT id,channel,account,sender,body,state,created FROM iris_manual_sends WHERE tenant=? ORDER BY created DESC LIMIT 100',tenant));
   if(path==='audit')return response(await all(env,'SELECT action,created FROM iris_audit WHERE tenant=? ORDER BY created DESC LIMIT 200',tenant));
   return null;
  }
@@ -105,13 +107,14 @@ export async function adminOps(env,tenant,path,method,b={}){
   const k=[tenant,b.channel,b.account,b.sender];
   if(path==='privacy-export'){
    await audit(env,tenant,'privacy_export');
-   return response({events:await all(env,'SELECT body,reply,received,state FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? ORDER BY received LIMIT 10000',...k),crm:await all(env,'SELECT id,status,lead_id FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),slots:await all(env,'SELECT id,label,starts,ends FROM iris_slots WHERE tenant=? AND channel=? AND account=? AND sender=?',...k)});
+   return response({events:await all(env,'SELECT body,reply,received,state FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? ORDER BY received LIMIT 10000',...k),manual:await all(env,'SELECT body,state,created FROM iris_manual_sends WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),crm:await all(env,'SELECT id,status,lead_id FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),slots:await all(env,'SELECT id,label,starts,ends FROM iris_slots WHERE tenant=? AND channel=? AND account=? AND sender=?',...k)});
   }
   if(b.confirm!==true)return response({error:'confirmation_required'},400);
   const busy=await get(env,"SELECT id FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? AND state IN ('pending','processing','sending') LIMIT 1",...k);
   const crm=await get(env,"SELECT id,status,lead_id FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=? AND status IN ('sending','accepted')",...k);
-  if(busy||crm)return response({error:'reconcile_pending_or_external_crm_first',crm:crm||null},409);
-  await env.DB.batch([st(env,'DELETE FROM events WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),st(env,"DELETE FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=?",...k),st(env,'UPDATE iris_slots SET sender=NULL,channel=NULL,account=NULL,active=0 WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),st(env,"INSERT INTO conversations(tenant,channel,account,sender,mode,updated) VALUES(?,?,?,?,'optout',?) ON CONFLICT(tenant,channel,account,sender) DO UPDATE SET mode='optout',updated=excluded.updated",...k,now())]);
+  const sending=await get(env,"SELECT id FROM iris_manual_sends WHERE tenant=? AND channel=? AND account=? AND sender=? AND state='sending' LIMIT 1",...k);
+  if(busy||sending||crm?.status==='sending'||(crm?.status==='accepted'&&b.external_erasure_confirmed!==true))return response({error:'reconcile_pending_or_external_crm_first',crm:crm||null},409);
+  await env.DB.batch([st(env,'DELETE FROM iris_manual_sends WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),st(env,'DELETE FROM events WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),st(env,"DELETE FROM iris_crm_outbox WHERE tenant=? AND channel=? AND account=? AND sender=?",...k),st(env,'UPDATE iris_slots SET sender=NULL,channel=NULL,account=NULL,active=0 WHERE tenant=? AND channel=? AND account=? AND sender=?',...k),st(env,"INSERT INTO conversations(tenant,channel,account,sender,mode,updated) VALUES(?,?,?,?,'optout',?) ON CONFLICT(tenant,channel,account,sender) DO UPDATE SET mode='optout',updated=excluded.updated",...k,now())]);
   await audit(env,tenant,'privacy_delete_local');return response({ok:true,retained:'optout suppression identifier'});
  }
  return null;

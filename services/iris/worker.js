@@ -23,7 +23,8 @@ async function auth(request,env){
  const token=request.headers.get('Authorization')?.match(/^Bearer (.+)$/)?.[1];
  if(!token||token.length>256)return null;
  const entries=Object.entries(safeMap(env.IRIS_ADMIN_TOKENS));
- const matches=[];for(const [tenant,secret] of entries)if(await equal(token,secret))matches.push(tenant);
+ const matches=[];for(const [tenant,secret] of entries)if(await equal(token,secret))matches.push({tenant,role:'admin'});
+ for(const [tenant,operators] of Object.entries(safeMap(env.IRIS_OPERATOR_TOKENS)))if(Array.isArray(operators))for(const op of operators)if(['viewer','operator','admin'].includes(op?.role)&&await equal(token,op.token))matches.push({tenant,role:op.role});
  return matches.length===1?matches[0]:null;
 }
 async function readBody(request,max=16384){
@@ -68,6 +69,8 @@ async function webhook(request,env,url){
   const route=await stmt(env,'SELECT c.tenant FROM channels c JOIN tenants t ON c.tenant=t.id WHERE c.channel=? AND c.account=? AND c.enabled=1 AND t.enabled=1',m.channel,m.account).first();
   if(!route)continue;
   const e={...m,tenant:route.tenant};
+  const suppressed=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
+  if(suppressed?.mode==='optout')continue;
   await stmt(env,'INSERT OR IGNORE INTO events(tenant,channel,account,id,sender,body,received,created,changed) VALUES(?,?,?,?,?,?,?,?,?)',...keys(e),e.sender,e.body,e.received,now(),now()).run();
   // Queue carries only the internal event identifier; duplicate notifications are safe.
   await env.INBOX.send({tenant:e.tenant,channel:e.channel,account:e.account,id:e.id});
@@ -108,12 +111,15 @@ export async function processEvent(env,ref){
   }catch{await state(env,e,'unknown','delivery_unconfirmed',decision.reply);await setMode(env,e,'human');}
  }catch{await state(env,e,'handoff','processing_failure');await setMode(env,e,'human');}
 }
-async function admin(request,env,url,tenant){
+async function admin(request,env,url,authn){
+ const {tenant,role}=authn;
  const exists=await stmt(env,'SELECT id,name,enabled,monthly_limit,reply_limit FROM tenants WHERE id=?',tenant).first();
  if(!exists)return json({error:'not_found'},404);
  const path=url.pathname.slice('/api/admin/'.length);
+ if(role==='viewer'&&!(request.method==='GET'&&['overview','knowledge','slots','billing'].includes(path)))return json({error:'forbidden'},403);
+ if(role!=='admin'&&['privacy-export','privacy-delete','billing','audit'].includes(path))return json({error:'forbidden'},403);
  if(request.method==='GET'){
-  if(path==='overview')return json({tenant:exists,usage:await list(env,'SELECT * FROM usage WHERE tenant=? ORDER BY period DESC LIMIT 12',tenant),channels:await list(env,'SELECT channel,account,enabled FROM channels WHERE tenant=?',tenant)});
+  if(path==='overview')return json({role,tenant:exists,usage:await list(env,'SELECT * FROM usage WHERE tenant=? ORDER BY period DESC LIMIT 12',tenant),channels:await list(env,'SELECT channel,account,enabled FROM channels WHERE tenant=?',tenant)});
   if(path==='knowledge')return json(await list(env,'SELECT id,title,answer,active FROM knowledge WHERE tenant=? ORDER BY id LIMIT 500',tenant));
   const extra=await adminOps(env,tenant,path,'GET');if(extra)return json(extra.value,extra.status);
   if(path==='events')return json(await list(env,"SELECT channel,account,id,sender,body,received,state,reply,reason FROM events WHERE tenant=? ORDER BY created DESC LIMIT 100",tenant));
@@ -122,6 +128,27 @@ async function admin(request,env,url,tenant){
  if(request.method!=='POST')return json({error:'method'},405);
  const b=parse(await readBody(request));
  const extra=await adminOps(env,tenant,path,'POST',b);if(extra)return json(extra.value,extra.status);
+ if(path==='manual-send'){
+  if(env.IRIS_LIVE!=='true'||!['whatsapp','instagram'].includes(b.channel)||!validId(b.account)||!validId(b.sender)||!validId(b.id)||typeof b.body!=='string'||!b.body.trim()||b.body.length>(b.channel==='instagram'?1000:4096))return json({error:'invalid_or_disabled'},400);
+  const e={tenant,channel:b.channel,account:b.account,sender:b.sender};
+  const route=await stmt(env,"SELECT t.enabled,c.enabled AS channel_enabled FROM tenants t JOIN channels c ON c.tenant=t.id WHERE t.id=? AND c.channel=? AND c.account=?",tenant,b.channel,b.account).first();
+  const mode=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
+  const last=await stmt(env,'SELECT received FROM events WHERE '+convWhere+' ORDER BY received DESC LIMIT 1',...convKeys(e)).first();
+  if(!route?.enabled||!route.channel_enabled||mode?.mode!=='human'||!withinWindow(last?.received))return json({error:'manual_send_not_allowed'},409);
+  const result=await stmt(env,"INSERT OR IGNORE INTO iris_manual_sends(tenant,id,channel,account,sender,body,state,created) VALUES(?,?,?,?,?,?,'sending',?)",tenant,b.id,b.channel,b.account,b.sender,b.body.trim(),now()).run();
+  if(!changes(result))return json({error:'already_requested'},409);
+  try{
+   const latest=await stmt(env,'SELECT mode FROM conversations WHERE '+convWhere,...convKeys(e)).first();
+   if(latest?.mode!=='human')throw Error('mode_changed');
+   const token=own(safeMap(env.META_CHANNEL_TOKENS),tenant+':'+b.channel+':'+b.account);
+   const provider=await sendMessage({event:{...e,received:last.received},reply:b.body.trim(),token,version:env.META_GRAPH_VERSION});
+   await stmt(env,"UPDATE iris_manual_sends SET state='sent',provider_id=? WHERE tenant=? AND id=?",provider,tenant,b.id).run();
+   return json({ok:true});
+  }catch{
+   await stmt(env,"UPDATE iris_manual_sends SET state='unknown' WHERE tenant=? AND id=?",tenant,b.id).run();
+   return json({error:'delivery_unconfirmed_do_not_retry'},409);
+  }
+ }
  if(path==='knowledge'){
   if(!validId(b.id)||typeof b.title!=='string'||!b.title.trim()||b.title.length>150||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>900||typeof b.active!=='boolean')return json({error:'invalid'},400);
   const count=await stmt(env,'SELECT COUNT(*) AS n FROM knowledge WHERE tenant=?',tenant).first();
@@ -158,6 +185,7 @@ export default {
  async scheduled(controller,env){
   if(env.IRIS_LIVE!=='true')return;
   await maintenance(env);
+  await stmt(env,"UPDATE iris_manual_sends SET state='unknown' WHERE state='sending' AND created<?",now()-5*60000).run();
   const stale=now()-5*60000;
   // Stale sends require human reconciliation; never blindly replay an ambiguous delivery.
   const stuck=await list(env,"SELECT * FROM events WHERE state IN ('processing','sending') AND changed<? LIMIT 100",stale);

@@ -55,3 +55,9 @@ CREATE TABLE IF NOT EXISTS iris_billing (
  status TEXT NOT NULL CHECK(status IN ('draft','issued','paid','cancelled')), reference TEXT, updated INTEGER NOT NULL,
  PRIMARY KEY(tenant,period)
 );
+
+CREATE TABLE IF NOT EXISTS iris_manual_sends (
+ tenant TEXT NOT NULL REFERENCES tenants(id), id TEXT NOT NULL, channel TEXT NOT NULL, account TEXT NOT NULL, sender TEXT NOT NULL,
+ body TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('sending','sent','unknown')), created INTEGER NOT NULL, provider_id TEXT,
+ PRIMARY KEY(tenant,id)
+);
