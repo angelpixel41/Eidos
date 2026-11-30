@@ -48,7 +48,8 @@ test("FASTT CLEAN dedicated design is safe, responsive and source-linked",async(
  const h=await r.text();
  for(const id of ["inicio","servicos","galeria","processo","contato"])assert.match(h,new RegExp('id="'+id+'"'));
  for(const label of ["Lavagem técnica","Higienização interna","Polimento","Vitrificação","Restauração de faróis","Interior e couro"])assert.ok(h.includes(label));
- assert.match(h,/Ilustração original de conceito/);
+ assert.match(h,/Ver trabalhos no Instagram/);
+ assert.doesNotMatch(h,/Arte conceitual|Ilustração original de conceito|Jornada sugerida/);
  assert.match(h,/prefers-reduced-motion/);
  assert.match(h,/instagram\.com\/fasttclean/);
  assert.doesNotMatch(h,/<form|wa\.me|api\.whatsapp\.com|99253-8409/i);
