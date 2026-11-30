@@ -1,6 +1,7 @@
 import {decide,groq,HANDOFF,fixed} from './engine.js';
 import {signed,incoming,withinWindow,sendMessage} from './channels.js';
 import {dashboard, dashboardScript} from './dashboard.js';
+import {action,maintenance,adminOps} from './operations.js';
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const now=()=>Date.now(), period=()=>new Date().toISOString().slice(0,7);
 const stmt=(env,s,...p)=>env.DB.prepare(s).bind(...p);
@@ -91,7 +92,7 @@ export async function processEvent(env,ref){
   if(!await claimReply(env,e,p)){await setMode(env,e,'human');await state(env,e,'handoff','reply_limit');return;}
   const rows=await list(env,'SELECT id,title,answer FROM knowledge WHERE tenant=? AND active=1 ORDER BY id LIMIT 500',e.tenant);
   const history=(await list(env,"SELECT body,reply FROM events WHERE tenant=? AND channel=? AND account=? AND sender=? AND state='sent' AND received<=? AND id<>? ORDER BY received DESC LIMIT 8",...convKeys(e),e.received,e.id)).reverse();
-  const decision=e.body==='[mídia não suportada]'?{reply:HANDOFF,mode:'human',reason:'unsupported_media'}:await decide({text:e.body,history,rows,complete:args=>metered(env,e,p,args)});
+  const decision=(await action(env,e))||(e.body==='[mídia não suportada]'?{reply:HANDOFF,mode:'human',reason:'unsupported_media'}:await decide({text:e.body,history,rows,complete:args=>metered(env,e,p,args)}));
   if(e.channel==='instagram'&&decision.reply.length>1000){decision.reply=HANDOFF;decision.mode='human';decision.reason='channel_length';}
   if(decision.mode)await setMode(env,e,decision.mode);
   const token=own(safeMap(env.META_CHANNEL_TOKENS),e.tenant+':'+e.channel+':'+e.account);
@@ -114,11 +115,13 @@ async function admin(request,env,url,tenant){
  if(request.method==='GET'){
   if(path==='overview')return json({tenant:exists,usage:await list(env,'SELECT * FROM usage WHERE tenant=? ORDER BY period DESC LIMIT 12',tenant),channels:await list(env,'SELECT channel,account,enabled FROM channels WHERE tenant=?',tenant)});
   if(path==='knowledge')return json(await list(env,'SELECT id,title,answer,active FROM knowledge WHERE tenant=? ORDER BY id LIMIT 500',tenant));
+  const extra=await adminOps(env,tenant,path,'GET');if(extra)return json(extra.value,extra.status);
   if(path==='events')return json(await list(env,"SELECT channel,account,id,sender,body,received,state,reply,reason FROM events WHERE tenant=? ORDER BY created DESC LIMIT 100",tenant));
   return json({error:'not_found'},404);
  }
  if(request.method!=='POST')return json({error:'method'},405);
  const b=parse(await readBody(request));
+ const extra=await adminOps(env,tenant,path,'POST',b);if(extra)return json(extra.value,extra.status);
  if(path==='knowledge'){
   if(!validId(b.id)||typeof b.title!=='string'||!b.title.trim()||b.title.length>150||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>900||typeof b.active!=='boolean')return json({error:'invalid'},400);
   const count=await stmt(env,'SELECT COUNT(*) AS n FROM knowledge WHERE tenant=?',tenant).first();
@@ -154,6 +157,7 @@ export default {
  },
  async scheduled(controller,env){
   if(env.IRIS_LIVE!=='true')return;
+  await maintenance(env);
   const stale=now()-5*60000;
   // Stale sends require human reconciliation; never blindly replay an ambiguous delivery.
   const stuck=await list(env,"SELECT * FROM events WHERE state IN ('processing','sending') AND changed<? LIMIT 100",stale);

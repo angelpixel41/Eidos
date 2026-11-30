@@ -40,7 +40,7 @@ export async function decide({text,history=[],rows=[],complete}){
  return {reply:HANDOFF,mode:'human',reason:'validation_or_budget'};
 }
 export async function groq({key,messages,schema,effort,fetchImpl=fetch}){
- const response=await fetchImpl('https://api.groq.com/openai/v1/chat/completions',{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,messages,reasoning_effort:effort,reasoning_format:'hidden',temperature:0,max_completion_tokens:effort==='low'?512:1024,response_format:{type:'json_schema',json_schema:{name:'iris_decision',strict:true,schema}}})});
+ const response=await fetchImpl('https://api.groq.com/openai/v1/chat/completions',{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,messages,reasoning_effort:effort,temperature:1,max_completion_tokens:effort==='low'?512:1024,response_format:{type:'json_schema',json_schema:{name:'iris_decision',strict:true,schema}}})});
  if(!response.ok)throw Error('provider_unavailable');
  const data=await response.json();const u=data.usage;
  if(!Number.isSafeInteger(u?.prompt_tokens)||!Number.isSafeInteger(u?.completion_tokens)||u.prompt_tokens<0||u.completion_tokens<0)throw Error('usage_missing');
