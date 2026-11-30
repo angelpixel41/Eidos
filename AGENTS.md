@@ -9,3 +9,12 @@
 - Não declarar uma demo como projeto contratado. NeedTech é a exceção que pode ser apresentada como projeto real, com site original externo.
 - Não tocar nas zonas DNS ou Workers de produção não relacionados sem validação de impactos e rollback.
 - Evitar deploy automático de todos os sites quando somente um prospect mudar; usar Workers Builds/controles da Cloudflare, sem GitHub Actions.
+
+## Expansão comercial — 29/11/2026
+
+- Eidos é a agência de presença digital, tecnologia e performance da Pixel Infinite; manter identidade visual e o monorepo existente.
+- Frentes: Web, Ads, Creative e Automation. Priorizar Web e Ads; não apresentar integrações ainda não homologadas como disponíveis em produção.
+- CRM canônico: `angelpixel41/Seraphim`. Proibido criar CRM paralelo, duplicar entidades comerciais ou copiar seu backend para Eidos. Integrar por API autenticada após validar isolamento de tenants, permissões e contratos. Evoluir recursos genéricos no Seraphim.
+- Reaproveitar Phanes e Thoth apenas quando houver capacidade validada, sem duplicar motores ou infraestrutura. Projetos de clientes existentes permanecem separados.
+- Contas de anúncios, orçamento, cobrança, ativos e dados devem pertencer ao cliente; nenhuma campanha ou despesa sem autorização. Relatórios distinguem leads de vendas, sem promessa de desempenho. Tratamento de dados e rastreamento exigem base legal, transparência e controles de acesso.
+- Para novos serviços e mudanças no institucional, manter catálogo, site e documentação consistentes; testar antes de publicar.
