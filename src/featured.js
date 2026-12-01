@@ -450,9 +450,37 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
 @media(max-width:350px){.silk-nav a span{display:none}}
 @media(max-height:520px){.silk-nav{display:none}.ritual .ritual-sticky>.wrap{padding-top:0}}
 
+
+/* Portfolio carousel: native vertical scrolling, horizontal gestures and timed chapters. */
+.portfolio-carousel{min-width:0}
+.chapter-viewport{overflow:hidden;position:relative;touch-action:pan-y pinch-zoom}
+.chapter-viewport .chapter{border-radius:0 0 5px 5px}
+.chapter-controls[data-ready]{border-bottom:0;padding:.7rem .25rem;gap:.65rem}
+.chapter-controls button[data-autoplay]{font-size:1rem;font-weight:700}
+.chapter-progress{height:3px;max-width:none}
+.chapter-progress i{transform:scaleX(0);transition:none!important}
+.chapter-progress i[data-running]{animation:portfolio-countdown var(--duration,8000ms) linear forwards}
+.chapter-nav a[aria-selected=true]{background:#92523610}
+@keyframes portfolio-countdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes portfolio-slide{from{opacity:.45;transform:translate3d(var(--portfolio-direction,6%),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:no-preference){
+ .chapter[data-enter]{animation:portfolio-slide .6s var(--ease) both}
+ .chapter[data-enter=back]{--portfolio-direction:-6%}
+ .chapter[data-enter] .photo,.chapter[data-enter] .chapter-copy{animation:none}
+}
+@media(max-width:850px){
+ .chapter-controls[data-ready]{gap:.45rem}
+ .chapter-controls button{min-width:44px;min-height:44px}
+ .chapter-count{white-space:nowrap;font-size:.7rem}
+ .chapter-viewport .chapter{padding:1.25rem}
+ .chapter-viewport .chapter-copy{min-height:218px;display:flex;flex-direction:column;justify-content:flex-start}
+ .chapter-viewport .chapter-copy .actions{margin-top:auto;padding-top:.9rem}
+}
+@media(prefers-reduced-motion:reduce){.chapter-progress i{animation:none!important}}
+
 </style>
 </head>
-<body data-motion-version="silk-scroll-v3">
+<body data-motion-version="silk-carousel-v4">
 <div class="read-progress" aria-hidden="true"><i></i></div><nav class="silk-nav" aria-label="Navegação por seções" inert><a href="#main"><span>00</span>Início</a><a href="#ritual"><span>01</span>Ritual</a><a href="#servicos"><span>02</span>Portfólio</a><a href="#espaco"><span>03</span>Contato</a></nav>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
@@ -480,14 +508,14 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
   <section id="servicos" class="gallery" aria-labelledby="gallery-title">
    <div class="wrap">
     <div class="gallery-head" data-reveal><div><p class="eyebrow">02 · Portfólio</p><h2 id="gallery-title">De perto.</h2></div><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
-    <div class="scene-divider" aria-hidden="true"><i></i></div><div class="chapter-nav" data-chapter-nav>
+    <div class="scene-divider" aria-hidden="true"><i></i></div><div class="portfolio-carousel" data-carousel><div class="chapter-nav" data-chapter-nav>
      ${chapters.map(({key,label},index) => `<a id="tab-${key}" href="#${key}"><small aria-hidden="true">0${index+1}</small>${label}</a>`).join("")}
     </div>
-    ${chapters.map(({key,label,id,image,text},index) => `<div id="${key}" class="chapter">
+    <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="off">01 / 03</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-autoplay aria-label="Pausar carrossel automático" title="Pausar carrossel automático">Ⅱ</button><button type="button" data-next aria-label="Próximo serviço">→</button></div>
+    <div class="chapter-viewport">${chapters.map(({key,label,id,image,text},index) => `<div id="${key}" class="chapter">
      <div class="chapter-copy"><p class="chapter-index">Ritual 0${index+1} / 03</p><h3>${label}</h3><p>${text}</p><div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
      ${photo(id,image)}
-    </div>`).join("")}
-    <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="polite">01 / 03</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-next aria-label="Próximo serviço">→</button></div>
+    </div>`).join("")}</div></div>
    </div>
   </section>
   <section id="espaco" class="contact" aria-labelledby="contact-title"><div class="silk-chapter-end" aria-hidden="true"><i></i></div>
@@ -505,83 +533,53 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
  <div class="mobile-cta">${link(whatsapp,"Consultar pelo WhatsApp","btn primary")}</div>
 </div>
 <script>
+
  (() => {
-  const nav = document.querySelector("[data-chapter-nav]");
-  const tabs = [...nav.querySelectorAll("a")];
-  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-  let selected = -1;
-  const controls=document.querySelector(".chapter-controls");
-  const prev=controls.querySelector("[data-prev]"),next=controls.querySelector("[data-next]");
-  const count=controls.querySelector(".chapter-count"),chapterProgress=controls.querySelector(".chapter-progress i");
-  controls.dataset.ready="";
-
-  function select(index, animate = false) {
-   if (selected === index) {
-    tabs.forEach((tab, position) => { tab.tabIndex = position === index ? 0 : -1; });
-    return;
+  const carousel=document.querySelector("[data-carousel]"),nav=carousel.querySelector("[data-chapter-nav]"),tabs=[...nav.querySelectorAll("a")],panels=tabs.map(tab=>document.getElementById(tab.hash.slice(1))),viewport=carousel.querySelector(".chapter-viewport"),controls=carousel.querySelector(".chapter-controls");
+  const prev=controls.querySelector("[data-prev]"),next=controls.querySelector("[data-next]"),toggle=controls.querySelector("[data-autoplay]"),count=controls.querySelector(".chapter-count"),progress=controls.querySelector(".chapter-progress i");
+  const root=document.documentElement,media=matchMedia("(prefers-reduced-motion: reduce)"),duration=8000;
+  let selected=-1,timer=0,visible=false,hover=false,manualPause=media.matches,gesture=null;
+  controls.dataset.ready="";carousel.setAttribute("role","region");carousel.setAttribute("aria-roledescription","carrossel");carousel.setAttribute("aria-label","Portfólio do espaço");
+  const wrap=n=>(n+tabs.length)%tabs.length;
+  function stop(){clearTimeout(timer);timer=0;progress.removeAttribute("data-running");progress.style.transform="scaleX(0)";}
+  function canRun(){return visible&&!manualPause&&!hover&&!document.hidden&&!media.matches&&!root.classList.contains("motion-paused");}
+  function sync(){
+   stop();toggle.textContent=manualPause?"▶":"Ⅱ";const label=manualPause?"Ativar carrossel automático":"Pausar carrossel automático";toggle.setAttribute("aria-label",label);toggle.title=label;
+   toggle.disabled=media.matches;count.setAttribute("aria-live",canRun()?"off":"polite");
+   if(!canRun())return;progress.style.setProperty("--duration",duration+"ms");void progress.offsetWidth;progress.dataset.running="";timer=setTimeout(()=>select(wrap(selected+1),true,"forward"),duration);
+  }
+  function select(index,animate=false,direction=index<selected?"back":"forward"){
+   index=wrap(index);
+   if(selected!==index){
+    tabs.forEach((tab,position)=>{const active=position===index;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;const panel=panels[position];panel.hidden=!active;if(active&&animate)panel.dataset.enter=direction;else delete panel.dataset.enter;});
+    selected=index;count.textContent=String(index+1).padStart(2,"0")+" / "+String(tabs.length).padStart(2,"0");
    }
-   const direction = index < selected ? "back" : "forward";
-   tabs.forEach((tab, position) => {
-    const active = position === index;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    const panel = panels[position];
-    panel.hidden = !active;
-    if (active && animate) panel.dataset.enter = direction;
-    else delete panel.dataset.enter;
-   });
-   selected = index;
-   count.textContent=String(index+1).padStart(2,"0")+" / "+String(tabs.length).padStart(2,"0");
-   chapterProgress.style.transform="scaleX("+((index+1)/tabs.length)+")";
-   prev.disabled=index===0;next.disabled=index===tabs.length-1;
+   sync();
   }
-  prev.addEventListener("click",()=>select(Math.max(0,selected-1),true));
-  next.addEventListener("click",()=>select(Math.min(tabs.length-1,selected+1),true));
-
-  nav.setAttribute("role","tablist");
-  nav.setAttribute("aria-label","Portfólio do espaço");
-  tabs.forEach((tab,index) => {
-   const panel = panels[index];
-   tab.setAttribute("role","tab");
-   tab.setAttribute("aria-controls",panel.id);
-   panel.setAttribute("role","tabpanel");
-   panel.setAttribute("aria-labelledby",tab.id);
-   panel.tabIndex = 0;
-
-   tab.addEventListener("click", event => {
-    event.preventDefault();
-    select(index,true);
-   });
-   tab.addEventListener("keydown", event => {
-    const last = tabs.length - 1;
-    if (event.key === " " || event.key === "Enter") {
-     event.preventDefault();
-     select(index,true);
-     return;
-    }
-    const destinations = {ArrowLeft:(index + last) % tabs.length,ArrowRight:(index + 1) % tabs.length,Home:0,End:last};
-    if (!Object.hasOwn(destinations,event.key)) return;
-    event.preventDefault();
-    const next = destinations[event.key];
-    tabs.forEach((item, position) => { item.tabIndex = position === next ? 0 : -1; });
-    tabs[next].focus();
-   });
+  function manual(index,direction){manualPause=true;select(index,true,direction);}
+  prev.addEventListener("click",()=>manual(selected-1,"back"));next.addEventListener("click",()=>manual(selected+1,"forward"));
+  toggle.addEventListener("click",()=>{manualPause=!manualPause;sync();});
+  nav.setAttribute("role","tablist");nav.setAttribute("aria-label","Categorias do portfólio");
+  tabs.forEach((tab,index)=>{
+   const panel=panels[index];tab.setAttribute("role","tab");tab.setAttribute("aria-controls",panel.id);panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);panel.tabIndex=0;
+   tab.addEventListener("click",event=>{event.preventDefault();manual(index,index<selected?"back":"forward");});
+   tab.addEventListener("keydown",event=>{const destinations={ArrowLeft:wrap(index-1),ArrowRight:wrap(index+1),Home:0,End:tabs.length-1};if(event.key===" "||event.key==="Enter"){event.preventDefault();manual(index);return;}if(!Object.hasOwn(destinations,event.key))return;event.preventDefault();manual(destinations[event.key],event.key==="ArrowLeft"?"back":"forward");tabs[destinations[event.key]].focus();});
   });
-  nav.addEventListener("focusout", event => {
-   if (nav.contains(event.relatedTarget)) return;
-   tabs.forEach((tab, index) => { tab.tabIndex = index === selected ? 0 : -1; });
-  });
-  function hashIndex() {
-   return tabs.findIndex(tab => tab.hash === location.hash);
-  }
+  carousel.addEventListener("focusin",event=>{if(event.target!==toggle){manualPause=true;sync();}});
+  carousel.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse"){hover=true;sync();}});
+  carousel.addEventListener("pointerleave",event=>{if(event.pointerType==="mouse"){hover=false;sync();}});
+  viewport.addEventListener("touchstart",event=>{if(event.touches.length===1){const t=event.touches[0];gesture={x:t.clientX,y:t.clientY};stop();}else gesture=null;},{passive:true});
+  viewport.addEventListener("touchend",event=>{if(!gesture)return;const t=event.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3)manual(selected+(dx<0?1:-1),dx<0?"forward":"back");else sync();},{passive:true});
+  viewport.addEventListener("touchcancel",()=>{gesture=null;sync();},{passive:true});
+  // Instagram embeds are separate documents: do not rotate away while the visitor interacts with one.
+  window.addEventListener("blur",()=>{if(carousel.contains(document.activeElement)){manualPause=true;sync();}});
+  document.addEventListener("visibilitychange",sync);
+  media.addEventListener?.("change",()=>{if(media.matches)manualPause=true;sync();});
+  if("MutationObserver" in window){let wasPaused=root.classList.contains("motion-paused");new MutationObserver(()=>{const paused=root.classList.contains("motion-paused");if(paused!==wasPaused){wasPaused=paused;sync();}}).observe(root,{attributes:true,attributeFilter:["class"]});}
+  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{const now=entries[0].isIntersecting;if(now!==visible){visible=now;sync();}},{threshold:0,rootMargin:"-80px 0px -80px 0px"}).observe(viewport);
+  function hashIndex(){return tabs.findIndex(tab=>tab.hash===location.hash);}
   select(Math.max(0,hashIndex()));
-  window.addEventListener("hashchange", () => {
-   const index = hashIndex();
-   if (index >= 0) {
-    select(index);
-    panels[index].scrollIntoView();
-   }
-  });
+  window.addEventListener("hashchange",()=>{const index=hashIndex();if(index>=0){manual(index);panels[index].scrollIntoView();}});
  })();
  (()=>{
   const root=document.documentElement,media=matchMedia("(prefers-reduced-motion: reduce)"),toggle=document.querySelector(".motion-pause"),progress=document.querySelector(".read-progress i"),thread=document.querySelector(".ritual-thread"),ritual=document.querySelector(".ritual");
