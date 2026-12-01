@@ -99,15 +99,33 @@ export function renderFeatured(slug) {
 function renderBrenna() {
  const instagram = "https://www.instagram.com/espacobrennavilasboas/";
  const whatsapp = "https://wa.me/5561996242166";
+ const browHighlight = "https://www.instagram.com/stories/highlights/18016048510504262/";
  const chapters = [
-  { key: "faciais", label: "Cuidados faciais", id: "DTQ2DixD7Gd", image: "Produto profissional de cuidados de pele", text: "Conheça os cuidados faciais divulgados pelo espaço. Consulte o perfil ou fale pelo WhatsApp para saber mais." },
-  { key: "unhas", label: "Unhas", id: "DaGfYsFEQNq", image: "Trabalho de unhas e assinatura visual do espaço", text: "Veja um trabalho publicado pelo Espaço Brenna Vilas Bôas e consulte a disponibilidade pelo WhatsApp." },
-  { key: "estetica", label: "Estética", id: "DQXfh9gD_qM", image: "Publicação de Botox Day", text: "Publicação de Botox Day do espaço. Consulte a programação e as condições atuais pelo WhatsApp." }
+  { key: "sobrancelhas", label: "Sobrancelhas", text: "Veja em detalhe o look de cílios e sobrancelhas publicado pelo espaço. O perfil também reúne trabalhos de sobrancelhas em um destaque.",
+    work: [{ id: "DaIUK1HDfDd", label: "Cílios e sobrancelhas", image: "Detalhe de cílios e sobrancelhas publicado pelo espaço" }] },
+  { key: "faciais", label: "Cuidados faciais", text: "Veja publicações sobre cuidados faciais e os produtos apresentados pelo espaço.",
+    work: [
+     { id: "DQfTHPNj2NO", label: "Máscara facial", image: "Publicação sobre cuidados faciais com aplicação de máscara" },
+     { id: "DTQ2DixD7Gd", label: "Produto profissional", image: "Produto profissional de cuidados de pele" }
+    ] },
+  { key: "unhas", label: "Unhas", text: "Veja um trabalho publicado pelo espaço e consulte a disponibilidade pelo WhatsApp.",
+    work: [{ id: "DaGfYsFEQNq", label: "Manicure", image: "Trabalho de unhas e assinatura visual do espaço" }] },
+  { key: "laser", label: "Depilação a laser", text: "Conheça o equipamento mostrado pelo espaço e veja a publicação sobre foliculite.",
+    work: [
+     { id: "DMA8R1HM4bf", reel: true, label: "Equipamento do espaço", image: "Vídeo com o equipamento de depilação a laser mostrado no perfil" },
+     { id: "DQKouSVj-w-", label: "Foliculite", image: "Publicação informativa sobre foliculite" }
+    ] },
+  { key: "estetica", label: "Estética", text: "Veja uma publicação do espaço e consulte a programação e as condições atuais pelo WhatsApp.",
+    work: [{ id: "DQXfh9gD_qM", label: "Botox Day", image: "Publicação de Botox Day" }] }
  ];
- const photo = (id, description, loading = "lazy") => `<figure class="photo">
-  <div class="photo-frame"><iframe title="Instagram: ${description}" src="https://www.instagram.com/p/${id}/embed/" loading="${loading}" referrerpolicy="strict-origin-when-cross-origin" width="400" height="660"></iframe></div>
-  <figcaption><a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">Ver publicação original no Instagram <span class="arrow" aria-hidden="true"></span></a></figcaption>
+ const postUrl = ({id,reel}) => `https://www.instagram.com/${reel ? "reel" : "p"}/${id}/`;
+ const photo = (entry, loading = "lazy") => `<figure class="photo">
+  <div class="photo-frame"><iframe title="Instagram: ${entry.image}" src="${postUrl(entry)}embed/" loading="${loading}" referrerpolicy="strict-origin-when-cross-origin" width="400" height="660"></iframe><div class="work-light" aria-hidden="true"></div></div>
+  <figcaption><a href="${postUrl(entry)}" target="_blank" rel="noopener noreferrer">Ver publicação original no Instagram <span class="arrow" aria-hidden="true"></span></a></figcaption>
  </figure>`;
+ const workSelection = (entries) => entries.length < 2 ? "" : `<div class="work-selection" role="group" aria-label="Publicações desta categoria">
+  ${entries.map((entry,index) => `<a href="${postUrl(entry)}" data-work-title="${entry.image}" target="_blank" rel="noopener noreferrer"><small aria-hidden="true">${String(index+1).padStart(2,"0")}</small>${entry.label}</a>`).join("")}
+ </div>`;
  const link = (url, label, className = "") => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span class="arrow" aria-hidden="true"></span></a>`;
  const fan = `<div class="fan" aria-hidden="true">${Array.from({length: 9}, (_, index) => `<span style="--i:${index}"></span>`).join("")}</div>`;
 
@@ -119,7 +137,7 @@ function renderBrenna() {
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#1e1915">
 <title>Espaço Brenna Vilas Bôas | Beleza e autocuidado em Planaltina</title>
-<meta name="description" content="Cílios, unhas, cuidados faciais e depilação a laser em Planaltina. Conheça os trabalhos e consulte o espaço.">
+<meta name="description" content="Cílios, sobrancelhas, unhas, cuidados faciais e depilação a laser em Planaltina. Conheça os trabalhos e consulte o espaço.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -282,7 +300,7 @@ function renderBrenna() {
 .gallery{background:linear-gradient(180deg,#f8f2e9,#eaddce);padding-top:clamp(3.5rem,7vw,6.5rem)}
 .gallery-head h2{font-size:clamp(3rem,8vw,7rem);line-height:.98}
 .gallery-head .eyebrow{color:#925236;margin-bottom:.65rem}
-.chapter-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #b39a8270}
+.chapter-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #b39a8270}
 .chapter-nav a{min-width:0;justify-content:center;gap:.5rem;padding:.95rem .4rem;font-size:clamp(.75rem,1.5vw,.98rem)}
 .chapter-nav a small{font-size:.65rem;color:#805e47;letter-spacing:.07em}
 .chapter-nav a[aria-selected=true]{background:#92523610}
@@ -451,7 +469,33 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
 @media(max-height:520px){.silk-nav{display:none}.ritual .ritual-sticky>.wrap{padding-top:0}}
 
 
-/* Portfolio carousel: native vertical scrolling, horizontal gestures and timed chapters. */
+
+.work-selection {display:grid;gap:.45rem;margin-top:1.1rem}
+.work-selection a,.work-selection button {position:relative;display:flex;gap:.75rem;align-items:center;min-height:44px;padding:.45rem .75rem;border:1px solid #ebbf8855;background:#17100e45;color:inherit;text-align:left;text-decoration:none;font:inherit;font-size:.84rem}
+.work-selection a::before,.work-selection button::before {content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--accent,#e8bd87);transform:scaleY(.15);opacity:.25}
+.work-selection a[aria-current="true"],.work-selection button[aria-current="true"] {background:#efba831a;border-color:#efba8385}
+.work-selection a[aria-current="true"]::before,.work-selection button[aria-current="true"]::before {transform:scaleY(1);opacity:1}
+.work-selection small {font-variant-numeric:tabular-nums;color:var(--accent,#e8bd87)}
+.work-light {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.work-light::before {content:"";position:absolute;inset:-25% auto -25% -55%;width:45%;background:linear-gradient(90deg,transparent,#ffd89c8c 44%,#ffebc63b 56%,transparent);transform:translateX(0) skewX(-15deg);opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.motion-paused) .work-selection :is(a,button)::before {transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+ html:not(.motion-paused) .work-light[data-sweep]::before {animation:work-light-sweep .78s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes work-light-sweep {
+ 0% {transform:translateX(0) skewX(-15deg);opacity:0}
+ 26% {opacity:.95}
+ 100% {transform:translateX(370%) skewX(-15deg);opacity:0}
+}
+
+#sobrancelhas {--accent:#efc38c;--glow:#794b3b}
+#laser {--accent:#e4c7ab;--glow:#55424b}
+.chapter-copy .collection-link {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:.7rem;color:var(--accent)}
+@media(max-width:850px) {
+ .chapter-nav {display:flex;flex-wrap:wrap}
+ .chapter-nav a {flex:1 0 33.333%;min-height:52px}
+}
+ /* Portfolio carousel: native vertical scrolling, horizontal gestures and timed chapters. */
 .portfolio-carousel{min-width:0}
 .chapter-viewport{overflow:hidden;position:relative;touch-action:pan-y pinch-zoom}
 .chapter-viewport .chapter{border-radius:0 0 5px 5px}
@@ -502,7 +546,7 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
 
 </style>
 </head>
-<body data-motion-version="silk-carousel-v5">
+<body data-motion-version="silk-portfolio-v6">
 <div class="read-progress" aria-hidden="true"><i></i></div><nav class="silk-nav" aria-label="Navegação por seções" inert><a href="#main"><span>00</span>Início</a><a href="#ritual"><span>01</span>Ritual</a><a href="#servicos"><span>02</span>Portfólio</a><a href="#espaco"><span>03</span>Contato</a></nav>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
@@ -519,11 +563,11 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
    <div class="hero-copy">
     <p class="eyebrow">Beleza &amp; autocuidado · Planaltina, DF</p>
     <h1 id="hero-title"><span class="title-line"><span>Sua beleza,</span></span> <span class="title-line"><span>seu <em>momento.</em></span></span></h1>
-    <p class="intro">Cílios, unhas, cuidados faciais e depilação a laser em Planaltina.</p>
+    <p class="intro">Cílios, sobrancelhas, unhas, cuidados faciais e depilação a laser em Planaltina.</p>
     <div class="actions">${link(whatsapp,"Consultar pelo WhatsApp","btn primary")}<a class="btn" href="#servicos">Explorar portfólio</a></div>
     <a class="scroll-cue" href="#ritual"><span class="cue-icon" aria-hidden="true"></span>Descubra seu ritual</a>
    </div>
-   ${photo("DaIUK1HDfDd","Trabalho de cílios e sobrancelhas publicado pelo espaço","eager")}
+   ${photo(chapters[0].work[0],"eager")}
   </section>
   </div>
   <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="ritual-sticky"><div class="silk-art" aria-hidden="true"><svg viewBox="0 0 920 700"><defs><linearGradient id="silk-satin" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ba8759" stop-opacity=".05"/><stop offset=".28" stop-color="#cfab84" stop-opacity=".8"/><stop offset=".47" stop-color="#f6e1c3" stop-opacity=".95"/><stop offset=".61" stop-color="#a66c43" stop-opacity=".7"/><stop offset=".77" stop-color="#e6c59d" stop-opacity=".9"/><stop offset="1" stop-color="#c1926f" stop-opacity=".05"/></linearGradient></defs><path class="silk-fabric" d="M-80 550 C140 590 170 80 410 136 S655 645 1000 100 L1000 310 C722 762 530 261 386 260 S142 770 -80 670 Z"/>${Array.from({length:12},(_,n)=>`<path class="silk-fold" d="M-80 ${550+n*10} C140 ${590+n*15} 170 ${80+n*8} 410 ${136+n*10} S655 ${645+n*8} 1000 ${100+n*17}"/>`).join("")}<path class="silk-highlight" pathLength="1" d="M-80 606 C140 674 170 126 410 192 S655 690 1000 191"/></svg></div><div class="silk-section-number" aria-hidden="true">01.</div><div class="ritual-orbit" aria-hidden="true"><svg viewBox="0 0 640 640"><circle class="orbit-core" cx="320" cy="320" r="136"/><ellipse class="orbit-line" cx="320" cy="320" rx="268" ry="156" transform="rotate(-36 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="270" ry="186" transform="rotate(32 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="234" ry="270"/><path class="orbit-gold" pathLength="1" d="M320 50 C540 50 630 340 470 510 S100 600 73 350 S200 50 320 50"/></svg></div><div class="wrap"><div><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title"><span class="silk-title-line"><span>A beleza mora</span></span><span class="silk-title-line"><span>nos <em>detalhes.</em></span></span></h2></div><div class="ritual-copy">Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.<span class="ritual-kicker"><i aria-hidden="true"></i>O cuidado continua</span></div></div></div></section>
@@ -533,10 +577,10 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
     <div class="scene-divider" aria-hidden="true"><i></i></div><div class="portfolio-carousel" data-carousel><div class="chapter-nav" data-chapter-nav>
      ${chapters.map(({key,label},index) => `<a id="tab-${key}" href="#${key}"><small aria-hidden="true">0${index+1}</small>${label}</a>`).join("")}
     </div>
-    <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="off">01 / 03</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-autoplay aria-label="Pausar carrossel automático" title="Pausar carrossel automático">Ⅱ</button><button type="button" data-next aria-label="Próximo serviço">→</button></div>
-    <p class="portfolio-gesture-hint" hidden>Deslize para os lados ou arraste para explorar <span aria-hidden="true">↔</span></p><div class="chapter-viewport">${chapters.map(({key,label,id,image,text},index) => `<div id="${key}" class="chapter">
-     <div class="chapter-copy"><p class="chapter-index">Ritual 0${index+1} / 03</p><h3>${label}</h3><p>${text}</p><div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
-     ${photo(id,image)}
+    <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="off">01 / ${String(chapters.length).padStart(2,"0")}</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-autoplay aria-label="Pausar carrossel automático" title="Pausar carrossel automático">Ⅱ</button><button type="button" data-next aria-label="Próximo serviço">→</button></div>
+    <p class="portfolio-gesture-hint" hidden>Deslize para os lados ou arraste para explorar <span aria-hidden="true">↔</span></p><div class="chapter-viewport">${chapters.map(({key,label,work,text},index) => `<div id="${key}" class="chapter">
+     <div class="chapter-copy"><p class="chapter-index">Ritual ${String(index+1).padStart(2,"0")} / ${String(chapters.length).padStart(2,"0")}</p><h3>${label}</h3><p>${text}</p>${workSelection(work)}${key==="sobrancelhas" ? link(browHighlight,"Ver destaque de sobrancelhas","collection-link") : ""}<div class="actions">${link(whatsapp,"Consultar serviço","btn")}</div></div>
+     ${photo(work[0])}
     </div>`).join("")}</div></div>
    </div>
   </section>
@@ -599,6 +643,25 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
    const shield=document.createElement("div");shield.className="portfolio-swipe-shield";shield.setAttribute("aria-hidden","true");box.append(shield);
    const button=document.createElement("button");button.type="button";button.className="portfolio-embed-toggle";caption.append(document.createElement("br"),button);
    embeds.set(panel,{frame,shield,button});lockEmbed(panel);
+   const publications=[...panel.querySelectorAll("[data-work-title]")];
+   if(publications.length){
+    const original=caption.querySelector("a"), light=box.querySelector(".work-light");
+    publications[0].setAttribute("aria-current","true");
+    publications.forEach(entry=>entry.addEventListener("click",event=>{
+     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+     if(entry.getAttribute("aria-current")==="true")return;
+     manualPause=true;sync();lockEmbed(panel);
+     publications.forEach(item=>item.removeAttribute("aria-current"));
+     entry.setAttribute("aria-current","true");
+     original.href=entry.href;
+     frame.title="Instagram: "+entry.dataset.workTitle;
+     frame.src=entry.href+"embed/";
+     light.removeAttribute("data-sweep");
+     void light.offsetWidth;
+     light.dataset.sweep="";
+    }));
+   }
    button.addEventListener("click",()=>{if(shield.hidden){lockEmbed(panel);return;}manualPause=true;sync();shield.hidden=true;frame.tabIndex=0;button.textContent="Voltar ao modo deslizar";button.setAttribute("aria-pressed","true");});
   });
   function resetDrag(){

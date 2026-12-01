@@ -52,10 +52,10 @@ test("analytics API only accepts anonymous allowlisted event names from official
  assert.equal((await router.fetch(new Request(base+"/other",{method:"POST"}))).status,405);
  assert.equal(events.length,1);
 });
-test("demos preserve noindex, no forms and old route behavior",async()=>{
+test("prospect previews preserve noindex and final presentation",async()=>{
  for(const slug of ["bocca","criative","fastt-clean","brenna-vilas-boas"]){
   const r=await get("/preview/"+slug);assert.equal(r.status,200);
   assert.match(r.headers.get("x-robots-tag"),/noindex/);
-  const html=await r.text();assert.match(html,/DEMONSTRAÇÃO NÃO OFICIAL/);
+  const html=await r.text();assert.doesNotMatch(html,/DEMONSTRAÇÃO NÃO OFICIAL|Proposta visual (da )?Eidos|Conceito Eidos/i);
  }
 });

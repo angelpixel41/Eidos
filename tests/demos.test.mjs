@@ -69,7 +69,15 @@ test("Brenna redesign is isolated and transparent",async()=>{
  assert.match(html,/DTQ2DixD7Gd/);
  assert.match(html,/DQXfh9gD_qM/);
  assert.match(html,/prefers-reduced-motion/);
- assert.equal((html.match(/<iframe /g)||[]).length,4);
+ for (const category of ["sobrancelhas","faciais","unhas","laser","estetica"]) {
+  assert.ok(html.includes('id="tab-'+category+'"'),category);
+ }
+ assert.match(html,/instagram\.com\/stories\/highlights\/18016048510504262\//);
+ assert.match(html,/instagram\.com\/p\/DQfTHPNj2NO\/embed\//);
+ assert.match(html,/instagram\.com\/reel\/DMA8R1HM4bf\/embed\//);
+ assert.match(html,/href="https:\/\/www\.instagram\.com\/p\/DQKouSVj-w-\/" data-work-title=/);
+ assert.match(html,/work-light-sweep/);
+ assert.equal((html.match(/<iframe /g)||[]).length,6);
  assert.doesNotMatch(html,/<img |<form\b|pexels/i);
  assert.doesNotMatch(html,/Mestre D’Armas|SH Mestre|8h às 19h|99995-1024|images\.pexels\.com/i);
  assert.match(direct.headers.get("content-security-policy"),/frame-src https:\/\/www\.instagram\.com/);
