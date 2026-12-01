@@ -402,10 +402,58 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
 }
 @media(prefers-reduced-motion:reduce){.ritual-orbit{opacity:.35}}
 
+
+/* Silk Scroll — editorial chapter navigation; native scrolling remains in control. */
+.silk-nav{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;z-index:8;width:min(510px,calc(100% - 28px));transform:translate(-50%,-140%);opacity:0;visibility:hidden;pointer-events:none;border:1px solid #e5bd8460;border-radius:99px;background:#231a15;color:#f8f2e9;box-shadow:0 8px 25px #1e19154d;display:flex;align-items:center;padding:5px 8px;gap:3px}
+.silk-nav[data-visible]{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+.silk-nav a{flex:1;display:flex;justify-content:center;align-items:center;gap:5px;padding:8px 4px;min-height:44px;font-size:clamp(.68rem,1.6vw,.79rem);line-height:1.15;font-weight:600;text-decoration:none;text-align:center;border-radius:99px;white-space:nowrap}
+.silk-nav a span{font:italic 500 .8rem var(--serif);color:#e8bd87}
+.silk-nav a[aria-current="location"]{background:#e8bd87;color:#231a15}
+.silk-nav a[aria-current="location"] span{color:#6d472f}
+.silk-nav a:focus-visible{outline-offset:1px}
+.silk-art{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;overflow:hidden;opacity:.8}
+.silk-art svg{position:relative;inset:auto;width:min(1100px,125vw);height:auto;overflow:visible}
+.silk-art .silk-fabric{fill:url(#silk-satin);opacity:.7}
+.silk-art .silk-fold{fill:none;stroke:#ae784e;stroke-width:.7;vector-effect:non-scaling-stroke;opacity:.5}
+.silk-art .silk-highlight{fill:none;stroke:#f6e1bd;stroke-width:1.7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ritual-orbit{opacity:.25}
+.ritual .ritual-sticky>.wrap{z-index:2}
+.silk-title-line{display:block;overflow:hidden;padding-bottom:.09em}
+.silk-title-line>span{display:block}
+.silk-section-number{position:absolute;bottom:8%;right:6%;font:italic 500 clamp(6rem,23vw,17rem)/.8 var(--serif);color:#9b6d411b;pointer-events:none;user-select:none}
+.silk-chapter-end{position:absolute;top:0;left:0;right:0;height:4px;overflow:hidden;pointer-events:none}
+.silk-chapter-end i{display:block;height:100%;background:linear-gradient(90deg,#be8a52,#f4d2a0);transform-origin:left}
+html.scroll-cinema .hero-light{--silk-hero:0;--silk-hero-y:0px;--silk-hero-zoom:1}
+html.scroll-cinema .ritual{--silk-x:0px;--silk-y:0px;--silk-scale:1;--silk-turn:0deg;--silk-draw:0;--silk-type:0px;--silk-type2:0px;--silk-opacity:1}
+html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
+@media(prefers-reduced-motion:no-preference){
+ .silk-nav{transition:transform .42s var(--ease),opacity .3s,visibility .42s}
+ .silk-nav a{transition:background .32s var(--ease),color .32s}
+ html.scroll-cinema:not(.motion-paused) .hero-light .hero-copy{transform:translate3d(0,var(--silk-hero-y),0)}
+ html.scroll-cinema:not(.motion-paused) .hero-light .photo-frame{transform:scale(var(--silk-hero-zoom));transform-origin:center}
+ html.scroll-cinema:not(.motion-paused) .silk-art svg{transform:translate3d(var(--silk-x),var(--silk-y),0) rotate(var(--silk-turn)) scale(var(--silk-scale))}
+ html.scroll-cinema:not(.motion-paused) .silk-art .silk-highlight{stroke-dasharray:1;stroke-dashoffset:var(--silk-draw)}
+ html.scroll-cinema:not(.motion-paused) .ritual .silk-title-line:first-child>span{transform:translate3d(0,var(--silk-type),0);opacity:var(--silk-opacity)}
+ html.scroll-cinema:not(.motion-paused) .ritual .silk-title-line:nth-child(2)>span{transform:translate3d(0,var(--silk-type2),0);opacity:var(--silk-opacity)}
+ html.scroll-cinema:not(.motion-paused) .gallery .chapter:not([hidden]) .photo-frame{transform:translate3d(0,var(--silk-gallery-y),0);opacity:var(--silk-gallery)}
+ html.scroll-cinema:not(.motion-paused) .silk-chapter-end i{transform:scaleX(var(--gallery-progress))}
+}
+@media(max-width:850px){
+ .silk-nav{width:calc(100% - 20px);top:max(8px,env(safe-area-inset-top))}
+ .silk-nav a{min-height:44px;padding:6px 2px;gap:4px}
+ .silk-nav a span{font-size:.7rem}
+ .silk-art svg{width:172vw;max-width:none}
+ .ritual .ritual-sticky>.wrap{padding-top:3rem}
+ .silk-section-number{bottom:13%;right:5%}
+ html{scroll-padding-top:76px}
+}
+@media(max-width:350px){.silk-nav a span{display:none}}
+@media(max-height:520px){.silk-nav{display:none}.ritual .ritual-sticky>.wrap{padding-top:0}}
+
 </style>
 </head>
-<body data-motion-version="scroll-cinema-v2">
-<div class="read-progress" aria-hidden="true"><i></i></div>
+<body data-motion-version="silk-scroll-v3">
+<div class="read-progress" aria-hidden="true"><i></i></div><nav class="silk-nav" aria-label="Navegação por seções" inert><a href="#main"><span>00</span>Início</a><a href="#ritual"><span>01</span>Ritual</a><a href="#servicos"><span>02</span>Portfólio</a><a href="#espaco"><span>03</span>Contato</a></nav>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <div class="hero-stage dark">
@@ -428,7 +476,7 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
    ${photo("DaIUK1HDfDd","Trabalho de cílios e sobrancelhas publicado pelo espaço","eager")}
   </section>
   </div>
-  <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="ritual-sticky"><div class="ritual-orbit" aria-hidden="true"><svg viewBox="0 0 640 640"><circle class="orbit-core" cx="320" cy="320" r="136"/><ellipse class="orbit-line" cx="320" cy="320" rx="268" ry="156" transform="rotate(-36 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="270" ry="186" transform="rotate(32 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="234" ry="270"/><path class="orbit-gold" pathLength="1" d="M320 50 C540 50 630 340 470 510 S100 600 73 350 S200 50 320 50"/></svg></div><div class="wrap"><div><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title">A beleza mora<br>nos <em>detalhes.</em></h2></div><div class="ritual-copy">Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.<span class="ritual-kicker"><i aria-hidden="true"></i>O cuidado continua</span></div></div></div></section>
+  <section id="ritual" class="ritual" aria-labelledby="ritual-title"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" class="ritual-thread" d="M-50 330 C230 30 340 470 620 230 S930 50 1240 320"/></svg><div class="ritual-sticky"><div class="silk-art" aria-hidden="true"><svg viewBox="0 0 920 700"><defs><linearGradient id="silk-satin" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ba8759" stop-opacity=".05"/><stop offset=".28" stop-color="#cfab84" stop-opacity=".8"/><stop offset=".47" stop-color="#f6e1c3" stop-opacity=".95"/><stop offset=".61" stop-color="#a66c43" stop-opacity=".7"/><stop offset=".77" stop-color="#e6c59d" stop-opacity=".9"/><stop offset="1" stop-color="#c1926f" stop-opacity=".05"/></linearGradient></defs><path class="silk-fabric" d="M-80 550 C140 590 170 80 410 136 S655 645 1000 100 L1000 310 C722 762 530 261 386 260 S142 770 -80 670 Z"/>${Array.from({length:12},(_,n)=>`<path class="silk-fold" d="M-80 ${550+n*10} C140 ${590+n*15} 170 ${80+n*8} 410 ${136+n*10} S655 ${645+n*8} 1000 ${100+n*17}"/>`).join("")}<path class="silk-highlight" pathLength="1" d="M-80 606 C140 674 170 126 410 192 S655 690 1000 191"/></svg></div><div class="silk-section-number" aria-hidden="true">01.</div><div class="ritual-orbit" aria-hidden="true"><svg viewBox="0 0 640 640"><circle class="orbit-core" cx="320" cy="320" r="136"/><ellipse class="orbit-line" cx="320" cy="320" rx="268" ry="156" transform="rotate(-36 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="270" ry="186" transform="rotate(32 320 320)"/><ellipse class="orbit-line" cx="320" cy="320" rx="234" ry="270"/><path class="orbit-gold" pathLength="1" d="M320 50 C540 50 630 340 470 510 S100 600 73 350 S200 50 320 50"/></svg></div><div class="wrap"><div><p class="eyebrow">Um tempo para você · 01</p><h2 id="ritual-title"><span class="silk-title-line"><span>A beleza mora</span></span><span class="silk-title-line"><span>nos <em>detalhes.</em></span></span></h2></div><div class="ritual-copy">Do olhar às unhas, da pele ao autocuidado. Conheça os trabalhos divulgados pelo espaço e encontre o cuidado que combina com você.<span class="ritual-kicker"><i aria-hidden="true"></i>O cuidado continua</span></div></div></div></section>
   <section id="servicos" class="gallery" aria-labelledby="gallery-title">
    <div class="wrap">
     <div class="gallery-head" data-reveal><div><p class="eyebrow">02 · Portfólio</p><h2 id="gallery-title">De perto.</h2></div><p>Explore publicações do Espaço Brenna Vilas Bôas sobre seus cuidados e trabalhos.</p></div>
@@ -442,7 +490,7 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
     <div class="chapter-controls"><button type="button" data-prev aria-label="Serviço anterior">←</button><span class="chapter-count" aria-live="polite">01 / 03</span><span class="chapter-progress" aria-hidden="true"><i></i></span><button type="button" data-next aria-label="Próximo serviço">→</button></div>
    </div>
   </section>
-  <section id="espaco" class="contact" aria-labelledby="contact-title">
+  <section id="espaco" class="contact" aria-labelledby="contact-title"><div class="silk-chapter-end" aria-hidden="true"><i></i></div>
    <div class="wrap contact-grid">
     <div data-reveal><p class="eyebrow">03 · Estância 5 · Planaltina-DF</p><h2 id="contact-title">Seu próximo<br><em>momento.</em></h2></div>
     <div class="contact-copy" data-reveal>
@@ -550,12 +598,12 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
  (() => {
   const root=document.documentElement, media=matchMedia("(prefers-reduced-motion: reduce)");
   const hero=document.querySelector(".hero-light"),ritual=document.querySelector(".ritual"),gallery=document.querySelector(".gallery"),contact=document.querySelector(".contact");
-  const clamp=n=>Math.max(0,Math.min(1,n));let pending=0;
+  const clamp=n=>Math.max(0,Math.min(1,n));let pending=0;const silkNav=document.querySelector(".silk-nav"),silkLinks=[...silkNav.querySelectorAll("a")],navHeader=document.querySelector(".hero-stage>.nav");let activeScene=-1;
   function set(node,values){for(const [key,value] of Object.entries(values))node.style.setProperty(key,String(value));}
   function update(){
-   pending=0;if(media.matches||root.classList.contains("motion-paused"))return;
-   const vh=innerHeight||1;
+   pending=0;const vh=innerHeight||1;
    const h=hero.getBoundingClientRect(),r=ritual.getBoundingClientRect(),g=gallery.getBoundingClientRect(),c=contact.getBoundingClientRect();
+   const active=c.top<vh*.43?3:g.top<vh*.43?2:r.top<vh*.43?1:0;const show=navHeader.getBoundingClientRect().bottom<0;if(show!==silkNav.hasAttribute("data-visible")){silkNav.toggleAttribute("data-visible",show);silkNav.inert=!show;}if(active!==activeScene){activeScene=active;silkLinks.forEach((a,index)=>{if(index===active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});}if(media.matches||root.classList.contains("motion-paused"))return;
    const hp=clamp(-h.top/Math.min(h.height,vh));
    const rp=clamp((vh*.8-r.top)/Math.max(1,r.height-vh*.12));
    const gp=clamp((vh*.9-g.top)/(vh*.68));
@@ -563,9 +611,13 @@ html.motion-paused .thread-main{stroke-dashoffset:0!important}
    set(hero,{"--hero-scroll":hp.toFixed(4),"--hero-shift":(hp*64).toFixed(2)+"px","--hero-rise":(-hp*25).toFixed(2)+"px","--hero-zoom":(1+hp*.065).toFixed(4)});
    set(ritual,{"--scene":rp.toFixed(4),"--orbit":(-36+rp*110).toFixed(2)+"deg","--bloom":(.62+rp*.65).toFixed(4),"--word-shift":(18*(1-rp)).toFixed(2)+"px","--veil":(.84+rp*.16).toFixed(4),"--thread-dash":(1-rp).toFixed(4)});
    set(gallery,{"--gallery-shift":((1-gp)*22).toFixed(2)+"px","--gallery-progress":gp.toFixed(4)});
-   set(contact,{"--contact-orbit":(-48+cp*30).toFixed(2)+"deg"});
+   set(contact,{"--contact-orbit":(-48+cp*30).toFixed(2)+"deg","--gallery-progress":cp.toFixed(4)});
+   const pin=clamp(-r.top/Math.max(1,r.height-r.querySelector(".ritual-sticky").offsetHeight));const enter=clamp((vh-r.top)/(vh*.85));const sweep=clamp(.18*enter+.82*pin);const panel=gallery.querySelector(".chapter:not([hidden])");const pp=panel?clamp((vh-panel.getBoundingClientRect().top)/(vh*.72)):1;
+   set(hero,{"--silk-hero":hp.toFixed(4),"--silk-hero-y":(-hp*46).toFixed(2)+"px","--silk-hero-zoom":(1+hp*.09).toFixed(4)});
+   set(ritual,{"--silk-x":((sweep-.5)*Math.min(innerWidth*.32,140)).toFixed(2)+"px","--silk-y":(30-75*sweep).toFixed(2)+"px","--silk-scale":(.78+sweep*.6).toFixed(4),"--silk-turn":(-18+sweep*39).toFixed(2)+"deg","--silk-draw":(1-sweep).toFixed(4),"--silk-type":((1-enter)*26).toFixed(2)+"px","--silk-type2":((1-enter)*44).toFixed(2)+"px","--silk-opacity":(.72+enter*.28).toFixed(4)});
+   set(gallery,{"--silk-gallery":(.86+pp*.14).toFixed(4),"--silk-gallery-y":((1-pp)*18).toFixed(2)+"px"});
   }
-  function schedule(){if(!pending&&!media.matches&&!root.classList.contains("motion-paused"))pending=requestAnimationFrame(update);}
+  function schedule(){if(!pending)pending=requestAnimationFrame(update);}
   function sync(){root.classList.toggle("scroll-cinema",!media.matches&&!root.classList.contains("motion-paused"));schedule();}
   if("MutationObserver" in window){new MutationObserver(records=>{if(records.some(record=>record.attributeName==="class"))sync();}).observe(root,{attributes:true,attributeFilter:["class"]});}
   media.addEventListener?.("change",sync);
