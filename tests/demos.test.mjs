@@ -80,3 +80,15 @@ test("Brenna redesign is isolated and transparent",async()=>{
 });
 
 test("all prospect pages have final-product presentation and remain non-indexable",async()=>{for(const p of projects){const direct=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/"+p.slug));const html=await direct.text();assert.equal(direct.status,200);assert.equal(await preview.text(),html);assert.match(direct.headers.get("x-robots-tag"),/noindex/);assert.doesNotMatch(html,/demonstração|protótipo|proposta visual|conceito de website|eidos\.pixelinfinite\.com\.br|\bEidos\b/i);}});
+
+test("FASTT CLEAN motion is scoped, mobile-ready and respects reduced motion",async()=>{
+ const r=await router.fetch(new Request("https://fastt-clean.pixelinfinite.com.br/"));
+ const h=await r.text();
+ for(const marker of ["fc-motion-track","fc-polish","fc-reveal-line","fc-mobile-action","IntersectionObserver","prefers-reduced-motion","Consultar serviço"])assert.ok(h.includes(marker),marker);
+ assert.match(h,/Site não oficial/);
+ assert.doesNotMatch(h,/<script[^>]+src=/i);
+ for(const p of projects.filter(p=>p.slug!=="fastt-clean")){
+  const other=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));
+  assert.doesNotMatch(await other.text(),/fc-motion-track/);
+ }
+});
