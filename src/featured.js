@@ -612,7 +612,7 @@ html.scroll-cinema .gallery{--silk-gallery:1;--silk-gallery-y:0px}
    set(ritual,{"--scene":rp.toFixed(4),"--orbit":(-36+rp*110).toFixed(2)+"deg","--bloom":(.62+rp*.65).toFixed(4),"--word-shift":(18*(1-rp)).toFixed(2)+"px","--veil":(.84+rp*.16).toFixed(4),"--thread-dash":(1-rp).toFixed(4)});
    set(gallery,{"--gallery-shift":((1-gp)*22).toFixed(2)+"px","--gallery-progress":gp.toFixed(4)});
    set(contact,{"--contact-orbit":(-48+cp*30).toFixed(2)+"deg","--gallery-progress":cp.toFixed(4)});
-   const pin=clamp(-r.top/Math.max(1,r.height-r.querySelector(".ritual-sticky").offsetHeight));const enter=clamp((vh-r.top)/(vh*.85));const sweep=clamp(.18*enter+.82*pin);const panel=gallery.querySelector(".chapter:not([hidden])");const pp=panel?clamp((vh-panel.getBoundingClientRect().top)/(vh*.72)):1;
+   const pin=clamp(-r.top/Math.max(1,r.height-ritual.querySelector(".ritual-sticky").offsetHeight));const enter=clamp((vh-r.top)/(vh*.85));const sweep=clamp(.18*enter+.82*pin);const panel=gallery.querySelector(".chapter:not([hidden])");const pp=panel?clamp((vh-panel.getBoundingClientRect().top)/(vh*.72)):1;
    set(hero,{"--silk-hero":hp.toFixed(4),"--silk-hero-y":(-hp*46).toFixed(2)+"px","--silk-hero-zoom":(1+hp*.09).toFixed(4)});
    set(ritual,{"--silk-x":((sweep-.5)*Math.min(innerWidth*.32,140)).toFixed(2)+"px","--silk-y":(30-75*sweep).toFixed(2)+"px","--silk-scale":(.78+sweep*.6).toFixed(4),"--silk-turn":(-18+sweep*39).toFixed(2)+"deg","--silk-draw":(1-sweep).toFixed(4),"--silk-type":((1-enter)*26).toFixed(2)+"px","--silk-type2":((1-enter)*44).toFixed(2)+"px","--silk-opacity":(.72+enter*.28).toFixed(4)});
    set(gallery,{"--silk-gallery":(.86+pp*.14).toFixed(4),"--silk-gallery-y":((1-pp)*18).toFixed(2)+"px"});
