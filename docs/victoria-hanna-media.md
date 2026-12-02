@@ -24,8 +24,8 @@ Os carrosséis públicos foram obtidos pelo Instappa. O site Canva também forne
 
 ## Situação de publicação
 
-A prévia está protegida por chave, marcada `noindex` e serve as imagens de um bucket R2 privado. O domínio público `victoria-hanna.pixelinfinite.com.br` permanece bloqueado até a validação da identidade comercial, confirmação das informações e autorização dos direitos de imagem. Não se deve remover esse bloqueio sem essas confirmações.
+O responsável pelo projeto confirmou que obteve autorização dos titulares para publicar as imagens no domínio público. O site serve os arquivos pelo Worker a partir de um bucket R2, sem expor uma URL pública direta do bucket. O domínio final é indexável e tem canonical, sitemap, `robots.txt` e dados estruturados de negócio local.
 
 ## Conteúdo comercial
 
-Serviços, nome, contatos, endereço e tecnologias da página foram transcritos de canais públicos da própria clínica e devem ser confirmados pela equipe antes de ativar o domínio final. Nenhuma credencial além da informação publicada nesses canais foi acrescentada. O catálogo usa formulações condicionadas à avaliação individual e direciona dúvidas à clínica.
+Serviços, nome, contatos, endereço e tecnologias da página foram transcritos de canais públicos da própria clínica. Nenhuma credencial além da informação publicada nesses canais foi acrescentada. O catálogo usa formulações condicionadas à avaliação individual e direciona dúvidas à clínica.

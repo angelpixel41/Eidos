@@ -1,12 +1,30 @@
 import {renderVictoriaHanna} from "./victoria-hanna.js";
-const headers={"content-type":"text/html; charset=utf-8","x-robots-tag":"noindex, nofollow, noarchive","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","cache-control":"no-store","content-security-policy":"default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; upgrade-insecure-requests","permissions-policy":"camera=(),microphone=(),geolocation=()"};
-const respond=(body,status=200,extra={})=>new Response(body,{status,headers:{...headers,...extra}});
-const equal=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;let x=0;for(let i=0;i<a.length;i++)x|=a.charCodeAt(i)^b.charCodeAt(i);return x===0;};
-const cookieMatches=(request,key)=>{const raw=request.headers.get("cookie")||"";const value=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith("vh_preview="))?.slice(11);return equal(value,key);};
-const gate=`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Acesso privado</title><body style="font:16px system-ui;background:#15120f;color:#f2eee7;min-height:100svh;display:grid;place-items:center;margin:0"><main style="width:min(400px,calc(100% - 40px));padding:32px;border:1px solid #ffffff30"><h1 style="font-size:24px">Prévia privada</h1><p>Insira a chave de revisão para abrir esta página.</p><form method="post" action="/preview/victoria-hanna/unlock"><label for="key">Chave de acesso</label><input id="key" name="key" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;margin:12px 0 20px;background:#211d18;color:white;border:1px solid #887454"><button style="padding:12px 18px;background:#d4b47b;border:0">Acessar</button></form></main></body></html>`;
-export default {async fetch(request,env={}){const u=new URL(request.url),path=u.pathname,method=request.method.toUpperCase();if(!env.VICTORIA_HANNA_PREVIEW_KEY)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});const secret=env.VICTORIA_HANNA_PREVIEW_KEY;
- if(method==="POST"&&path==="/preview/victoria-hanna/unlock"){if(!(request.headers.get("content-type")||"").startsWith("application/x-www-form-urlencoded"))return respond("Requisição inválida",400,{"content-type":"text/plain; charset=utf-8"});const form=new URLSearchParams((await request.text()).slice(0,4096));if(!equal(form.get("key"),secret))return respond(gate,401);return new Response(null,{status:303,headers:{...headers,location:"/preview/victoria-hanna","set-cookie":"vh_preview="+secret+"; Path=/preview/victoria-hanna; Max-Age=3600; HttpOnly; Secure; SameSite=Strict"}});}
- if(!["GET","HEAD"].includes(method))return respond("Método não permitido",405,{allow:"GET, HEAD","content-type":"text/plain; charset=utf-8"});
- if(path.startsWith("/preview/victoria-hanna/media/")){if(!cookieMatches(request,secret))return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});const key=path.slice("/preview/victoria-hanna/media/".length);if(!/^[a-z0-9-]+\.webp$/.test(key)||!env.VICTORIA_MEDIA)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});const obj=await env.VICTORIA_MEDIA.get(key);if(!obj)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});return new Response(method==="HEAD"?null:obj.body,{headers:{"content-type":"image/webp","cache-control":"private, no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex"}});}
- if(path!=="/preview/victoria-hanna"&&path!=="/preview/victoria-hanna/")return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});if(!cookieMatches(request,secret))return respond(method==="HEAD"?null:gate,200);return respond(method==="HEAD"?null:renderVictoriaHanna());
- }};
+
+const hostname="victoria-hanna.pixelinfinite.com.br";
+const baseHeaders={
+ "x-content-type-options":"nosniff",
+ "referrer-policy":"strict-origin-when-cross-origin",
+ "content-security-policy":"default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; upgrade-insecure-requests",
+ "permissions-policy":"camera=(),microphone=(),geolocation=()"
+};
+const respond=(body,status=200,headers={})=>new Response(body,{status,headers:{...baseHeaders,...headers}});
+const textHeaders={"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=300"};
+const xmlHeaders={"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=300"};
+const sitemap=`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://${hostname}/</loc></url></urlset>`;
+
+export default {async fetch(request,env={}){
+ const url=new URL(request.url),path=url.pathname,method=request.method.toUpperCase();
+ if(url.hostname!==hostname)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});
+ if(!["GET","HEAD"].includes(method))return respond("Método não permitido",405,{"content-type":"text/plain; charset=utf-8",allow:"GET, HEAD"});
+ if(path==="/robots.txt")return respond(method==="HEAD"?null:`User-agent: *\nAllow: /\nSitemap: https://${hostname}/sitemap.xml\n`,200,textHeaders);
+ if(path==="/sitemap.xml")return respond(method==="HEAD"?null:sitemap,200,xmlHeaders);
+ if(path.startsWith("/media/")){
+  const key=path.slice("/media/".length);
+  if(!/^[a-z0-9-]+\.webp$/.test(key)||!env.VICTORIA_MEDIA)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});
+  const object=await env.VICTORIA_MEDIA.get(key);
+  if(!object)return respond("Não encontrado",404,{"content-type":"text/plain; charset=utf-8"});
+  return new Response(method==="HEAD"?null:object.body,{headers:{...baseHeaders,"content-type":"image/webp","cache-control":"public, max-age=86400, stale-while-revalidate=86400"}});
+ }
+ if(path!=="/"&&path!=="/index.html")return respond("Página não encontrada",404,{"content-type":"text/plain; charset=utf-8"});
+ return respond(method==="HEAD"?null:renderVictoriaHanna(),200,{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300, stale-while-revalidate=300"});
+}};

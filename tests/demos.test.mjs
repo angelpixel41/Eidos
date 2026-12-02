@@ -108,17 +108,17 @@ test("Victoria Hanna preview fails closed and requires the private key",async()=
  assert.equal(asset.status,404);
 });
 
-test("dedicated Victoria preview protects R2 media and serves HTML correctly",async()=>{
- const key="private-review-key";
- const env={VICTORIA_HANNA_PREVIEW_KEY:key,VICTORIA_MEDIA:{async get(name){return name==="clinic-facade.webp"?{body:new Blob([new Uint8Array([1,2,3])]).stream()}:null;}}};
- const gate=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna"),env);
- assert.equal(gate.headers.get("content-type"),"text/html; charset=utf-8");assert.match(await gate.text(),/Prévia privada/);
- const unlocked=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/unlock",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"key=private-review-key"}),env);
- assert.equal(unlocked.status,303);const cookie=unlocked.headers.get("set-cookie").split(";")[0];
- const page=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna",{headers:{cookie}}),env);
- assert.equal(page.headers.get("content-type"),"text/html; charset=utf-8");const html=await page.text();assert.match(html,/clinic-facade/);assert.match(html,/meta name="robots" content="noindex/);assert.match(html,/aria-roledescription="carousel"/);assert.match(html,/aria-label="Próxima foto"/);assert.match(html,/touch-action:pan-x/);assert.match(html,/scroll-snap-type:x mandatory/);assert.match(html,/setInterval\(\(\)=>move\(1\),6500\)/);assert.match(html,/rail\.scrollLeft>=max-1/);assert.match(html,/prefers-reduced-motion/);
- const denied=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/media/clinic-facade.webp"),env);assert.equal(denied.status,404);
- const media=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/media/clinic-facade.webp",{headers:{cookie}}),env);assert.equal(media.headers.get("content-type"),"image/webp");assert.equal(media.headers.get("cache-control"),"private, no-store");assert.equal(media.headers.get("x-robots-tag"),"noindex");
+test("public Victoria Hanna domain serves the indexable site and public R2 media",async()=>{
+ const env={VICTORIA_MEDIA:{async get(name){return name==="clinic-facade.webp"?{body:new Blob([new Uint8Array([1,2,3])]).stream()}:null;}}};
+ const wrongHost=await victoriaPreview.fetch(new Request("https://preview.test/"),env);assert.equal(wrongHost.status,404);
+ const page=await victoriaPreview.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/"),env);
+ assert.equal(page.headers.get("content-type"),"text/html; charset=utf-8");const html=await page.text();
+ for(const marker of ['name="robots" content="index,follow"','rel="canonical"','application/ld+json','wa.me/5561991865451','aria-roledescription="carousel"','aria-label="Próxima foto"','touch-action:pan-x','scroll-snap-type:x mandatory','setInterval(()=>move(1),6500)','prefers-reduced-motion'])assert.ok(html.includes(marker),marker);
+ assert.equal(page.headers.get("x-robots-tag"),null);assert.equal(page.headers.get("set-cookie"),null);
+ const robots=await victoriaPreview.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/robots.txt"),env);assert.match(await robots.text(),/Sitemap:/);
+ const sitemapRes=await victoriaPreview.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/sitemap.xml"),env);assert.equal(sitemapRes.headers.get("content-type"),"application/xml; charset=utf-8");
+ const media=await victoriaPreview.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/media/clinic-facade.webp"),env);assert.equal(media.headers.get("content-type"),"image/webp");assert.match(media.headers.get("cache-control"),/public/);
+ const missing=await victoriaPreview.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/media/not-found.webp"),env);assert.equal(missing.status,404);
 });
 
 test("FASTT CLEAN motion is scoped, mobile-ready and respects reduced motion",async()=>{
