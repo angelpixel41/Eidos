@@ -155,6 +155,15 @@ export const projects = [
       "Agendamentos"
     ],
     "status": "novo-nao-validado"
+  },
+  {
+    "slug": "victoria-hanna",
+    "name": "Victoria Hanna Laser & Estética",
+    "category": "beleza",
+    "location": "Setor Tradicional · Planaltina-DF",
+    "headline": "Cuidado que acompanha você.",
+    "services": ["Depilação a laser", "Estética facial", "Cuidados com a pele"],
+    "status": "aguardando-validacao-de-identidade-e-direitos-de-imagem"
   }
 ];
 export const bySlug = new Map(projects.map(p=>[p.slug,p]));

@@ -1,3 +1,4 @@
+import {renderVictoriaHanna} from "./victoria-hanna.js";
 // Eidos commercial concepts. Non-official prototypes; no forms, lead collection or invented proof.
 const listings = {
   "ph-ar": {
@@ -8,6 +9,9 @@ const listings = {
   },
   "fastt-clean": {
     name:"FASTT CLEAN",tagline:"ESTÉTICA AUTOMOTIVA",headline:"Seu carro não volta igual. Volta extraordinário.",sub:"Cuidado técnico, acabamento e atenção a cada detalhe. Uma nova experiência digital para quem valoriza o próprio carro.",location:"Planaltina · Distrito Federal",services:[["01","Lavagem técnica","Atenção a cada detalhe, de dentro para fora."],["02","Higienização interna","Uma nova sensação a cada viagem."],["03","Polimento & vitrificação","Tratamentos de acabamento e proteção."]],accent:"#d9ff54",secondary:"#d5dee6",background:"#101820",type:"auto",eyebrow:"DETALHES QUE TRANSFORMAM.",instagram:"https://www.instagram.com/fasttclean/",source:"https://www.autoyas.com/BR/Bras%C3%ADlia/100815022931508/FASTT-CLEAN---Est%C3%A9tica-Automotiva",footnote:"Serviços descritos em diretório público. Endereço e disponibilidade precisam de confirmação diretamente com a empresa."
+  },
+  "victoria-hanna": {
+    name:"Victoria Hanna Laser & Estética", tagline:"LASER & ESTÉTICA", headline:"Cuidado que acompanha você.", sub:"Tecnologia, escuta e atenção em cada etapa do seu cuidado.", location:"Planaltina · Distrito Federal", services:[], accent:"#d4b47b", secondary:"#f4eee5", background:"#15120f", type:"beleza", eyebrow:"LASER · ESTÉTICA · PLANALTINA", instagram:"https://www.instagram.com/victoriahannaclinica/", source:"https://victoriahannaclinica.my.canva.site/", footnote:"Informações reunidas a partir dos canais públicos da clínica. Confirme disponibilidade, indicações e detalhes diretamente com a equipe."
   }
 };
 const escapeHtml = x => String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -18,6 +22,7 @@ const imagery = {
   auto:`<svg class="hero-art" viewBox="0 0 660 620" role="img" aria-label="Ilustração estilizada de carro esportivo em um estúdio escuro"><defs><linearGradient id="car" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eceff1"/><stop offset=".5" stop-color="#7994a3"/><stop offset="1" stop-color="#253f4d"/></linearGradient></defs><ellipse cx="337" cy="475" rx="300" ry="66" fill="#000" opacity=".3"/><circle cx="347" cy="298" r="235" fill="none" stroke="#d9ff54" stroke-width="2" opacity=".4"/><path d="M42 382l77-68 94-16 74-82q57-40 157-10l81 88 84 33 31 62-24 67H63Z" fill="url(#car)"/><path d="M242 292l55-66q62-24 139 0l63 66Z" fill="#101820"/><path d="M251 284l54-57 5 57m40-57 75 0 49 57H350Z" fill="#233843" stroke="#bed2d9" stroke-width="3"/><path d="M65 383h547" stroke="#d9ff54" stroke-width="5"/><path d="M80 397q56 8 105-11M525 391q57 15 96 0" stroke="#f7ffe2" stroke-width="13" stroke-linecap="round"/><circle cx="196" cy="440" r="62" fill="#101820"/><circle cx="196" cy="440" r="37" fill="#a2b4bf"/><circle cx="196" cy="440" r="17" fill="#2b4350"/><circle cx="514" cy="440" r="62" fill="#101820"/><circle cx="514" cy="440" r="37" fill="#a2b4bf"/><circle cx="514" cy="440" r="17" fill="#2b4350"/><path d="M74 499h545" stroke="#d9ff54" opacity=".5" stroke-width="3"/></svg>`
 };
 export function renderFeatured(slug) {
+ if(slug==="victoria-hanna")return renderVictoriaHanna();
  if(slug==='brenna-vilas-boas')return renderBrenna();
  if(slug==="fastt-clean")return renderFasttClean();
  const p=listings[slug];if(!p)return null;

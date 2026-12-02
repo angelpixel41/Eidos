@@ -1,10 +1,11 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import router from "../src/router.js";
+import victoriaPreview from "../src/victoria-hanna-preview.js";
 import {projects,bySlug,renderProject} from "../src/demos.js";
-test("catalog has 12 unique non-official concepts",()=>{
- assert.equal(projects.length,12);
- assert.equal(new Set(projects.map(p=>p.slug)).size,12);
+test("catalog has 13 unique non-official concepts",()=>{
+ assert.equal(projects.length,13);
+ assert.equal(new Set(projects.map(p=>p.slug)).size,13);
  for(const p of projects){
   assert.equal(bySlug.get(p.slug),p);
   const html=renderProject(p);
@@ -87,7 +88,38 @@ test("Brenna redesign is isolated and transparent",async()=>{
  assert.doesNotMatch(await other.text(),/5561999951024/);
 });
 
-test("all prospect pages have final-product presentation and remain non-indexable",async()=>{for(const p of projects){const direct=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/"+p.slug));const html=await direct.text();assert.equal(direct.status,200);assert.equal(await preview.text(),html);assert.match(direct.headers.get("x-robots-tag"),/noindex/);assert.doesNotMatch(html,/demonstração|protótipo|proposta visual|conceito de website|eidos\.pixelinfinite\.com\.br|\bEidos\b/i);}});
+test("all prospect pages have final-product presentation and remain non-indexable",async()=>{for(const p of projects.filter(p=>p.slug!=="victoria-hanna")){const direct=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));const preview=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/"+p.slug));const html=await direct.text();assert.equal(direct.status,200);assert.equal(await preview.text(),html);assert.match(direct.headers.get("x-robots-tag"),/noindex/);assert.doesNotMatch(html,/demonstração|protótipo|proposta visual|conceito de website|eidos\.pixelinfinite\.com\.br|\bEidos\b/i);}});
+
+test("Victoria Hanna preview fails closed and requires the private key",async()=>{
+ const blocked=await router.fetch(new Request("https://victoria-hanna.pixelinfinite.com.br/"));
+ assert.equal(blocked.status,404);
+ const stageRoot=await router.fetch(new Request("https://eidos-stage.pixelinfinite.com.br/"));
+ assert.equal(stageRoot.status,404);
+ assert.equal((await router.fetch(new Request("https://eidos-stage.pixelinfinite.com.br/preview/victoria-hanna"))).status,404);
+ const key="local-preview-key";
+ const gate=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/victoria-hanna"),{VICTORIA_HANNA_PREVIEW_KEY:key});
+ assert.equal(gate.status,200);assert.match(await gate.text(),/Prévia privada/);assert.match(gate.headers.get("cache-control"),/no-store/);
+ const unlock=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/victoria-hanna/unlock",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"key=local-preview-key"}),{VICTORIA_HANNA_PREVIEW_KEY:key});
+ assert.equal(unlock.status,303);assert.match(unlock.headers.get("set-cookie"),/HttpOnly; Secure; SameSite=Strict/);
+ const cookie=unlock.headers.get("set-cookie").split(";")[0];
+ const page=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/victoria-hanna",{headers:{cookie}}),{VICTORIA_HANNA_PREVIEW_KEY:key});
+ assert.equal(page.status,200);const html=await page.text();assert.match(html,/Laser com quatro comprimentos de onda/);assert.match(html,/Agende sua avaliação/);assert.match(html,/prefers-reduced-motion/);assert.match(html,/name="robots" content="noindex/);assert.doesNotMatch(html,/Eidos|demonstração|avaliações|depoimentos/i);
+ const asset=await router.fetch(new Request("https://eidos.pixelinfinite.com.br/preview/victoria-hanna/media/clinic-facade.webp"),{VICTORIA_HANNA_PREVIEW_KEY:key});
+ assert.equal(asset.status,404);
+});
+
+test("dedicated Victoria preview protects R2 media and serves HTML correctly",async()=>{
+ const key="private-review-key";
+ const env={VICTORIA_HANNA_PREVIEW_KEY:key,VICTORIA_MEDIA:{async get(name){return name==="clinic-facade.webp"?{body:new Blob([new Uint8Array([1,2,3])]).stream()}:null;}}};
+ const gate=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna"),env);
+ assert.equal(gate.headers.get("content-type"),"text/html; charset=utf-8");assert.match(await gate.text(),/Prévia privada/);
+ const unlocked=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/unlock",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"key=private-review-key"}),env);
+ assert.equal(unlocked.status,303);const cookie=unlocked.headers.get("set-cookie").split(";")[0];
+ const page=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna",{headers:{cookie}}),env);
+ assert.equal(page.headers.get("content-type"),"text/html; charset=utf-8");const html=await page.text();assert.match(html,/clinic-facade/);assert.match(html,/meta name="robots" content="noindex/);assert.match(html,/aria-roledescription="carousel"/);assert.match(html,/aria-label="Próxima foto"/);assert.match(html,/touch-action:pan-x/);assert.match(html,/scroll-snap-type:x mandatory/);assert.match(html,/setInterval\(\(\)=>move\(1\),6500\)/);assert.match(html,/rail\.scrollLeft>=max-1/);assert.match(html,/prefers-reduced-motion/);
+ const denied=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/media/clinic-facade.webp"),env);assert.equal(denied.status,404);
+ const media=await victoriaPreview.fetch(new Request("https://preview.test/preview/victoria-hanna/media/clinic-facade.webp",{headers:{cookie}}),env);assert.equal(media.headers.get("content-type"),"image/webp");assert.equal(media.headers.get("cache-control"),"private, no-store");assert.equal(media.headers.get("x-robots-tag"),"noindex");
+});
 
 test("FASTT CLEAN motion is scoped, mobile-ready and respects reduced motion",async()=>{
  const r=await router.fetch(new Request("https://fastt-clean.pixelinfinite.com.br/"));
