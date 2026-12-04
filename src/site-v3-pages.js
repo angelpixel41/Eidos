@@ -1,5 +1,6 @@
 import {SITE_V3_CSS} from './site-v3-styles.js';
 import {SITE_V3_CLIENT} from './site-v3-client.js';
+import {SITE_V4_MOTION_CSS,SITE_V4_MOTION_JS} from './site-v4-motion.js';
 function pageShell(page,css,client){
  const title=page.title+" | Eidos — Pixel Infinite";
  const base="https://eidos.pixelinfinite.com.br";
@@ -20,7 +21,7 @@ function pageShell(page,css,client){
 <style>:root{--bg:#070b16;--surface:#0e1424;--line:#252c42;--text:#f4f7ff;--muted:#a5aec4;--blue:#1388ff;--cyan:#4db7ff;--indigo:#3d66ff;--violet:#7a46ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #4db7ff;outline-offset:4px}::selection{background:#405ff6;color:white}${css}</style></head>
 <body class="lp-page">
-<header class="lp-nav"><div class="lp-nav__inner"><a class="lp-logo" href="/">EIDOS<small>BY PIXEL INFINITE</small></a><nav class="lp-nav__links" aria-label="Navegação"><a href="/web" data-track="cta_web">Web</a><a href="/ads" data-track="cta_ads">Ads</a><a href="/#projetos">Portfólio</a><a href="/briefing" data-track="cta_briefing">Iniciar projeto ↗</a></nav></div></header>
+<header class="lp-nav"><div class="lp-nav__inner"><a class="lp-logo" href="/">EIDOS<small>BY PIXEL INFINITE</small></a><nav class="lp-nav__links" aria-label="Navegação"><a href="/#projetos">Projetos</a><a href="/#expertise">Serviços</a><a href="/#estudio">Estúdio</a><a href="/briefing" data-track="cta_briefing">Pedir proposta ↗</a></nav></div></header>
 <main>${page.body}</main>
 <footer><div class="lp-container lp-footer"><span>© 2026 Eidos · Uma divisão Pixel Infinite</span><div><a href="/">Início</a> · <a href="/privacidade">Privacidade</a> · <a href="https://pixelinfinite.com.br/" target="_blank" rel="noopener noreferrer">Pixel Infinite ↗</a></div></div></footer>
 <script>${client}</script></body></html>`;
@@ -31,57 +32,57 @@ function subPage(path){
  "/web":{
   title:"Web design e sites sob medida",
   desc:"Sites, landing pages, experiências web e manutenção: conheça o Eidos Web, divisão de desenvolvimento da Pixel Infinite.",
-  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Eidos / Web</span><h1>Sites com forma,<br><em>identidade e intenção.</em></h1><p>Uma presença digital precisa parecer sua marca, explicar seu valor e funcionar bem para as pessoas. O Eidos Web une direção criativa e engenharia para isso.</p><div class="lp-hero__actions"><a class="lp-btn" data-track="cta_briefing" href="/briefing">Solicitar meu site ↗</a><a class="lp-btn lp-btn--ghost" href="/#projetos">Explorar projetos</a></div></div></section>
+  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Eidos / Web</span><h1>Seu site precisa<br><em>ter a sua cara.</em></h1><p>A gente cria sites que mostram o seu trabalho do jeito certo, são fáceis de navegar e funcionam bem no celular. O visual vem junto com o código, não depois.</p><div class="lp-hero__actions"><a class="lp-btn" data-track="cta_briefing" href="/briefing">Solicitar meu site ↗</a><a class="lp-btn lp-btn--ghost" href="/#projetos">Explorar projetos</a></div></div></section>
   <div class="lp-body"><div class="lp-container">
-  <section class="lp-section"><span class="lp-kicker">01 / Soluções</span><h2>Uma experiência para cada objetivo.</h2><div class="lp-grid">
-   <article class="lp-card"><h3>Sites institucionais</h3><p>Mostre o que sua empresa faz com uma identidade original, navegação clara e contato fácil.</p></article>
-   <article class="lp-card"><h3>Landing pages</h3><p>Páginas focadas em uma oferta ou campanha, com conteúdo, CTA e mensuração planejados.</p></article>
-   <article class="lp-card"><h3>E-commerce sob medida</h3><p>Estrutura, catálogo, navegação e integrações avaliadas conforme operação, plataforma e escopo.</p></article>
-   <article class="lp-card"><h3>Manutenção e evolução</h3><p>Acompanhamento técnico, atualizações e melhorias contratadas conforme a necessidade.</p></article></div></section>
-  <section class="lp-section"><span class="lp-kicker">02 / Entrega</span><h2>O cuidado está no detalhe.</h2><div class="lp-grid">
-   <article class="lp-card"><h3>Direção de arte e UX</h3><p>Organização das informações, hierarquia tipográfica e comportamento responsivo.</p></article>
-   <article class="lp-card"><h3>Engenharia web</h3><p>Performance, acessibilidade, metadados e arquitetura pensada para crescer.</p></article>
-   <article class="lp-card"><h3>Autonomia</h3><p>Escopo transparente, propriedade dos ativos definida em contrato e orientações para operar o site.</p></article>
-   <article class="lp-card"><h3>Conversão com clareza</h3><p>CTAs coerentes com o serviço e parâmetros de campanha quando autorizados.</p></article></div></section>
-  <section class="lp-section"><span class="lp-kicker">03 / Processo</span><h2>Da ideia à presença digital.</h2><div class="lp-steps"><div class="lp-step"><h3>Descobrir</h3><p>Entender a empresa, público, referências e objetivo da página.</p></div><div class="lp-step"><h3>Desenhar</h3><p>Propor identidade e jornada antes de avançar para o código.</p></div><div class="lp-step"><h3>Construir e validar</h3><p>Desenvolver, revisar em diferentes telas e publicar após aprovação.</p></div></div><p class="lp-note">Prazos, integrações, hospedagem, manutenção e revisões são definidos na proposta. Não usamos modelos prontos como promessa de identidade personalizada.</p></section>
+  <section class="lp-section"><span class="lp-kicker">01 / Soluções</span><h2>Que site você precisa?</h2><div class="lp-grid">
+   <article class="lp-card"><h3>Sites institucionais</h3><p>Um lugar claro para apresentar sua empresa, seus serviços e as formas de contato.</p></article>
+   <article class="lp-card"><h3>Landing pages</h3><p>Uma página direta ao ponto para divulgar um serviço, produto ou campanha.</p></article>
+   <article class="lp-card"><h3>E-commerce sob medida</h3><p>Uma loja online pensada para o catálogo e a rotina de quem vende.</p></article>
+   <article class="lp-card"><h3>Manutenção e evolução</h3><p>Cuidamos de ajustes, atualizações e melhorias depois do lançamento, conforme o plano contratado.</p></article></div></section>
+  <section class="lp-section"><span class="lp-kicker">02 / Entrega</span><h2>O que entra em cada entrega.</h2><div class="lp-grid">
+   <article class="lp-card"><h3>Direção de arte e UX</h3><p>Conteúdo organizado, leitura confortável e navegação que faz sentido.</p></article>
+   <article class="lp-card"><h3>Engenharia web</h3><p>Código leve, boas práticas de acessibilidade e preparação para buscadores.</p></article>
+   <article class="lp-card"><h3>Autonomia</h3><p>Combinamos o que será feito, como funciona a entrega e quem administra os acessos.</p></article>
+   <article class="lp-card"><h3>Conversão com clareza</h3><p>Botões de contato e caminhos simples para o visitante pedir informações.</p></article></div></section>
+  <section class="lp-section"><span class="lp-kicker">03 / Processo</span><h2>Do primeiro papo ao lançamento.</h2><div class="lp-steps"><div class="lp-step"><h3>Descobrir</h3><p>Escutamos sua ideia e entendemos o que o site deve resolver.</p></div><div class="lp-step"><h3>Desenhar</h3><p>Desenhamos a estrutura, as telas e os detalhes visuais.</p></div><div class="lp-step"><h3>Construir e validar</h3><p>Programamos, testamos em diferentes telas e publicamos com sua aprovação.</p></div></div><p class="lp-note">Prazo, manutenção e revisões ficam claros na proposta. Sem cobrança surpresa e sem promessa de solução igual para todo mundo.</p></section>
   <a class="lp-btn" href="/briefing" data-track="cta_briefing">Quero conversar sobre meu site ↗</a></div></div>`
  },
  "/ads":{
   title:"Meta Ads e Google Ads para negócios",
   desc:"Eidos Ads: planejamento, gestão, criativos e mensuração de campanhas Meta Ads e Google Ads, com orçamento de mídia separado.",
-  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Eidos / Ads</span><h1>Mais do que aparecer.<br><em>Ser encontrado pelas pessoas certas.</em></h1><p>Estratégia de mídia paga conectada ao seu site, à sua oferta e ao atendimento. Campanhas precisam ter objetivo, acompanhamento e oportunidade de aprendizado.</p><div class="lp-hero__actions"><a class="lp-btn" data-track="cta_briefing" href="/briefing">Planejar minha campanha ↗</a><a class="lp-btn lp-btn--ghost" href="/web" data-track="cta_web">Conheça Eidos Web</a></div></div></section>
+  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Eidos / Ads</span><h1>Anúncios que chegam<br><em>a quem interessa.</em></h1><p>A gente ajuda você a anunciar no Google, Instagram e Facebook. Definimos juntos o objetivo, a verba e como acompanhar o que está acontecendo.</p><div class="lp-hero__actions"><a class="lp-btn" data-track="cta_briefing" href="/briefing">Planejar minha campanha ↗</a><a class="lp-btn lp-btn--ghost" href="/web" data-track="cta_web">Conheça Eidos Web</a></div></div></section>
   <div class="lp-body"><div class="lp-container">
-   <section class="lp-section"><span class="lp-kicker">01 / Canais</span><h2>O canal certo para a jornada certa.</h2><div class="lp-grid">
-   <article class="lp-card"><h3>Google Ads</h3><p>Campanhas de pesquisa e outros formatos elegíveis, voltadas a pessoas que buscam soluções ou serviços relevantes.</p></article>
-   <article class="lp-card"><h3>Meta Ads</h3><p>Campanhas no Instagram e Facebook com criativos, públicos e estratégias adequadas ao objetivo aprovado.</p></article>
-   <article class="lp-card"><h3>Criativos e landing pages</h3><p>Alinhamento entre anúncio, mensagem e experiência de destino para evitar fricção.</p></article>
-   <article class="lp-card"><h3>Mensuração e melhoria</h3><p>Eventos autorizados, UTMs e relatórios de investimento, cliques, leads e resultados verificáveis.</p></article></div></section>
-   <section class="lp-section"><span class="lp-kicker">02 / Operação responsável</span><h2>Clareza antes de investir.</h2>
-   <div class="lp-steps"><div class="lp-step"><h3>Diagnóstico</h3><p>Compreender a oferta, a região, o público e as contas disponíveis.</p></div><div class="lp-step"><h3>Planejamento</h3><p>Definir verba, hipóteses, peças, calendário e responsabilidades para aprovação.</p></div><div class="lp-step"><h3>Acompanhamento</h3><p>Revisar indicadores e testar hipóteses sem tratar cliques como vendas.</p></div></div>
+   <section class="lp-section"><span class="lp-kicker">01 / Canais</span><h2>Onde faz sentido anunciar.</h2><div class="lp-grid">
+   <article class="lp-card"><h3>Google Ads</h3><p>Para aparecer quando alguém procura serviços ou produtos como os seus.</p></article>
+   <article class="lp-card"><h3>Meta Ads</h3><p>Para mostrar seu trabalho no Instagram e no Facebook, com campanhas que seguem um plano.</p></article>
+   <article class="lp-card"><h3>Criativos e landing pages</h3><p>O anúncio e a página de destino precisam contar a mesma história.</p></article>
+   <article class="lp-card"><h3>Mensuração e melhoria</h3><p>Relatórios claros de investimento, cliques e contatos recebidos, quando disponíveis.</p></article></div></section>
+   <section class="lp-section"><span class="lp-kicker">02 / Operação responsável</span><h2>Antes de colocar dinheiro, fazemos as contas.</h2>
+   <div class="lp-steps"><div class="lp-step"><h3>Diagnóstico</h3><p>Entendemos o que você vende, onde atende e para quem quer falar.</p></div><div class="lp-step"><h3>Planejamento</h3><p>Apresentamos o plano e a verba antes de criar as campanhas.</p></div><div class="lp-step"><h3>Acompanhamento</h3><p>Acompanhamos os números e ajustamos o que precisar, sem confundir cliques com vendas.</p></div></div>
    <p class="lp-note">A verba de anúncios é distinta dos honorários de gestão. A conta e os ativos pertencem ao cliente. Não iniciamos campanhas nem gastos sem autorização e não prometemos volume de leads, vendas ou retorno financeiro.</p></section>
-   <a class="lp-btn" href="/briefing" data-track="cta_briefing">Quero conversar sobre anúncios ↗</a></div></div>`
+   <a class="lp-btn" href="/briefing" data-track="cta_briefing">Falar sobre anúncios ↗</a></div></div>`
  },
  "/cases/needtech":{
   title:"Case NeedTech — site e acompanhamento de OS",
   desc:"Case real da NeedTech: website institucional e experiência de acompanhamento de ordens de serviço com integração ao Bling.",
-  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Case real / Projeto para cliente</span><h1>NeedTech.<br><em>Tecnologia que acompanha o serviço.</em></h1><p>Uma experiência digital para uma assistência técnica de Planaltina–DF: apresentação institucional, jornada de acompanhamento de ordem de serviço e integração com a operação.</p><div class="lp-hero__actions"><a class="lp-btn" href="https://needtechdf.com.br/" target="_blank" rel="noopener noreferrer" data-track="portfolio_link">Visitar site real ↗</a><a class="lp-btn lp-btn--ghost" href="/briefing" data-track="cta_briefing">Quero um projeto assim</a></div></div></section>
+  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Case real / Projeto para cliente</span><h1>NeedTech.<br><em>Tecnologia que acompanha o serviço.</em></h1><p>A NeedTech precisava de um site que apresentasse a loja e ajudasse o cliente a acompanhar o conserto sem depender de uma mensagem a cada atualização.</p><div class="lp-hero__actions"><a class="lp-btn" href="https://needtechdf.com.br/" target="_blank" rel="noopener noreferrer" data-track="portfolio_link">Visitar site real ↗</a><a class="lp-btn lp-btn--ghost" href="/briefing" data-track="cta_briefing">Quero um projeto assim</a></div></div></section>
   <div class="lp-body"><div class="lp-container"><div class="lp-case-visual" role="img" aria-label="Composição gráfica autoral da identidade tecnológica NeedTech, não uma captura de tela"><strong>NeedTech<em>.</em></strong><small>CONCEITO VISUAL EDITORIAL · NÃO É SCREENSHOT</small></div>
-  <section class="lp-section"><span class="lp-kicker">01 / Contexto</span><h2>Além de uma vitrine digital.</h2><p>A NeedTech precisava apresentar seus serviços e conectar a experiência online ao acompanhamento das ordens de serviço. O trabalho exige conciliar comunicação visual, experiência do cliente e dados operacionais.</p>
+  <section class="lp-section"><span class="lp-kicker">01 / Contexto</span><h2>O desafio era ir além do site.</h2><p>A página tinha que mostrar os serviços da assistência técnica e, ao mesmo tempo, facilitar a consulta de ordens de serviço. O sistema precisava conversar com os dados reais da operação.</p>
   <div class="lp-stats"><div class="lp-stat"><strong>Web</strong><span>Site institucional responsivo com identidade editorial.</span></div><div class="lp-stat"><strong>OS</strong><span>Consulta pública protegida para acompanhamento de ordens de serviço.</span></div><div class="lp-stat"><strong>Bling</strong><span>Integração com ERP como fonte de verdade operacional.</span></div></div></section>
-  <section class="lp-section"><span class="lp-kicker">02 / Solução</span><h2>Design, operação e confiança.</h2><div class="lp-grid">
+  <section class="lp-section"><span class="lp-kicker">02 / Solução</span><h2>Como fizemos.</h2><div class="lp-grid">
    <article class="lp-card"><h3>Presença institucional</h3><p>Website com apresentação de serviços, localização, contatos e identidade visual própria da NeedTech.</p></article>
    <article class="lp-card"><h3>Jornada de acompanhamento</h3><p>Fluxo de consulta de OS com validação do titular e etapas que refletem informações efetivamente observadas.</p></article>
    <article class="lp-card"><h3>Integração responsável</h3><p>Bling permanece como origem dos dados operacionais; camadas de leitura e projeção oferecem uma experiência integrada.</p></article>
    <article class="lp-card"><h3>Privacidade</h3><p>Tratamento cuidadoso de dados pessoais, com autorização, proteções de acesso e separação de informações privadas.</p></article></div>
-  <p class="lp-note">Este é um projeto real em produção, não uma demonstração fictícia. Não publicamos métricas de aumento de vendas, conversões ou satisfação porque não há resultados auditados disponíveis para divulgação. Código e dados do cliente permanecem no projeto independente NeedTech.</p></section>
+  <p class="lp-note">A NeedTech é um projeto real em produção. Os dados operacionais ficam protegidos e não divulgamos resultados comerciais sem medição e autorização.</p></section>
   <a class="lp-btn" href="/briefing" data-track="cta_briefing">Conversar sobre meu projeto ↗</a></div></div>`
  },
  "/briefing":{
   title:"Solicitar projeto e briefing",
   desc:"Descreva seu projeto de site, tráfego pago ou design para a Eidos. Briefing preenchido no navegador, enviado apenas por decisão do visitante.",
   noindex:true,
-  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Comece por uma ideia</span><h1>Vamos dar forma<br><em>ao seu projeto?</em></h1><p>Preencha o que já souber. O resumo é preparado no seu dispositivo e só será compartilhado se você escolher enviá-lo.</p></div></section>
-  <div class="lp-body"><div class="lp-container"><section class="lp-section"><span class="lp-kicker">Briefing inicial / sem compromisso</span><h2>Conte o que você imagina.</h2><div class="lp-brief">
+  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Comece por uma ideia</span><h1>Conta sua ideia.<br><em>O resto a gente conversa.</em></h1><p>Escreva o que tiver em mente, mesmo que ainda esteja no começo. Você revisa o resumo antes de enviá-lo.</p></div></section>
+  <div class="lp-body"><div class="lp-container"><section class="lp-section"><span class="lp-kicker">Seu projeto / sem compromisso</span><h2>Por onde começamos?</h2><div class="lp-brief">
   <form id="eidos-brief" class="lp-form" autocomplete="on">
    <label>Seu nome (opcional)<input name="nome" maxlength="100" autocomplete="name" placeholder="Como podemos chamar você?"></label>
    <label>Empresa ou projeto (opcional)<input name="empresa" maxlength="110" autocomplete="organization" placeholder="Nome do negócio ou ideia"></label>
@@ -98,7 +99,7 @@ function subPage(path){
  "/privacidade":{
   title:"Privacidade e transparência",
   desc:"Como o site Eidos trata informações de navegação, dados do briefing e contato comercial.",
-  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Transparência</span><h1>Privacidade<br><em>desde o começo.</em></h1><p>O site institucional Eidos evita coletar dados pessoais sem necessidade e dá controle sobre como você entra em contato.</p></div></section>
+  body:`<section class="lp-hero"><div class="lp-container"><span class="lp-kicker">Transparência</span><h1>Seus dados.<br><em>Suas escolhas.</em></h1><p>O site institucional Eidos evita coletar dados pessoais sem necessidade e dá controle sobre como você entra em contato.</p></div></section>
   <div class="lp-body"><div class="lp-container lp-privacy">
   <h2>Briefing e contato</h2><p>O formulário de briefing é processado no próprio navegador. O site não envia nome, empresa, objetivo ou orçamento ao servidor e não cria cadastro automaticamente. Se você optar por abrir seu aplicativo de e-mail, seu provedor enviará as informações ao endereço comercial indicado; se copiar o resumo, você decide onde compartilhá-lo.</p>
   <h2>Mensuração agregada</h2><p>O site pode registrar contagens agregadas de ações predefinidas (por exemplo, visita à página Web, clique em portfólio ou opção de enviar briefing). Esses eventos não contêm os textos do briefing, nome, telefone, e-mail, IP ou identificador persistente. Respeitamos sinais de não rastrear do navegador. A infraestrutura de hospedagem pode processar dados técnicos necessários para entrega e segurança da página.</p>
@@ -113,7 +114,7 @@ function subPage(path){
 function publicPage(path,css,client){
  const item=subPage(path);
  if(!item)return null;
- return pageShell({path,...item},css,client);
+ return pageShell({path,...item},css+'\n'+SITE_V4_MOTION_CSS,client+'\n'+SITE_V4_MOTION_JS);
 }
 
 function ogCover(){
