@@ -49,7 +49,7 @@ test("FASTT CLEAN dedicated design is safe, responsive and source-linked",async(
  const h=await r.text();
  for(const id of ["inicio","servicos","galeria","processo","contato"])assert.match(h,new RegExp('id="'+id+'"'));
  for(const label of ["Lavagem técnica","Higienização interna","Polimento","Vitrificação","Restauração de faróis","Interior e couro"])assert.ok(h.includes(label));
- assert.match(h,/Ver trabalhos no Instagram/);
+ assert.match(h,/class="fc-photo-rail"/);
  assert.doesNotMatch(h,/Arte conceitual|Ilustração original de conceito|Jornada sugerida/);
  assert.match(h,/prefers-reduced-motion/);
  assert.match(h,/instagram\.com\/fasttclean/);
@@ -125,7 +125,7 @@ test("FASTT CLEAN motion is scoped, mobile-ready and respects reduced motion",as
  const r=await router.fetch(new Request("https://fastt-clean.pixelinfinite.com.br/"));
  const h=await r.text();
  for(const marker of ["fc-motion-track","fc-polish","fc-reveal-line","fc-mobile-action","IntersectionObserver","prefers-reduced-motion","Consultar serviço"])assert.ok(h.includes(marker),marker);
- assert.match(h,/Site não oficial/);
+ assert.doesNotMatch(h,/Site não oficial/);
  assert.doesNotMatch(h,/<script[^>]+src=/i);
  for(const p of projects.filter(p=>p.slug!=="fastt-clean")){
   const other=await router.fetch(new Request("https://"+p.slug+".pixelinfinite.com.br/"));

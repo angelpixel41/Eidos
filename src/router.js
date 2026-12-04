@@ -1,3 +1,4 @@
+import { fasttMediaPaths } from "./fastt-clean-gallery.js";
 import institutional from "./index.js";
 import {projects, bySlug, renderProject} from "./demos.js";
 import {isFeatured, renderFeatured} from "./featured.js";
@@ -34,6 +35,17 @@ export default {
     return institutional.fetch(request,env,ctx);
   }
   if(!["GET","HEAD"].includes(method))return respond("Método não permitido",405,{"allow":"GET, HEAD","content-type":"text/plain; charset=utf-8"});
+  if (u.pathname.startsWith("/media/fastt-clean/")) {
+   const allowedHost = ["fastt-clean." + zone, "eidos." + zone, "localhost", "127.0.0.1"].includes(hostname);
+   if (!allowedHost || !fasttMediaPaths.has(u.pathname) || !env.ASSETS) {
+    return respond("Não encontrado", 404, {"content-type":"text/plain; charset=utf-8"});
+   }
+   const asset = await env.ASSETS.fetch(request);
+   if (asset.status !== 200) return respond("Não encontrado", 404, {"content-type":"text/plain; charset=utf-8"});
+   return respond(method === "HEAD" ? null : asset.body, 200, {
+    "content-type":"image/webp", "cache-control":"public, max-age=86400"
+   });
+  }
   // Preview is intentionally non-indexable and makes no claims of affiliation.
   let slug=null;
   if(hostname==="eidos-stage."+zone){
