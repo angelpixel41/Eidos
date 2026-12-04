@@ -17,10 +17,34 @@ function picture(photo, { priority = false, sizes = "(max-width: 700px) 78vw, 30
   return `<img src="${variant(photo, priority ? 960 : 480)}" srcset="${srcset}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-export const heroPhoto = () => `<figure class="fc-photo-hero fc-visual">
-  ${picture(photoById("fc-08"), { priority: true, sizes: "(max-width: 820px) 100vw, 48vw" })}
-  <figcaption><span>BMW 320i M Sport</span><small>FASTT CLEAN · Planaltina</small></figcaption>
-</figure>`;
+const studioViews = [
+  { id: "fc-08", scene: "bmw", label: "BMW · Frente", caption: "BMW 320i M Sport · Frente" },
+  { id: "fc-10", scene: "bmw", label: "BMW · Traseira", caption: "BMW 320i M Sport · Traseira" },
+  { id: "fc-06", scene: "c10", label: "Chevrolet C10", caption: "Chevrolet C10 · Frente" },
+];
+const studioSizes = "(max-width: 820px) calc(100vw - 46px), 44vw";
+
+export const heroPhoto = () => {
+  const [initial] = studioViews;
+  const buttons = studioViews.map(({ id, scene, label, caption }, index) => {
+    const photo = photoById(id);
+    const srcset = Object.entries(photo.variants).map(([width, file]) => base + file + " " + width + "w").join(", ");
+    return `<button type="button" aria-pressed="${index === 0}" data-scene="${scene}" data-width="${photo.width}" data-height="${photo.height}" data-alt="${photo.alt}" data-caption="${caption}" data-src="${variant(photo, 960)}" data-srcset="${srcset}">${label}</button>`;
+  }).join("");
+  return `<div class="fc-studio" data-scene="${initial.scene}">
+    <div class="fc-studio-stage">
+      <figure class="fc-studio-plate">
+        <div class="fc-studio-image">
+          ${picture(photoById(initial.id), { priority: true, sizes: studioSizes })}
+        </div>
+        <span class="fc-studio-light" aria-hidden="true"><span class="fc-studio-beam"></span></span>
+        <span class="fc-studio-brackets" aria-hidden="true"></span>
+        <figcaption class="fc-studio-caption"><small>Portfólio FASTT CLEAN</small><strong aria-live="polite">${initial.caption}</strong></figcaption>
+      </figure>
+    </div>
+    <div class="fc-studio-picker" role="group" aria-label="Veículos e ângulos" hidden>${buttons}</div>
+  </div>`;
+};
 
 const servicePhotos = { "01": "fc-09", "05": "fc-18", "06": "fc-22" };
 export const servicePhoto = service => servicePhotos[service]
@@ -62,9 +86,9 @@ export function renderPhotoGallery() {
     <div class="fc-compare-panel">
       <div class="fc-compare-media">
         ${picture(photoById("fc-17"))}${picture(photoById("fc-19"))}
-        <span class="fc-compare-label">Antes</span><span class="fc-compare-label fc-after">Depois</span>
+        <span class="fc-compare-edge" aria-hidden="true"></span><span class="fc-compare-label">Antes</span><span class="fc-compare-label fc-after">Depois</span>
       </div>
-      <label>Ver mais do depois <input type="range" min="0" max="100" value="50" aria-label="Porcentagem da imagem depois do polimento"></label>
+      <label>Arraste na imagem ou ajuste abaixo <input type="range" min="0" max="100" value="50" aria-label="Porcentagem da imagem depois do polimento"></label>
     </div>
   </section>`;
 }
@@ -87,7 +111,14 @@ export const galleryScript = String.raw`(function () {
   let hovering = false;
   let onscreen = false;
   let trigger;
-  const paintCount = () => { counter.textContent = (current + 1) + " / " + shown.length; };
+  let highlighted;
+  const paintCount = () => {
+    counter.textContent = (current + 1) + " / " + shown.length;
+    if (highlighted === shown[current]) return;
+    highlighted?.classList.remove("fc-current");
+    highlighted = shown[current];
+    highlighted?.classList.add("fc-current");
+  };
   const paintAuto = () => {
     autoplay.textContent = paused ? "Reproduzir" : "Pausar";
     autoplay.setAttribute("aria-label", paused ? "Ativar avanço automático" : "Pausar avanço automático");
