@@ -69,7 +69,7 @@ export function renderPhotoGallery() {
   </section>`;
 }
 
-function enhanceGallery() {
+export const galleryScript = String.raw`(function () {
   const region = document.querySelector("#galeria");
   const rail = region?.querySelector(".fc-photo-rail");
   if (!rail) return;
@@ -156,8 +156,7 @@ function enhanceGallery() {
   paintAuto();
   const comparison = document.querySelector(".fc-compare-panel");
   comparison.querySelector("input").addEventListener("input", event => comparison.style.setProperty("--split", event.target.value + "%"));
-}
-export const galleryScript = `(${enhanceGallery.toString()})();`;
+})();`;
 
 export const photoStyles = `
 :root{--lime:#75dcff;--line:#324650;--panel:#161d23;--muted:#bfccd5}
