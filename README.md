@@ -61,6 +61,23 @@ Os conceitos são **propostas de design**, não representam contratação, autor
 
 **NeedTech** é um cliente pagante com projeto independente no repositório `angelpixel41/NeedTech`; está apenas vinculado ao portfólio por https://needtechdf.com.br/. **Martins Móveis Planejados foi excluída** da prospecção (já possui site próprio).
 
+
+## Atualização de linguagem e movimento — 04/12/2026
+
+A identidade visual Eidos/Pixel Infinite foi preservada, com revisão de tom: menos jargões e slogans genéricos, mais clareza sobre sites, anúncios e atendimento.
+
+- Home: navegação enxuta (**Projetos · Serviços · Estúdio · Pedir proposta**), texto de apresentação direto e retirada de duas seções repetitivas.
+- Experiência visual: animações originais sem dependências externas (faixa de tipografia em movimento, movimento geométrico no hero, spotlight em serviços, transições entre páginas, progressão de scroll, efeitos de portfólio).
+- Celular: layout e CTAs preservados, galeria horizontal com gesto de swipe e scroll snap.
+- Acessibilidade: animações respeitam `prefers-reduced-motion`; menus e links mantêm navegação por teclado.
+- Páginas internas Web, Ads, NeedTech, briefing e privacidade com textos ajustados.
+- Arquivos: `src/site-v4-motion.js`, `src/site-v3-home.js`, `src/site-v3-pages.js`, `src/index.js`, `src/site-v3-styles.js`, `tests/site-v3.test.mjs`.
+- Publicado no Worker `eidos` em 04/12/2026. Versão Cloudflare: `7330165444f04aaca56459d8d4d2ed7c`.
+- QA no Worker temporário: 18/18 verificações funcionais aprovadas, com captura renderizada em desktop e mobile.
+- O MagicPath foi invocado, mas recusou a sessão por cota de chamadas externas esgotada; as animações foram feitas com CSS/JavaScript nativos, sem API ou cobrança adicional.
+
+As demonstrações de clientes e os domínios vinculados não foram modificados. Maria e Seraphim permanecem isolados e sem homologação comercial.
+
 ## Código
 
 - `src/index.js`: site institucional preexistente, preservado.

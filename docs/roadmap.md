@@ -1,4 +1,15 @@
-# Eidos — roadmap institucional (30/11/2026)
+# Eidos — roadmap institucional
+
+## 04/12/2026 — Atualização visual publicada
+- Linguagem institucional revisada para texto comercial humano, direto e verificável.
+- Menus enxutos, duplicações eliminadas e CTA de proposta mantido.
+- Faixa tipográfica animada, transições de páginas, efeitos no hero e nos serviços, indicador de scroll e galeria com swipe mobile.
+- Movimento reduzido respeitado; compatibilidade sem JavaScript de animação preservada.
+- Teste de QA no runtime Cloudflare: 18/18; screenshots desktop e mobile verificadas.
+- MagicPath sem cota externa; animações autorais em CSS/JS, sem biblioteca paga.
+- Publicação Cloudflare Worker `eidos`, version id `7330165444f04aaca56459d8d4d2ed7c`.
+
+ (30/11/2026)
 
 ## Concluído no código — versão 3.0
 - Reforço de proposta comercial e CTAs: sites, anúncios e briefing.
