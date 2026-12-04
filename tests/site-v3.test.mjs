@@ -6,7 +6,7 @@ const get=async path=>router.fetch(new Request(base+path));
 test("Eidos home is commercial and distinguishes published work from non-official studies",async()=>{
  const r=await get("/");assert.equal(r.status,200);
  const h=await r.text();
- for(const s of ["Solicitar um projeto","NeedTech","PROJETO REAL / EM PRODUÇÃO","CONCEITO NÃO OFICIAL","Meta &amp; Google Ads","/briefing","/web","/ads"])assert.ok(h.includes(s),s);
+ for(const s of ["Pedir um orçamento","NeedTech","PROJETO PUBLICADO","ESTUDO NÃO OFICIAL","/briefing","/web","/ads"])assert.ok(h.includes(s),s);
  assert.match(h,/data-gallery-filter="todos"/);assert.match(h,/data-device-switch/);
  assert.match(h,/https:\/\/needtechdf\.com\.br\//);
  assert.match(h,/Espaço Brenna Vilas Bôas/);assert.match(h,/FASTT CLEAN/);
@@ -58,4 +58,27 @@ test("prospect previews preserve noindex and final presentation",async()=>{
   assert.match(r.headers.get("x-robots-tag"),/noindex/);
   const html=await r.text();assert.doesNotMatch(html,/DEMONSTRAÇÃO NÃO OFICIAL|Proposta visual (da )?Eidos|Conceito Eidos/i);
  }
+});
+
+test("Eidos navigation stays concise, animations are progressive, and copy stays natural",async()=>{
+ const html=await(await get("/")).text();
+ const nav=html.match(/<nav class="nav" id="nav"[\s\S]*?<\/nav>/)?.[0];
+ assert.ok(nav,"primary navigation");
+ assert.equal((nav.match(/<a /g)||[]).length,4,"only three menu links and one CTA");
+ for(const label of ["Projetos","Serviços","Estúdio","Pedir proposta"])assert.ok(nav.includes(label));
+ assert.doesNotMatch(nav,/Expertise|Método|<a[^>]*>Web<\/a>|<a[^>]*>Ads<\/a>/);
+ assert.match(html,/craft-rail__line/);
+ assert.match(html,/site-progress/);
+ assert.match(html,/studio-orbit/);
+ assert.match(html,/prefers-reduced-motion/);
+ assert.match(html,/scroll-snap-type:x mandatory/);
+ assert.match(html,/Uma boa ideia merece mais do que um modelo pronto/);
+ assert.doesNotMatch(html,/Form follows feeling|IMAGINATION \/ IN MOTION|Sua próxima grande ideia/);
+ assert.doesNotMatch(html,/home-proof|eidos-finalcta|home-quickline/);
+ const web=await(await get("/web")).text();
+ assert.match(web,/Seu site precisa/);
+ assert.match(web,/site-progress/);
+ const ads=await(await get("/ads")).text();
+ assert.match(ads,/A gente ajuda você a anunciar/);
+ assert.match(ads,/Pedir proposta/);
 });
