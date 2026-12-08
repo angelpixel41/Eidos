@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import router from '../src/router.js';
+for(const [host,path,pattern] of [['bocca','/','Bocca'],['victoria-hanna','/','Victoria Hanna'],['eletroseg','/','ELETROSEG'],['eidos-stage','/preview/','Eidos']]){test('shared host '+host,async()=>{const r=await router.fetch(new Request('https://'+host+'.pixelinfinite.com.br'+path),{},{});assert.equal(r.status,200);assert.ok((await r.text()).includes(pattern));});}
+test('Eletroseg serves static JS',async()=>{const r=await router.fetch(new Request('https://eletroseg.pixelinfinite.com.br/app.js'),{},{});assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/javascript/);});

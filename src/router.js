@@ -1,3 +1,7 @@
+import stage from './consolidated/stage-router.js';
+import bocca from './consolidated/bocca.js';
+import eletroseg from './consolidated/eletroseg.js';
+import victoria from './victoria-hanna-preview.js';
 import { fasttMediaPaths } from "./fastt-clean-gallery.js";
 import institutional from "./index.js";
 import {projects, bySlug, renderProject} from "./demos.js";
@@ -22,6 +26,11 @@ export default {
   const u=new URL(request.url);
   const hostname=u.hostname.toLowerCase();
   const method=request.method.toUpperCase();
+  // Existing customer hostnames retain their independent handlers inside Eidos.
+  if(hostname==="eidos-stage."+zone)return stage.fetch(request,env,ctx);
+  if(hostname==="bocca."+zone)return bocca.fetch(request,env,ctx);
+  if(hostname==="eletroseg."+zone)return eletroseg.fetch(request,env,ctx);
+  if(hostname==="victoria-hanna."+zone)return victoria.fetch(request,env,ctx);
   if(method==="POST" && hostname==="eidos."+zone && u.pathname==="/preview/victoria-hanna/unlock"){
     const secret=env.VICTORIA_HANNA_PREVIEW_KEY;
     if(!secret)return respond("Prévia indisponível",404,{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"});
